@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Matplanerare – receptsamling v4.5</title>
+  <style>
+    :root{
+      --bg:#101318;
+      --panel:#171b22;
+      --panel2:#1f2530;
+      --soft:#283140;
+      --text:#f4f7fb;
+      --muted:#a9b4c4;
+      --line:#303847;
+      --accent:#f0b429;
+      --accent2:#62d6a4;
+      --danger:#ff7575;
+      --blue:#7bb7ff;
+      --shadow:0 14px 45px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html{min-height:100%;background:#101318;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{
+      min-height:100vh;
+      min-height:calc(var(--vh, 1vh) * 100);
+      margin:0;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at top left,#243145 0,#101318 38%,#0b0d11 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{border:none;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+    input,select,textarea{-webkit-appearance:none;appearance:none}
+    input[type="checkbox"]{
+      -webkit-appearance:none;appearance:none;
+      width:20px;height:20px;min-width:20px;min-height:20px;
+      border:2px solid #516078;border-radius:6px;background:#0d1016;
+      display:inline-grid;place-items:center;vertical-align:middle;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,.35);
+      cursor:pointer;
+    }
+    input[type="checkbox"]:checked{
+      background:linear-gradient(180deg,#f6c756,#d99b14);
+      border-color:#ffd36b;
+    }
+    input[type="checkbox"]:checked::after{
+      content:"✓";color:#171006;font-weight:1000;font-size:15px;line-height:1;
+    }
+    input[type="checkbox"]:focus-visible{
+      outline:3px solid rgba(240,180,41,.28);outline-offset:2px;
+    }
+    .check-row{display:flex;align-items:center;gap:9px;line-height:1.3;font-weight:850;color:var(--text)}
+    .check-row input[type="checkbox"]{flex:0 0 auto}
+    .app{max-width:1280px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-left,0px)) calc(42px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px))}
+    header{
+      display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+      padding:8px 0 8px;position:relative;top:auto;z-index:1;
+      background:none;
+      backdrop-filter:none;
+    }
+    .title h1{margin:0;font-size:clamp(23px,4vw,38px);letter-spacing:-.04em;line-height:1}
+    .title p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.25}
+    .top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      background:linear-gradient(180deg,#323b4d,#242b39);
+      border:1px solid #465165;border-radius:12px;padding:10px 13px;font-weight:800;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);transition:.15s transform,.15s filter,.15s background;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    a.btn,a.small-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .btn.primary{background:linear-gradient(180deg,#f6c756,#d99b14);border-color:#ffd36b;color:#171006}
+    .btn.green{background:linear-gradient(180deg,#56d99f,#249c70);border-color:#6ef1b7;color:#06140e}
+    .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+    .btn.danger{background:linear-gradient(180deg,#9d3a3a,#6f2323);border-color:#c95e5e}
+    .tabs{display:flex;gap:8px;margin:6px 0 16px;overflow:auto;padding-bottom:4px}
+    .tab{border-radius:999px;padding:10px 14px;background:#171b22;border:1px solid var(--line);color:var(--muted);font-weight:900;white-space:nowrap}
+    .tab.active{background:var(--accent);color:#171006;border-color:#ffd56b}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:14px;align-items:start}
+    .section{display:none}.section.active{display:block}
+    .card{
+      background:linear-gradient(180deg,rgba(31,37,48,.96),rgba(22,26,34,.96));
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;
+    }
+    .card + .card{margin-top:14px}
+    .card h2,.card h3{margin:0 0 10px;letter-spacing:-.03em}.card h2{font-size:23px}.card h3{font-size:18px}
+    .hint{color:var(--muted);font-size:13px;line-height:1.45;margin:8px 0 0}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+    .saved-week-panel{display:grid;grid-template-columns:minmax(170px,1.15fr) minmax(160px,1fr) minmax(170px,1.05fr) auto auto auto;gap:8px;align-items:center;background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:16px;padding:10px;margin:4px 0 14px}
+    .saved-week-panel .btn{width:100%}.template-label b{display:block;font-size:14px}.template-label span{display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:2px}
+    .week-calendar-panel{background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:18px;padding:12px;margin:6px 0 14px}
+    .week-calendar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+    .week-calendar-head h3{margin:0;font-size:17px}.week-calendar-head p{margin:4px 0 0}.calendar-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.calendar-controls .btn{padding:8px 10px}
+    .calendar-weeks{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:8px}
+    .week-card{--week-color:var(--accent);background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(13,16,22,.82));border:1px solid #303847;border-radius:16px;padding:10px;text-align:left;box-shadow:none;position:relative;overflow:hidden;min-height:116px;cursor:pointer;user-select:none;touch-action:pan-y}.week-card:focus-visible{outline:2px solid var(--week-color);outline-offset:2px}
+    .week-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--week-color)}
+    .week-card.active{border-color:var(--week-color);box-shadow:0 0 0 2px color-mix(in srgb,var(--week-color) 35%,transparent),0 12px 28px rgba(0,0,0,.22);background:linear-gradient(180deg,color-mix(in srgb,var(--week-color) 15%,rgba(13,16,22,.9)),rgba(13,16,22,.88))}
+    .week-card b{display:block;font-size:17px;margin-top:2px}.week-card .range{display:block;color:var(--muted);font-size:12px;margin:2px 0 8px}.week-card .planned{display:inline-block;font-size:11px;color:#111;background:var(--week-color);padding:3px 7px;border-radius:999px;font-weight:900;margin:0 5px 8px 0}.week-card .template-badge{display:inline-block;font-size:11px;color:#eaf2ff;background:rgba(255,255,255,.08);border:1px solid color-mix(in srgb,var(--week-color) 55%,#303847);padding:3px 7px;border-radius:999px;font-weight:900;margin-bottom:8px}
+    .week-mini-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.week-mini-days span{font-size:10px;text-align:center;color:var(--muted);background:#111720;border:1px solid #26303d;border-radius:7px;padding:3px 1px;line-height:1.05;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}.week-mini-days span.has-meal{color:#eef7ff;border-color:color-mix(in srgb,var(--week-color) 70%,#26303d);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--week-color) 18%,transparent)}.week-mini-days span.partial-meal{background:linear-gradient(135deg,color-mix(in srgb,var(--week-color) 38%,#111720) 0 50%,#111720 50% 100%)}.week-mini-days span.full-meal{background:color-mix(in srgb,var(--week-color) 38%,#111720)}.week-card.active .week-mini-days span{color:#eaf2ff;border-color:color-mix(in srgb,var(--week-color) 35%,#26303d)}.week-card.active .week-mini-days span.has-meal{border-color:var(--week-color);box-shadow:0 0 0 1px color-mix(in srgb,var(--week-color) 25%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--week-color) 15%,transparent)}.week-card.active .week-mini-days span.partial-meal{background:linear-gradient(135deg,color-mix(in srgb,var(--week-color) 52%,#111720) 0 50%,#111720 50% 100%)}.week-card.active .week-mini-days span.full-meal{background:color-mix(in srgb,var(--week-color) 52%,#111720)}
+    .week-card.week-card-0{--week-color:#7bb7ff}.week-card.week-card-1{--week-color:#62d6a4}.week-card.week-card-2{--week-color:#f0b429}.week-card.week-card-3{--week-color:#d78cff}
+    .input,.select,textarea{
+      width:100%;background:#0d1016;border:1px solid #343d4e;border-radius:12px;padding:10px 12px;color:var(--text);outline:none;
+      font-size:16px;line-height:1.25;
+    }
+    textarea{min-height:115px;resize:vertical;line-height:1.35}
+    .input:focus,.select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,180,41,.13)}
+    select.select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+    input[type=number]{-moz-appearance:textfield}
+    input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .mini{font-size:12px;color:var(--muted)}
+    .week-grid{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px}
+    .day{
+      --day-color:var(--accent);--day-glow:rgba(240,180,41,.10);
+      position:relative;overflow:hidden;
+      background:linear-gradient(180deg,var(--day-glow),rgba(13,16,22,.75) 32%,rgba(13,16,22,.75));
+      border:1px solid color-mix(in srgb,var(--day-color) 46%,#303847);border-radius:16px;padding:10px;min-height:290px;
+    }
+    .day::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--day-color)}
+    .day-0{--day-color:#7bb7ff;--day-glow:rgba(123,183,255,.14)}
+    .day-1{--day-color:#62d6a4;--day-glow:rgba(98,214,164,.14)}
+    .day-2{--day-color:#f0b429;--day-glow:rgba(240,180,41,.15)}
+    .day-3{--day-color:#ff9f6e;--day-glow:rgba(255,159,110,.14)}
+    .day-4{--day-color:#d78cff;--day-glow:rgba(215,140,255,.14)}
+    .day-5{--day-color:#ff7f96;--day-glow:rgba(255,127,150,.14)}
+    .day-6{--day-color:#8be9fd;--day-glow:rgba(139,233,253,.13)}
+    .day h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;margin-bottom:8px;color:var(--day-color)}
+    .day-title{display:flex;align-items:center;gap:8px;min-width:0}.day-title span:first-child{white-space:nowrap}.day-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}.day-date{font-size:11px;color:#111;background:var(--day-color);font-weight:900;border-radius:999px;padding:3px 7px}.day-select{display:flex;align-items:center;gap:4px;color:#dce5f4;font-size:11px;font-weight:900;margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:3px 7px}.day-select input{width:14px;height:14px;accent-color:var(--day-color);margin:0}.day-select span{line-height:1}.meal-list-toggle{display:flex;align-items:center;gap:3px;margin-top:4px;color:#dce5f4;font-size:10px;font-weight:900;line-height:1;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:3px 5px;width:max-content}.meal-list-toggle input[type="checkbox"]{width:14px;height:14px;min-width:14px;min-height:14px;border-radius:4px;border-width:1.5px;margin:0}.meal-list-toggle input[type="checkbox"]:checked::after{font-size:11px}.slot-name-main{display:block}
+    .meal-slot{background:#171c25;border:1px solid #2d3544;border-radius:13px;padding:7px;margin-bottom:6px}
+    .slot-compact{display:grid;grid-template-columns:62px minmax(0,1fr) 62px 36px 38px;gap:6px;align-items:center}.slot-name{font-size:13px;color:var(--accent);font-weight:900;line-height:1.1}.slot-compact .select{padding:7px 9px;font-size:14px;min-height:36px;border-radius:12px}.port-inline{height:36px;display:flex;align-items:center;justify-content:center;gap:2px;background:#0d1016;border:1px solid #343d4e;border-radius:12px;padding:0 5px}.port-inline input{width:28px;background:transparent;border:0;outline:0;padding:0;text-align:center;font-size:16px;font-weight:900;color:var(--text);-moz-appearance:textfield}.port-inline input::-webkit-outer-spin-button,.port-inline input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.port-inline span{font-size:10px;color:var(--muted);font-weight:900}.slot-icon-btn{height:36px;min-width:36px;border-radius:12px;background:#2c3444;border:1px solid #414b5d;font-weight:900;display:inline-grid;place-items:center}.slot-icon-btn.clear{color:#ffd56b;font-size:18px}.slot-icon-btn.info{font-size:16px}
+    .recipe-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+    .recipe-card{background:#131821;border:1px solid #303847;border-radius:16px;padding:12px;position:relative;min-height:162px}
+    .recipe-card h3{font-size:18px;margin:0 0 6px;padding-right:78px}.recipe-card p{color:var(--muted);font-size:13px;line-height:1.35;margin:0 0 10px}.recipe-card.favorite{border-color:color-mix(in srgb,var(--accent) 55%,#303847);box-shadow:0 0 0 1px rgba(240,180,41,.12),0 12px 28px rgba(0,0,0,.22)}.recipe-card .fav-btn{right:50px;background:#241d10;border-color:#8d7130;color:#ffd36b}.recipe-card .fav-btn.active{background:linear-gradient(180deg,#f6c756,#d99b14);border-color:#ffd36b;color:#171006}.recipe-card .edit-btn{right:10px}
+    .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.chip{font-size:11px;padding:4px 7px;border-radius:999px;background:#283140;color:#d7e0ee;border:1px solid #3c4658;font-weight:800}.chip.green{background:rgba(98,214,164,.12);border-color:rgba(98,214,164,.45);color:#aef3d0}.chip.blue{background:rgba(123,183,255,.12);border-color:rgba(123,183,255,.45);color:#b9d8ff}.chip.orange{background:rgba(240,180,41,.12);border-color:rgba(240,180,41,.45);color:#ffd987}
+    .recipe-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.small-btn{font-size:12px;padding:7px 9px;border-radius:10px;background:#283140;border:1px solid #3d4658;font-weight:800}.small-btn.danger-small{background:#3a2020;border-color:#854747;color:#ffd1d1}.icon-btn{width:34px;height:34px;border-radius:10px;background:#283140;border:1px solid #3d4658;display:inline-grid;place-items:center;font-weight:900}.recipe-card .icon-btn{position:absolute;top:10px;right:10px}
+
+    .planner-detail-shell{display:none}
+    .planner-detail-shell.active{display:block}
+    #weekDetail.release-guard select,#weekDetail.release-guard input,#weekDetail.release-guard button:not(#backToWeeksBtn),#weekDetail.release-guard a{pointer-events:none!important}
+    .planner-detail-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+    .planner-detail-head h2{margin:0 0 3px}
+    .planner-detail-head .btn{flex:0 0 auto}
+    .week-detail-card{margin-top:0}
+    .shopping-scope{max-width:230px}.shopping-list{display:flex;flex-direction:column;gap:9px}.shop-group{background:#121720;border:1px solid #2d3544;border-radius:15px;overflow:hidden}.shop-group h3{font-size:15px;margin:0;padding:10px 12px;background:#1e2530;display:flex;justify-content:space-between;align-items:center}.shop-item{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:start;padding:9px 12px;border-top:1px solid #242b37}.shop-item input[type="checkbox"]{width:20px;height:20px;min-width:20px;min-height:20px;margin-top:1px}.shop-name{font-weight:800}.shop-detail{color:var(--muted);font-size:12px;margin-top:2px}.shop-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}.shop-count{font-size:12px;color:#111;background:var(--accent);padding:3px 7px;border-radius:999px;font-weight:900}.shop-mini-btn{min-width:27px;height:27px;padding:0 7px;border-radius:9px;background:#1c2430;border:1px solid #3a4658;color:#eef4ff;font-weight:900;line-height:1}.shop-mini-btn.edit{background:#172335;border-color:#39577c}.shop-mini-btn.delete{background:#3a2020;border-color:#854747;color:#ffdada}.shop-item.manual .shop-name::after{content:"egen";display:inline-block;margin-left:6px;font-size:10px;color:#111;background:var(--accent2);padding:2px 5px;border-radius:999px;vertical-align:middle}.shop-item.done .shop-name,.shop-item.done .shop-detail{text-decoration:line-through;color:#6f7a89}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat{background:#111720;border:1px solid #303847;border-radius:14px;padding:10px}.stat b{font-size:21px;display:block}.stat span{color:var(--muted);font-size:12px}
+    .plan-summary{display:flex;flex-direction:column;gap:8px}.summary-row{background:#121720;border:1px solid #2d3544;border-radius:13px;padding:9px}.summary-row b{display:block}.summary-row span{font-size:12px;color:var(--muted)}
+    .compact-overview{padding:10px 12px}.compact-overview h2{font-size:17px;margin-bottom:7px}.compact-overview .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:0}.compact-overview .stat{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:6px 5px;border-radius:11px;min-width:0}.compact-overview .stat b{font-size:17px;display:inline;line-height:1}.compact-overview .stat span{font-size:10px;display:inline;line-height:1.05;white-space:normal}.compact-overview .hint{display:none}
+    .settings-data-panel{margin-top:14px;padding:12px;border:1px solid #303847;border-radius:16px;background:rgba(13,16,22,.55)}.settings-data-panel h3{margin:0 0 4px;font-size:16px}.settings-data-panel .toolbar{margin-bottom:0}.settings-data-panel .hint{margin-top:4px}
+    dialog{border:none;border-radius:22px;background:#151a23;color:var(--text);padding:0;box-shadow:0 20px 80px rgba(0,0,0,.6);width:min(760px,calc(100vw - 20px));max-height:92vh;max-height:calc(var(--vh, 1vh) * 92);overflow:auto;-webkit-overflow-scrolling:touch}dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}dialog.dialog-polyfill-open{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000}body.dialog-open{overflow:hidden}body.dialog-open::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:999}.modal-head{position:sticky;top:0;background:#151a23;z-index:1;border-bottom:1px solid #303847;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-body{padding:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 5px}.check-row{display:flex!important;gap:8px;align-items:center;background:#111720;border:1px solid #303847;border-radius:12px;padding:10px 12px;color:var(--text)!important;margin:0!important}.check-row input{width:18px;height:18px;accent-color:var(--accent)}.wide{grid-column:1/-1}.ingredient-editor{display:flex;flex-direction:column;gap:8px}.ing-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 42px;gap:6px}.ing-row button{background:#3a2020;border:1px solid #854747;border-radius:10px}.recipe-view-list{columns:2;column-gap:24px}.recipe-view-list li{break-inside:avoid;margin-bottom:6px;color:#e6edf8}.method-box{white-space:pre-line;line-height:1.45;color:#e6edf8;background:#111720;border:1px solid #303847;border-radius:14px;padding:10px;margin:8px 0 14px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2633;border:1px solid #465165;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);z-index:1100;display:none;font-weight:800;max-width:calc(100vw - 24px);text-align:center}.toast.show{display:block;animation:pop .2s ease-out}@keyframes pop{from{transform:translateX(-50%) translateY(10px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+    .recipe-link-list{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.recipe-link-list .btn{padding:8px 10px}.recipe-link-list .small-btn{text-decoration:none;display:inline-block}
+    @media(max-width:1050px){.grid{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,1fr)}.calendar-weeks{grid-template-columns:repeat(2,1fr)}.side{order:-1}.recipe-view-list{columns:1}}
+    @media(max-width:620px){.app{padding:calc(9px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-left,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}header{align-items:flex-start;flex-direction:column;padding:6px 0 8px}.title h1{font-size:29px}.title p{font-size:12px;margin-top:3px}.top-actions{justify-content:flex-start}.tabs{gap:6px;margin:3px 0 10px;padding-bottom:3px}.tab{padding:8px 12px;font-size:14px}.card{padding:10px;border-radius:16px}.card + .card{margin-top:9px}.card h2{font-size:20px;margin-bottom:7px}.card h3{font-size:16px;margin-bottom:7px}.toolbar{gap:6px;margin:6px 0 9px}.week-grid,.form-grid,.saved-week-panel,.calendar-weeks{grid-template-columns:1fr}.week-calendar-panel{padding:9px;margin:4px 0 10px}.week-calendar-head{flex-direction:column;gap:7px;margin-bottom:8px}.calendar-controls{justify-content:flex-start}.calendar-controls .btn{padding:7px 9px;font-size:13px}.week-card{min-height:88px;padding:8px}.week-card b{font-size:15px}.shopping-scope{max-width:none}.ing-row{grid-template-columns:1fr 1fr}.ing-row button{grid-column:1/-1;padding:8px}.btn{padding:8px 10px}.recipe-list{grid-template-columns:1fr}.day{min-height:0;padding:7px}.day h3{margin-bottom:6px}.day-select{padding:3px 6px;font-size:10px}.slot-compact{grid-template-columns:44px minmax(0,1fr) 48px 32px 32px;gap:4px}.slot-name{font-size:11px}.meal-list-toggle{font-size:9px;padding:2px 4px;margin-top:3px}.meal-list-toggle input[type="checkbox"]{width:12px;height:12px;min-width:12px;min-height:12px}.slot-compact .select{font-size:16px;padding:5px 8px;min-height:32px}.port-inline{height:32px;padding:0 3px}.port-inline input{width:22px}.port-inline span{font-size:8.5px}.slot-icon-btn{height:32px;min-width:32px}.meal-slot{padding:5px;margin-bottom:5px;border-radius:12px}.compact-overview{padding:8px 9px}.compact-overview h2{font-size:15px;margin-bottom:5px}.compact-overview .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.compact-overview .stat{padding:5px 3px;gap:3px}.compact-overview .stat b{font-size:15px}.compact-overview .stat span{font-size:9px}.settings-data-panel{padding:10px;margin-top:10px}.modal-head{padding:12px}.modal-body{padding:12px}}
+    @supports (height:100dvh){body{min-height:100dvh}dialog{max-height:92dvh}}
+    @media print{body{background:white;color:black}.tabs,header,.toolbar,.side,.no-print,.btn,dialog{display:none!important}.app{max-width:none;padding:0}.section{display:block}.section:not(#shopping){display:none!important}.card{box-shadow:none;border:none;background:white}.shop-group{border:1px solid #999}.shop-group h3{background:#eee;color:black}.shop-item{color:black}.shop-detail{color:#444}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title">
+      <h1>Matplanerare</h1>
+      <p>Veckoplanera maträtter och skapa handlingslista från receptsamlingen.</p>
+    </div>
+
+  </header>
+
+  <nav class="tabs no-print">
+    <button class="tab active" data-tab="planner">Veckoplan</button>
+    <button class="tab" data-tab="shopping">Handlingslista</button>
+    <button class="tab" data-tab="recipes">Recept</button>
+    <button class="tab" data-tab="settings">Inställningar</button>
+  </nav>
+
+  <main class="grid">
+    <div>
+      <section class="section active" id="planner">
+        <div class="card planner-card">
+          <h2 id="plannerOverviewTitle">Välj vecka</h2>
+          <p class="hint no-print" id="plannerOverviewHint">Klicka på en vecka för att öppna veckoplaneringen. Här ser du snabbt vilka dagar som är tomma, delvis planerade eller helt planerade.</p>
+          <div class="week-calendar-panel no-print" id="plannerOverviewPanel">
+            <div class="week-calendar-head">
+              <div>
+                <h3 id="calendarTitle">4 veckors planering</h3>
+                <p class="mini" id="activeWeekInfo">Välj vilken vecka du vill editera.</p>
+              </div>
+              <div class="calendar-controls">
+                <button class="btn" id="prevWeeksBtn">← Föregående 4</button>
+                <button class="btn" id="todayWeekBtn">Aktuell vecka</button>
+                <button class="btn" id="nextWeeksBtn">Nästa 4 →</button>
+              </div>
+            </div>
+            <div class="calendar-weeks" id="fourWeekCalendar"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section" id="weekDetail">
+        <div class="card planner-card week-detail-card">
+          <div class="planner-detail-shell" id="plannerDetailShell">
+            <div class="planner-detail-head no-print">
+              <button class="btn" id="backToWeeksBtn">← Till veckor</button>
+              <div>
+                <h2 id="weekPlanHeading">Veckoplan</h2>
+                <p class="mini" id="weekPlanSubheading">Planera lunch och middag för vald vecka.</p>
+              </div>
+            </div>
+            <div class="toolbar no-print">
+              <button class="btn primary" id="generateBtn">Skapa handlingslista</button>
+              <button class="btn" id="clearWeekBtn">Töm vald vecka</button>
+              <button class="btn green" id="randomWeekBtn">Planera smart</button>
+            </div>
+            <div class="saved-week-panel no-print">
+              <div class="template-label"><b>Veckomallar</b><span>Spara återanvändbara veckor, t.ex. Vecka A/B.</span></div>
+              <input class="input" id="weekPlanName" placeholder="Mallnamn, t.ex. Vecka A">
+              <select class="select" id="savedPlanSelect"><option value="">Sparade mallar...</option></select>
+              <button class="btn primary" id="saveWeekPlanBtn">Spara som mall</button>
+              <button class="btn" id="loadWeekPlanBtn">Ladda mall</button>
+              <button class="btn danger" id="deleteWeekPlanBtn">Ta bort mall</button>
+            </div>
+            <div class="week-grid" id="weekGrid"></div>
+            <p class="hint">Tips: bocka i “Lista” på de enskilda maträtter du vill ta med när handlingslistan görs för markerade maträtter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="shopping">
+        <div class="card">
+          <h2>Handlingslista</h2>
+          <div class="toolbar no-print">
+            <select class="select shopping-scope" id="shoppingScope">
+              <option value="active">Vald vecka</option>
+              <option value="window">Alla 4 veckor</option>
+              <option value="marked">Markerade maträtter</option>
+            </select>
+            <button class="btn green" id="rebuildShoppingBtn">Skapa/uppdatera lista</button>
+            <button class="btn" id="addShopItemBtn">+ Lägg till vara</button>
+            <button class="btn danger" id="clearShoppingBtn">Töm lista</button>
+            <button class="btn primary" id="copyListBtn">Kopiera lista</button>
+            <button class="btn" id="printBtn">Skriv ut</button>
+            <button class="btn" id="clearChecksBtn">Avmarkera allt</button>
+          </div>
+          <div class="stats" id="shoppingStats"></div>
+          <div class="shopping-list" id="shoppingList"></div>
+          <p class="hint">Skapa listan från vald omfattning. Därefter kan du lägga till egna varor, redigera rader, ta bort varor eller tömma hela handlingslistan. Exakta mängder skalas efter portioner när receptet har numeriska mängder.</p>
+        </div>
+      </section>
+
+      <section class="section" id="recipes">
+        <div class="card">
+          <h2>Receptbank</h2>
+          <div class="toolbar no-print">
+            <input class="input" id="recipeSearch" placeholder="Sök recept eller ingrediens..." style="max-width:360px">
+            <select class="select" id="categoryFilter" style="max-width:220px"></select>
+            <select class="select" id="recipeViewFilter" style="max-width:190px">
+              <option value="all">Alla recept</option>
+              <option value="favorites">Favoriter</option>
+              <option value="recent">Senast använda</option>
+            </select>
+            <button class="btn primary" id="addRecipeBtn">Lägg till recept</button>
+          </div>
+          <div class="recipe-list" id="recipeList"></div>
+        </div>
+      </section>
+
+      <section class="section" id="settings">
+        <div class="card">
+          <h2>Inställningar</h2>
+          <div class="form-grid">
+            <div class="field"><label>Standardportioner</label><input class="input" type="number" min="1" max="20" id="defaultServings"></div>
+            <div class="field"><label>Måltider per dag</label><select class="select" id="mealMode"><option value="dinner">Bara middag</option><option value="lunchDinner">Lunch + middag</option><option value="all">Frukost + lunch + middag</option></select></div>
+            <div class="field wide"><label class="check-row"><input type="checkbox" id="hideStaples"> Dölj basvaror i handlingslistan</label><p class="hint">Basvaror döljs bara när du skapar/uppdaterar listan. Manuella varor påverkas inte.</p></div>
+            <div class="field wide"><label>Basvaror att dölja</label><textarea id="stapleItems" style="min-height:72px" placeholder="salt, peppar, olja..."></textarea><p class="hint">Skriv en vara per rad eller separera med kommatecken. Du kan ändra listan när som helst.</p></div>
+          </div>
+          <div class="toolbar"><button class="btn primary" id="saveSettingsBtn">Spara inställningar</button></div>
+          <div class="settings-data-panel no-print">
+            <h3>Backup och data</h3>
+            <p class="hint">Export/import och återställning ligger här så startsidan blir renare.</p>
+            <div class="toolbar">
+              <button class="btn ghost" id="exportBtn">Exportera backup</button>
+              <button class="btn ghost" id="importBtn">Importera</button>
+              <button class="btn danger" id="resetBtn">Återställ</button>
+            </div>
+          </div>
+          <p class="hint">Allt sparas lokalt i den här webbläsaren. Ingen data skickas någonstans.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="card compact-overview">
+        <h2>Översikt</h2>
+        <div class="stats" id="planStats"></div>
+        <p class="hint">Den fulla veckomenyn visas i veckoplanen.</p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<dialog id="recipeDialog">
+  <div class="modal-head">
+    <h2 id="dialogTitle">Recept</h2>
+    <button class="icon-btn" onclick="closeDialog('recipeDialog')">×</button>
+  </div>
+  <div class="modal-body" id="recipeDialogBody"></div>
+</dialog>
+
+<dialog id="editDialog">
+  <div class="modal-head">
+    <h2 id="editTitle">Redigera recept</h2>
+    <button class="icon-btn" onclick="closeDialog('editDialog')">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <input type="hidden" id="editId">
+      <div class="field"><label>Namn</label><input class="input" id="editName"></div>
+      <div class="field"><label>Kategori</label><input class="input" id="editCategory" placeholder="t.ex. Pasta, Fisk, Veggo"></div>
+      <div class="field"><label>Standardportioner</label><input class="input" id="editServings" type="number" min="1" max="20"></div>
+      <div class="field"><label>Taggar</label><input class="input" id="editTags" placeholder="kommaseparerat"></div>
+      <div class="field wide"><label>Kort beskrivning</label><textarea id="editNotes"></textarea></div>
+      <div class="field wide"><label>Direktlänkar till recept online</label><textarea id="editSourceLinks" placeholder="En länk per rad, t.ex.
+ICA | https://...
+Arla | https://..."></textarea><p class="hint">Format: Titel | länk. Du kan lägga in flera länkar per maträtt.</p></div>
+      <div class="field wide"><label>Tillvägagångssätt</label><textarea id="editMethod" placeholder="Skriv steg för steg, eller lämna tomt om det saknas."></textarea></div>
+      <div class="field wide">
+        <label>Ingredienser</label>
+        <div class="ingredient-editor" id="ingredientEditor"></div>
+        <div class="toolbar"><button class="btn" id="addIngBtn">+ Ingrediens</button></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="saveRecipeBtn">Spara recept</button>
+      <button class="btn danger" id="deleteRecipeBtn">Ta bort</button>
+    </div>
+  </div>
+</dialog>
+
+<input type="file" id="importFile" accept="application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+
+function setIOSViewportHeight(){
+  document.documentElement.style.setProperty('--vh',(window.innerHeight*0.01)+'px');
+}
+setIOSViewportHeight();
+window.addEventListener('resize',setIOSViewportHeight,{passive:true});
+window.addEventListener('orientationchange',()=>setTimeout(setIOSViewportHeight,250),{passive:true});
+function isIOSDevice(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function openDialog(id){
+  const d=typeof id==='string'?document.getElementById(id):id;if(!d)return;
+  if(typeof d.showModal==='function'){if(!d.open)d.showModal();return;}
+  d.setAttribute('open','');d.classList.add('dialog-polyfill-open');document.body.classList.add('dialog-open');
+}
+function closeDialog(id){
+  const d=typeof id==='string'?document.getElementById(id):id;if(!d)return;
+  if(typeof d.close==='function'&&d.open){d.close();return;}
+  d.removeAttribute('open');d.classList.remove('dialog-polyfill-open');document.body.classList.remove('dialog-open');
+}
+function storageGet(key){try{return localStorage.getItem(key)}catch(e){return window.__matplanerareMemory?.[key]||null}}
+function storageSet(key,value){window.__matplanerareMemory=window.__matplanerareMemory||{};window.__matplanerareMemory[key]=value;try{localStorage.setItem(key,value);return true}catch(e){return false}}
+function storageRemove(key){if(window.__matplanerareMemory)delete window.__matplanerareMemory[key];try{localStorage.removeItem(key)}catch(e){}}
+function makeLocalId(){return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
+function fallbackCopyText(text,successMsg){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.left='12px';ta.style.top='12px';ta.style.width='1px';ta.style.height='1px';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+  if(ok)toast(successMsg);else prompt('Kopiera texten:',text);
+}
+function copyText(text,successMsg){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>toast(successMsg),()=>fallbackCopyText(text,successMsg));return;}
+  fallbackCopyText(text,successMsg);
+}
+
+const STORAGE_KEY='matplanerare_receptsamling_v1';
+const days=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
+const mealLabels={breakfast:'Frukost',lunch:'Lunch',dinner:'Middag'};
+const categories=['Mejeri','Kolhydrater','Protein','Grönt & frukt','Smaksättning','Konserver & torrvaror','Övrigt'];
+const defaultStapleItems=['salt','peppar','svartpeppar','vitpeppar','olja','olivolja','rapsolja','smör','mjöl','vetemjöl','socker','råsocker','bakpulver','maizena','oregano','basilika','paprikapulver','smoked paprika','curry','spiskummin','chilipulver','chiliflakes','timjan'];
+const catMap={
+  'grädde':'Mejeri','creme fraiche':'Mejeri','crème fraîche':'Mejeri','cremefraiche':'Mejeri','gräddfil':'Mejeri','mjölk':'Mejeri','ost':'Mejeri','riven ost':'Mejeri','fetaost':'Mejeri','mozzarella':'Mejeri','halloumi':'Protein','parmesan':'Mejeri','philadelphiaost':'Mejeri','yoghurt':'Mejeri','smör':'Mejeri',
+  'potatis':'Kolhydrater','ris':'Kolhydrater','spaghetti':'Kolhydrater','pasta':'Kolhydrater','bröd':'Kolhydrater','baguetter/bröd':'Kolhydrater','tacosbröd':'Kolhydrater','hamburgerbröd':'Kolhydrater','korvbröd':'Kolhydrater','lasagneplattor':'Kolhydrater','pizzadeg/pizzakit':'Kolhydrater','majsmjöl':'Kolhydrater','quinoa':'Kolhydrater',
+  'köttfärs':'Protein','nötfärs':'Protein','färs':'Protein','falukorv':'Protein','grillkorv':'Protein','kassler':'Protein','kyckling':'Protein','fläskfilé':'Protein','lax':'Protein','torsk':'Protein','torskrygg':'Protein','varmrökt lax':'Protein','oumph':'Protein','veggofärs':'Protein','veggobullar':'Protein','veggoburgare':'Protein','linser':'Protein','svarta bönor':'Protein','bacon':'Protein','blodpudding':'Protein','skinka':'Protein','ägg':'Protein','veggo grillkorv':'Protein',
+  'tomat':'Grönt & frukt','tomater':'Grönt & frukt','krossade/passerade tomater':'Konserver & torrvaror','passerade/krossade tomater':'Konserver & torrvaror','paprika':'Grönt & frukt','röd paprika':'Grönt & frukt','sallad':'Grönt & frukt','sallad/grönt':'Grönt & frukt','babyspenat':'Grönt & frukt','ruccola/babyspenat':'Grönt & frukt','gurka':'Grönt & frukt','majs':'Grönt & frukt','avokado':'Grönt & frukt','morötter':'Grönt & frukt','morot':'Grönt & frukt','rödbetor':'Grönt & frukt','broccoli':'Grönt & frukt','zucchini':'Grönt & frukt','ananas':'Grönt & frukt','lök':'Grönt & frukt','salladslök':'Grönt & frukt','purjolök':'Grönt & frukt','palsternacka':'Grönt & frukt','melon':'Grönt & frukt','ärtskott':'Grönt & frukt','oliver':'Grönt & frukt','citron':'Grönt & frukt','lime':'Grönt & frukt','dill':'Grönt & frukt','gräslök':'Grönt & frukt','spenat':'Grönt & frukt','fryst bladspenat':'Grönt & frukt','fryst hackad spenat':'Grönt & frukt',
+  'fond':'Smaksättning','kalvfond':'Smaksättning','grönsaksfond':'Smaksättning','oregano':'Smaksättning','curry':'Smaksättning','smoked paprikapulver':'Smaksättning','paprikapulver':'Smaksättning','paprikakrydda':'Smaksättning','chili':'Smaksättning','chilisås':'Smaksättning','spiskummin':'Smaksättning','ketchup':'Smaksättning','tomatpuré':'Smaksättning','senap':'Smaksättning','pesto':'Smaksättning','grönpeppar':'Smaksättning','pepparrot':'Smaksättning','wasabi':'Smaksättning','salt':'Smaksättning','peppar':'Smaksättning','svartpeppar':'Smaksättning','vitlök':'Smaksättning','olja':'Smaksättning','olivolja':'Smaksättning','rapsolja':'Smaksättning','socker':'Smaksättning','råsocker':'Smaksättning','vitvinsvinäger':'Smaksättning','anchochilipulver':'Smaksättning','chilipulver':'Smaksättning','mias tacokrydda':'Smaksättning','mangorajasås':'Smaksättning','remouladsås':'Smaksättning','bearnaisesås':'Smaksättning','bostongurka':'Smaksättning','lingonsylt':'Smaksättning',
+  'kokosmjölk':'Konserver & torrvaror','maizena':'Konserver & torrvaror','ströbröd':'Konserver & torrvaror','bakpulver':'Konserver & torrvaror','vetemjöl':'Konserver & torrvaror','dinkelmjöl':'Konserver & torrvaror','linfrön':'Konserver & torrvaror','chiafrön':'Konserver & torrvaror','pumpakärnor':'Konserver & torrvaror','solrosfrön':'Konserver & torrvaror','tångkaviar':'Konserver & torrvaror'
+};
+function ing(name,amount='',cat=''){return{name,amount,cat:cat||guessCat(name)}}
+function guessCat(name){const n=norm(name);return catMap[n]||catMap[n.replace('ev. ','')]||'Övrigt'}
+function norm(s){return String(s||'').toLowerCase().trim().replace(/[’']/g,'').replace(/\s+/g,' ')}
+function idFromName(n){return norm(n).replace(/[^a-zåäö0-9]+/g,'-').replace(/^-|-$/g,'')||makeLocalId()}
+const seedRecipes=[
+  {name:'Tacos',category:'Tacos',servings:4,tags:['barnvänlig','flexibel'],notes:'Klassisk tacos med köttfärs eller veggofärs och många tillbehör.',ingredients:['Gräddfil','Crème fraîche','Gurka','Majs','Paprika','Chips','Köttfärs','Bröd','Sallad/grönt','Avokado','Tomater','Tacosås','Ananas','Tacokrydda','Riven ost','Veggofärs'].map(x=>ing(x))},
+  {name:'Veggosås',category:'Pasta',servings:4,tags:['vegetarisk','vardag'],notes:'Vegetarisk tomat-/linsbaserad sås till spaghetti.',ingredients:['Linser','Grönsaksfond','Ketchup','Chilisås','Oregano','Spaghetti','Ev. grädde/crème fraîche','Krossade/passerade tomater','Oliver','Zucchini','Paprika','Salladslök'].map(x=>ing(x))},
+  {name:'Köttfärssås',category:'Pasta',servings:4,tags:['kött','vardag'],notes:'Familjeklassiker med tomat, grädde och spaghetti.',ingredients:['Spaghetti','Grädde','Kalvfond','Oregano','Ev. morötter','Krossade/passerade tomater','Ketchup','Chilisås','Lök','Nötfärs'].map(x=>ing(x))},
+  {name:'Ugnsstekt falukorv/halloumi',category:'Ugnsrätt',servings:4,tags:['barnvänlig','veggoalternativ'],notes:'Ugnsstekt falukorv eller halloumi med gräddig tomatsås och potatis.',ingredients:['Grädde','Ost','Halloumi','Senap','Chilisås','Ketchup','Bostongurka','Passerade/krossade tomater','Potatis','Falukorv'].map(x=>ing(x))},
+  {name:'Kyckling/oumph med ris',category:'Risrätt',servings:4,tags:['kyckling','veggoalternativ'],notes:'Kyckling eller oumph med currysås och ris.',ingredients:['Ris','Oumph','Mangorajasås','Kyckling','Smör','Grönsaksfond','Mjölk','Grädde','Curry','Salt','Maizena'].map(x=>ing(x))},
+  {name:'Kassler/halloumi med ananas',category:'Ugnsrätt',servings:4,tags:['veggoalternativ','gräddig'],notes:'Stek kassler eller halloumi. Lägg i form med purjo/salladslök och ananas. Vispa sås på chilisås, peppar, oregano, ananasspad, curry, fond och lättvispad grädde. Toppa med riven ost. Gratinera ca 225° i 15 min.',ingredients:[ing('Kassler/halloumi','500 g'),ing('Purjolök/salladslök'),ing('Ananas','1 burk'),ing('Grädde','ca 2 dl vispgrädde'),ing('Chilisås','ca 1 dl'),ing('Curry','ca 1 msk'),ing('Vitpeppar'),ing('Smoked paprika'),ing('Salt'),ing('Oregano'),ing('Grönsaksfond/kalvfond'),ing('Riven ost')]},
+  {name:'Halloumistroganoﬀ',category:'Vegetariskt',servings:4,tags:['vegetarisk','ris'],notes:'Halloumi-stroganoff med paprika, tomat och grädde.',ingredients:[ing('Röd paprika'),ing('Halloumi','400 g'),ing('Passerade/krossade tomater'),ing('Grädde'),ing('Ev. linser'),ing('Ris'),ing('Smoked paprikapulver'),ing('Oregano'),ing('Tomatpuré'),ing('Salladslök/purjolök')]},
+  {name:'Korvstroganoff',category:'Risrätt',servings:4,tags:['barnvänlig','snabb'],notes:'Snabb vardagsrätt med falukorv, tomat och grädde.',ingredients:['Grädde','Lök','Krossade/passerade tomater','Falukorv','Kalvfond','Tomatpuré','Chilisås','Ris'].map(x=>ing(x))},
+  {name:'Mias special sallad/bowl',category:'Sallad',servings:4,tags:['vegetarisk','fräsch'],notes:'Quinoa kokas med buljong. Serveras som bowl med grönsaker, ost, bönor och dressing.',ingredients:['Quinoa','Buljong','Melon','Fetaost','Paprika','Tomat','Ärtskott','Ruccola/babyspenat','Avokado','Solrosfrön','Majs','Bönblandning','Crème fraîche','Sweet chilisås','Pesto'].map(x=>ing(x))},
+  {name:'BP med potatisbullar',category:'Snabbmat',servings:4,tags:['barnvänlig','snabb'],notes:'Blodpudding och potatisbullar med klassiska tillbehör.',ingredients:['Blodpudding','Potatisbullar','Bacon','Lingonsylt','Rivna morötter'].map(x=>ing(x))},
+  {name:'Plockmat barnen',category:'Barnmat',servings:4,tags:['barnvänlig','plock'],notes:'Plockmat med enkla favoriter.',ingredients:['Skinka/korv/pålägg','Kex/smörgåsar','Mozzarella','Ägg','Kaviar','Paprika','Tomat','Smoothie/risifrutti','Ev. majs','Ananas','Oliver','Morot'].map(x=>ing(x))},
+  {name:'Baguett med varmrökt lax à la Mia',category:'Fisk',servings:4,tags:['lax','snabb'],notes:'Baguette med varmrökt lax, krämiga tillbehör och grönsaker.',ingredients:['Baguetter/bröd','Ost/Västerbotten','Tomat/paprika','Citron/citronjuice','Crème fraîche','Gräslök/dill','Varmrökt lax','Avokado','Philadelphiaost'].map(x=>ing(x))},
+  {name:'Hemmagjord pizza',category:'Pizza',servings:4,tags:['barnvänlig','helg'],notes:'Deg: 4,5 dl vetemjöl, 2,5 tsk bakpulver, 1 tsk salt, 3 dl vatten, 3 msk olivolja, eller pizzakit. Tomatsås och valfri topping.',ingredients:[ing('Vetemjöl','4,5 dl'),ing('Bakpulver','2,5 tsk'),ing('Salt','1 tsk + till sås'),ing('Vatten','3 dl'),ing('Olivolja','3 msk'),ing('Pizzadeg/pizzakit'),ing('Riven ost'),ing('Skinka'),ing('Salami'),ing('Mozzarella'),ing('Ananas'),ing('Curry'),ing('Paprika'),ing('Sallad'),ing('Tomat'),ing('Passerade tomater'),ing('Oregano'),ing('Basilika'),ing('Svartpeppar')]},
+  {name:'Fiskpinnar med potatis',category:'Fisk',servings:4,tags:['barnvänlig','snabb'],notes:'Enkel fiskvardag.',ingredients:['Fiskpinnar/spenatpinnar','Potatis','Remouladsås','Ärtor'].map(x=>ing(x))},
+  {name:'Pasta/pesto',category:'Pasta',servings:4,tags:['snabb','flexibel'],notes:'Snabb pasta med pesto, grönsak och köttbullar eller veggoalternativ.',ingredients:['Pasta - GF','Pesto','Grönsak/tomat','Köttbullar','Veggobullar/halloumi','Ketchup'].map(x=>ing(x))},
+  {name:'Fläskfilé grönpepparsås',category:'Kött',servings:4,tags:['helg','veggoalternativ'],notes:'Rotfrukter med fläskfilé/kyckling eller halloumi/oumph och grönpepparsås.',ingredients:[ing('Rotfrukter','ex potatis, morot, palsternacka'),ing('Fläskfilé/kyckling'),ing('Halloumi/oumph'),ing('Grädde','minst 3 dl'),ing('Grönpeppar','ca 1 msk'),ing('Smör'),ing('Kalvfond/grönsaksfond'),ing('Ev. senap, lök, konjak')]},
+  {name:'Lax i kokosmjölk',category:'Fisk',servings:4,tags:['lax','asiatiskt'],notes:'Laxgryta med kokosmjölk, grönsaker, lime och röd curry.',ingredients:[ing('Laxfiléer','4 st'),ing('Rödlök','1 st'),ing('Gul paprika','0,5 st'),ing('Broccoli','200 g'),ing('Körsbärstomater','10 st'),ing('Kokosmjölk','2,5 dl'),ing('Lime','0,5 st'),ing('Röd currypasta','1 tsk'),ing('Salt','0,5 tsk'),ing('Oregano','1 tsk')]},
+  {name:'Köttfärsbiffar/bullar med sås och potatis',category:'Kött',servings:4,tags:['klassiker','veggoalternativ'],notes:'Biffar eller bullar med potatis och gräddsås. Veggo: veggobullar och grönsaksfond.',ingredients:[ing('Potatis','1,5 kg'),ing('Ströbröd'),ing('Ägg'),ing('Färs','500 g'),ing('Ev. senap'),ing('Kalvfond'),ing('Smör'),ing('Mjölk/grädde'),ing('Salt/peppar'),ing('Grädde'),ing('Ev. soja'),ing('Veggobullar'),ing('Grönsaksfond')]},
+  {name:'Laxsida med ingefära',category:'Fisk',servings:6,tags:['lax','bjudmat'],notes:'Lax med ingefära, citrongräs, lök, chili och citron. Sås på crème fraîche, vitlök, tångkaviar och citron.',ingredients:[ing('Lax','1,5 kg'),ing('Potatis','2 kg'),ing('Crème fraîche','5 dl'),ing('Tångkaviar','röd, 1 burk'),ing('Citrongräs','2 st'),ing('Ingefära','5 cm'),ing('Schalottenlök/salladslök','2 st'),ing('Citron','1 st'),ing('Chili/chiliflakes'),ing('Vitlök','5-6 klyftor'),ing('Salt/peppar'),ing('Olja')]},
+  {name:'Rödbetspaj',category:'Vegetariskt',servings:4,tags:['vegetarisk','paj'],notes:'Paj med rödbetor, fetaost, oliver och solrosfrön.',ingredients:[ing('Rödbetor','4 stora, ca 700 g'),ing('Salladslök','3 st'),ing('Kalamataoliver','urkärnade'),ing('Fetaost','150 g'),ing('Solrosfrön'),ing('Ägg','4 st'),ing('Grädde','2,5 dl'),ing('Peppar'),ing('Smör','150 g'),ing('Dinkelmjöl','4 dl')]},
+  {name:'Halloumi tacos',category:'Tacos',servings:4,tags:['vegetarisk','tacos'],notes:'Tacos med halloumi, svarta bönor och avokadokräm.',ingredients:[ing('Svarta bönor','1 förp kokta'),ing('Majs','2 dl fryst tinad eller annat'),ing('Mias tacokrydda'),ing('Halloumi','200 g'),ing('Rapsolja'),ing('Tacosbröd'),ing('Sallad'),ing('Mias tacosås'),ing('Avokado','2 st'),ing('Lime/citron','1 msk pressad'),ing('Gräddfil','1 dl'),ing('Salt'),ing('Svartpeppar')]},
+  {name:'Lax och spenatröra',category:'Fisk',servings:4,tags:['lax','snabb'],notes:'Lax med spenatröra. Servera med pasta, ris eller potatis.',ingredients:['Lax','Fryst hackad spenat','Crème fraîche','Vitlök/vitlöksolja','Salt','Pasta/ris/potatis','Ev. parmesan','Ev. ingefära eller pepparrot'].map(x=>ing(x))},
+  {name:'Mias tacos tillbehör',category:'Tillbehör',servings:4,tags:['sås','krydda'],notes:'Tacosås och tacokrydda.',ingredients:['Chili','Salladslök','Olja','Krossade tomater','Vitvinsvinäger','Socker','Salt','Chilipulver','Anchochilipulver','Paprikakrydda','Spiskummin','Oregano','Råsocker'].map(x=>ing(x))},
+  {name:'Våran sallad',category:'Sallad',servings:4,tags:['tillbehör','fräsch'],notes:'Familjens standardsallad med möjlighet till extra protein/tillbehör.',ingredients:['Grönsallad/babyspenat','Tomat','Ananas','Mozzarella','Avokado','Paprika','Frön','Oliver','Ev. halloumi','Ev. majs','Ev. gurka','Ev. morot','Ev. fetaost'].map(x=>ing(x))},
+  {name:'Hamburgare med bröd',category:'Burgare',servings:4,tags:['barnvänlig','helg'],notes:'Hamburgare eller veggoburgare med bröd och tillbehör.',ingredients:['Hamburgare','Veggoburgare','Hamburgerbröd','Glutenfritt hamburgerbröd','Sallad/babyspenat','Tomat','Avokado','Dressing','Ketchup','Senap','Ost','Ev. pommes'].map(x=>ing(x))},
+  {name:'Vegetarisk lasagne',category:'Vegetariskt',servings:4,tags:['vegetarisk','ugn'],notes:'Vegetarisk lasagne med morötter, tomat, spenat och ost.',ingredients:[ing('Morötter','ca 2-3 st'),ing('Salladslök'),ing('Krossade/passerade tomater','x 2'),ing('Crème fraîche','minst 2 dl'),ing('Fryst bladspenat','200 g'),ing('Fetaost','150 g'),ing('Riven ost','150 g'),ing('Basilika'),ing('Lasagneplattor'),ing('Ev. linser')]},
+  {name:'Frukost',category:'Frukost',servings:4,tags:['baslista'],notes:'Frukostbaslista.',ingredients:['Yoghurt','Mjölk','Ägg','Skinka','Korv','Ost','Leverpastej','Kaffe'].map(x=>ing(x))},
+  {name:'Wasabilaxpasta',category:'Pasta',servings:4,tags:['lax','snabb'],notes:'Pasta med wasabi, crème fraîche, parmesan, babyspenat och lax.',ingredients:['Wasabi','Crème fraîche','Parmesanost','Babyspenat','Varmrökt lax/lax','Pasta'].map(x=>ing(x))},
+  {name:'Susannes skinksås',category:'Pasta',servings:4,tags:['snabb','skinka'],notes:'Skinksås till pasta. Servera majs till.',ingredients:['Pasta','Strimlad skinka','Crème fraîche','Svartpeppar','Paprikapulver','Majs'].map(x=>ing(x))},
+  {name:'Torskrygg i pepparrotssås',category:'Fisk',servings:4,tags:['fisk','potatis'],notes:'Torskrygg med potatis och pepparrotssås.',ingredients:['Potatis','Grädde','Pepparrot','Torsk','Rödbetor','Dill'].map(x=>ing(x))},
+  {name:'Korv med bröd',category:'Snabbmat',servings:4,tags:['barnvänlig','snabb'],notes:'Korv med bröd och tillbehör.',ingredients:['Grillkorv','Veggo grillkorv/cabanoss','Korvbröd','Glutenfria korvbröd','Bostongurka','Ketchup','Senap','Söt senap'].map(x=>ing(x))},
+  {name:'Fröknäcke',category:'Bakning',servings:8,tags:['snacks','tillbehör'],notes:'Fröknäcke med frön, majsmjöl och olivolja.',ingredients:['Linfrön','Chiafrön','Pumpakärnor','Solrosfrön','Majsmjöl','Olivolja','Salt/flingsalt'].map(x=>ing(x))},
+  {name:'Rotfrukter med tillbehör',category:'Ugnsrätt',servings:4,tags:['flexibel','veggoalternativ'],notes:'Ugnsrotfrukter med kött eller halloumi/oumph och bearnaisesås.',ingredients:['Potatis','Morötter','Palsternacka','Rödbetor','Kött','Oumph/halloumi','Zucchini/paprika','Bearnaisesås'].map(x=>ing(x))},
+  {name:'Sallad',category:'Sallad',servings:4,tags:['utkast','tillbehör','fräsch'],notes:'Utkast: enkel vardagssallad. Justera grönsaker och topping efter vad ni brukar ha hemma.',ingredients:['Sallad/babyspenat','Tomat','Gurka','Paprika','Majs','Avokado','Fetaost/mozzarella','Frön','Oliver','Dressing'].map(x=>ing(x))},
+  {name:'Tomtegröt',category:'Snabbmat',servings:4,tags:['utkast','barnvänlig','snabb'],notes:'Utkast: snabb risgrynsgröt/tomtegröt med enkla tillbehör.',ingredients:['Tomtegröt/risgrynsgröt','Mjölk','Kanel','Socker','Smörgås/bröd','Ost','Skinka'].map(x=>ing(x))},
+  {name:'Pannkaka',category:'Barnmat',servings:4,tags:['utkast','barnvänlig','billig'],notes:'Utkast: klassiska pannkakor. Servera med sylt, grädde eller frukt.',ingredients:[ing('Ägg','3 st'),ing('Mjölk','6 dl'),ing('Vetemjöl','2,5 dl'),ing('Salt','0,5 tsk'),ing('Smör'),ing('Sylt'),ing('Grädde'),ing('Frukt/bär')]},
+  {name:'Våffla',category:'Barnmat',servings:4,tags:['utkast','barnvänlig','helg'],notes:'Utkast: våfflor med sylt/grädde eller matigare topping.',ingredients:[ing('Vetemjöl','4 dl'),ing('Bakpulver','2 tsk'),ing('Mjölk','4 dl'),ing('Ägg','2 st'),ing('Smör','100 g'),ing('Salt'),ing('Sylt'),ing('Grädde'),ing('Bär/frukt')]},
+  {name:'Rotfrukter i ugn',category:'Ugnsrätt',servings:4,tags:['utkast','flexibel','veggoalternativ'],notes:'Utkast: rosta rotfrukter i ugn och servera med kött, fisk, halloumi eller oumph.',ingredients:['Potatis','Morötter','Palsternacka','Rödbetor','Rödlök','Zucchini/paprika','Olivolja','Salt','Peppar','Kött/fisk/halloumi/oumph','Bearnaisesås eller kall sås'].map(x=>ing(x))},
+  {name:'Kött',category:'Kött',servings:4,tags:['utkast','flexibel'],notes:'Utkast: generell köttmiddag när ni vill välja protein senare. Passar med potatis/ris, grönsaker och sås.',ingredients:['Kött','Potatis/ris/pasta','Grönsaker','Grädde/crème fraîche','Fond','Smör/olja','Salt','Peppar','Sås/tillbehör'].map(x=>ing(x))},
+  {name:'Fisk',category:'Fisk',servings:4,tags:['utkast','flexibel'],notes:'Utkast: generell fiskmiddag. Välj lax, torsk, fiskpinnar eller annan fisk och servera med potatis/ris och sås.',ingredients:['Fisk/lax/torsk','Potatis/ris','Grönsaker','Crème fraîche/grädde','Citron','Dill','Salt','Peppar','Sås/tillbehör'].map(x=>ing(x))},
+  {name:'Grönsaker',category:'Vegetariskt',servings:4,tags:['utkast','tillbehör','vegetariskt'],notes:'Utkast: extra grönsaksrätt eller stor grönsakssida till valfri middag.',ingredients:['Broccoli','Morötter','Paprika','Zucchini','Sallad/babyspenat','Tomat','Gurka','Olivolja','Salt','Peppar','Ev. fetaost/halloumi'].map(x=>ing(x))},
+  {name:'Vegetariska grytan',category:'Vegetariskt',servings:4,tags:['utkast','vegetarisk','gryta'],notes:'Utkast: tomatig vegetarisk gryta med linser/bönor och grönsaker. Servera med ris, pasta eller bröd.',ingredients:['Linser/bönor','Krossade/passerade tomater','Kokosmjölk eller grädde','Lök','Vitlök','Paprika','Zucchini','Morötter','Grönsaksfond','Curry/paprika/oregano','Ris/pasta/bröd'].map(x=>ing(x))},
+  {name:'Pizza',category:'Pizza',servings:4,tags:['utkast','barnvänlig','snabb'],notes:'Utkast: snabb pizza med färdig botten/pizzakit eller rester som topping.',ingredients:['Pizzadeg/pizzakit','Tomatsås','Riven ost','Skinka/salami/veggo','Mozzarella','Ananas','Paprika','Tomat','Oregano','Sallad'].map(x=>ing(x))},
+  {name:'Rester',category:'Snabbmat',servings:4,tags:['utkast','svinnsmart','snabb'],notes:'Utkast: planerad restmiddag. Lägg in det som finns hemma och komplettera med enkel bas.',ingredients:['Rester från veckan','Pasta/ris/potatis','Sallad/grönt','Crème fraîche/gräddfil','Bröd','Ost','Ev. ägg'].map(x=>ing(x))},
+  {name:'Matlåda',category:'Snabbmat',servings:4,tags:['utkast','svinnsmart','snabb'],notes:'Utkast: matlådedag. Bra när det redan finns färdig mat i kyl/frys.',ingredients:['Matlådor/rester','Sallad/grönt','Bröd','Frukt','Yoghurt eller mellanmål'].map(x=>ing(x))},
+  {name:'Havregrynsgröt',category:'Frukost',servings:4,tags:['utkast','frukost','billig'],notes:'Utkast: havregrynsgröt med mjölk och valfria tillbehör.',ingredients:[ing('Havregryn','4 dl'),ing('Vatten','8 dl'),ing('Salt'),ing('Mjölk'),ing('Sylt/äppelmos'),ing('Banan/frukt'),ing('Kanel')]},
+  {name:'Köttfärsbiffar',category:'Kött',servings:4,tags:['utkast','klassiker'],notes:'Utkast: köttfärsbiffar med potatis och gräddsås. Kan justeras till familjens variant.',ingredients:['Nötfärs/blandfärs','Ägg','Ströbröd','Mjölk/grädde','Lök','Salt','Peppar','Potatis','Grädde','Kalvfond','Lingonsylt','Grönsaker'].map(x=>ing(x))},
+  {name:'Köttbullar',category:'Kött',servings:4,tags:['utkast','barnvänlig','klassiker'],notes:'Utkast: köttbullar med potatis eller pasta, gräddsås och lingonsylt.',ingredients:['Köttfärs','Ägg','Ströbröd','Mjölk/grädde','Lök','Salt','Peppar','Potatis/pasta','Grädde','Kalvfond','Lingonsylt','Gurka/grönsaker'].map(x=>ing(x))},
+  {name:'Rödbetspaj m Oliver',category:'Vegetariskt',servings:4,tags:['utkast','vegetarisk','paj'],notes:'Utkast/variant på rödbetspajen med extra tydliga oliver.',ingredients:['Rödbetor','Kalamataoliver','Fetaost','Salladslök','Solrosfrön','Ägg','Grädde','Pajdeg','Salt','Peppar','Sallad'].map(x=>ing(x))},
+  {name:'Parmesanpaj m bladspenat',category:'Vegetariskt',servings:4,tags:['utkast','vegetarisk','paj'],notes:'Utkast: paj med bladspenat och parmesan. Bra som middag med sallad eller på buffé.',ingredients:['Pajdeg','Fryst bladspenat','Parmesanost','Riven ost','Ägg','Grädde/crème fraîche','Lök','Vitlök','Salt','Peppar','Sallad'].map(x=>ing(x))},
+  {name:'Kyckling ris',category:'Risrätt',servings:4,tags:['utkast','kyckling','ris'],notes:'Utkast: enkel kyckling med ris och valfri sås. Snabbare alternativ till kyckling/oumph med currysås.',ingredients:['Kyckling','Ris','Grädde/crème fraîche','Curry eller paprika','Fond','Lök','Paprika','Broccoli','Salt','Peppar'].map(x=>ing(x))},
+  {name:'Wok m currypasta kokosmjölk',category:'Vegetariskt',servings:4,tags:['utkast','wok','asiatiskt'],notes:'Utkast: wok med currypasta och kokosmjölk. Välj kyckling, oumph, halloumi eller bara grönsaker.',ingredients:['Wokgrönsaker','Kyckling/oumph/halloumi','Kokosmjölk','Röd currypasta','Ris eller nudlar','Lök','Vitlök','Lime','Soja','Olja','Salt'].map(x=>ing(x))},
+  {name:'Spenatsoppa',category:'Soppa',servings:4,tags:['utkast','vegetarisk','snabb'],notes:'Utkast: enkel spenatsoppa med ägg och bröd.',ingredients:['Fryst hackad spenat','Mjölk/grädde','Grönsaksfond','Lök','Vitlök','Ägg','Bröd','Salt','Peppar','Ev. muskot'].map(x=>ing(x))},
+  {name:'Potatissoppa',category:'Soppa',servings:4,tags:['utkast','vegetarisk','billig'],notes:'Utkast: krämig potatissoppa. Kan göras med purjolök och toppas med bacon eller ost.',ingredients:['Potatis','Purjolök/lök','Grönsaksfond','Grädde/mjölk','Smör/olja','Salt','Peppar','Bröd','Ev. bacon','Ev. ost'].map(x=>ing(x))},
+  {name:'Fisk i pepparrotssås',category:'Fisk',servings:4,tags:['utkast','fisk','potatis'],notes:'Utkast: fisk i gräddig pepparrotssås. Bygger på torskryggsreceptet men mer generellt.',ingredients:['Torsk/fiskfilé','Potatis','Grädde','Pepparrot','Dill','Rödbetor','Citron','Salt','Peppar'].map(x=>ing(x))},
+  {name:'Fisk m kaviar',category:'Fisk',servings:4,tags:['utkast','fisk','vardag'],notes:'Utkast: fiskgratäng/fisk i ugn med kaviar och crème fraîche. Servera med potatis eller ris.',ingredients:['Torsk/fiskfilé','Crème fraîche','Kaviar','Grädde/mjölk','Dill/gräslök','Citron','Potatis/ris','Salt','Peppar','Grönsaker'].map(x=>ing(x))},
+  {name:'Panerad fisk remouladsås',category:'Fisk',servings:4,tags:['utkast','barnvänlig','snabb'],notes:'Utkast: panerad fisk eller fiskpinnar med potatis och remouladsås.',ingredients:['Panerad fisk/fiskpinnar','Potatis','Remouladsås','Ärtor','Citron','Sallad/grönt','Salt'].map(x=>ing(x))}
+].map(r=>({...r,id:idFromName(r.name)}));
+
+const recipeLinkSuggestionRows = [
+  [
+    "Tacos",
+    [
+      {
+        "title": "ICA: Tacos",
+        "url": "https://www.ica.se/recept/tacos-5344/"
+      },
+      {
+        "title": "Coop: Tacos",
+        "url": "https://www.coop.se/recept/tacos/"
+      },
+      {
+        "title": "Receptfavoriter: Tacos",
+        "url": "https://receptfavoriter.se/recept/tacos.html"
+      }
+    ]
+  ],
+  [
+    "Veggosås",
+    [
+      {
+        "title": "Arla: Vegetarisk köttfärssås",
+        "url": "https://www.arla.se/recept/vegetarisk-kottfarssas/"
+      },
+      {
+        "title": "Coop: Vegetarisk köttfärssås",
+        "url": "https://www.coop.se/recept/vegetarisk-kottfarssas/"
+      }
+    ]
+  ],
+  [
+    "Köttfärssås",
+    [
+      {
+        "title": "Arla: Köttfärssås",
+        "url": "https://www.arla.se/recept/kottfarssas/"
+      },
+      {
+        "title": "Coop: Köttfärssås",
+        "url": "https://www.coop.se/recept/kottfarssas/"
+      },
+      {
+        "title": "Receptfavoriter: Köttfärssås",
+        "url": "https://receptfavoriter.se/recept/kottfarssas.html"
+      }
+    ]
+  ],
+  [
+    "Ugnsstekt falukorv/halloumi",
+    [
+      {
+        "title": "Arla: Ugnsfalukorv",
+        "url": "https://www.arla.se/recept/ugnsfalukorv/"
+      },
+      {
+        "title": "ICA: Ugnsstekt falukorv",
+        "url": "https://www.ica.se/recept/ugnsstekt-falukorv-5343/"
+      },
+      {
+        "title": "Coop: Ugnsfalukorv",
+        "url": "https://www.coop.se/recept/ugnsfalukorv/"
+      }
+    ]
+  ],
+  [
+    "Kyckling/oumph med ris",
+    [
+      {
+        "title": "Arla: Kyckling med currysås",
+        "url": "https://www.arla.se/recept/kyckling-med-currysas/"
+      },
+      {
+        "title": "Coop: Kyckling i currysås",
+        "url": "https://www.coop.se/recept/kyckling-i-currysas/"
+      }
+    ]
+  ],
+  [
+    "Kassler/halloumi med ananas",
+    [
+      {
+        "title": "Arla: Kasslergratäng med ananas",
+        "url": "https://www.arla.se/recept/kasslergratang-med-ananas/"
+      },
+      {
+        "title": "Coop: Kassler med ananas",
+        "url": "https://www.coop.se/recept/kassler-med-ananas/"
+      }
+    ]
+  ],
+  [
+    "Halloumistroganoﬀ",
+    [
+      {
+        "title": "ICA: Halloumistroganoff",
+        "url": "https://www.ica.se/recept/halloumistroganoff-722769/"
+      },
+      {
+        "title": "ICA: Halloumistroganoff med crème fraiche",
+        "url": "https://www.ica.se/recept/halloumistroganoff-med-creme-fraiche-727222/"
+      },
+      {
+        "title": "Coop: Halloumi stroganoff",
+        "url": "https://www.coop.se/recept/halloumi-stroganoff/"
+      }
+    ]
+  ],
+  [
+    "Korvstroganoff",
+    [
+      {
+        "title": "ICA: Korvstroganoff med ris",
+        "url": "https://www.ica.se/recept/korvstroganoff-med-ris-533512/"
+      },
+      {
+        "title": "Coop: Korv Stroganoff med krossade tomater",
+        "url": "https://www.coop.se/recept/korv-stroganoff-med-krossade-tomater/"
+      },
+      {
+        "title": "Köket: Klassisk krämig korvstroganoff",
+        "url": "https://www.koket.se/klassisk-kramig-korvstroganoff-med-tagliatelle"
+      },
+      {
+        "title": "Arla: Korv stroganoff med potatismos",
+        "url": "https://www.arla.se/recept/korv-stroganoff-med-potatismos/"
+      }
+    ]
+  ],
+  [
+    "Mias special sallad/bowl",
+    [
+      {
+        "title": "ICA: Quinoabowl",
+        "url": "https://www.ica.se/recept/quinoabowl-med-fetaost-och-avokado-724151/"
+      },
+      {
+        "title": "Arla: Quinoasallad",
+        "url": "https://www.arla.se/recept/quinoasallad/"
+      }
+    ]
+  ],
+  [
+    "BP med potatisbullar",
+    [
+      {
+        "title": "Scan: Blodpudding med potatisbullar",
+        "url": "https://www.scan.se/recept/blodpudding-med-potatisbullar/"
+      },
+      {
+        "title": "Receptfavoriter: Blodpudding",
+        "url": "https://receptfavoriter.se/recept/blodpudding.html"
+      }
+    ]
+  ],
+  [
+    "Plockmat barnen",
+    [
+      {
+        "title": "ICA: Barnens plockmat",
+        "url": "https://www.ica.se/recept/barnens-plockmat-720216/"
+      },
+      {
+        "title": "Arla: Plockmat",
+        "url": "https://www.arla.se/recept/plockmat/"
+      }
+    ]
+  ],
+  [
+    "Baguett med varmrökt lax à la Mia",
+    [
+      {
+        "title": "Arla: Baguette med varmrökt lax",
+        "url": "https://www.arla.se/recept/baguette-med-varmrokt-lax/"
+      },
+      {
+        "title": "Coop: Baguette med varmrökt lax",
+        "url": "https://www.coop.se/recept/baguette-med-varmrokt-lax/"
+      }
+    ]
+  ],
+  [
+    "Hemmagjord pizza",
+    [
+      {
+        "title": "Arla: Hemgjord pizza",
+        "url": "https://www.arla.se/recept/hemgjord-pizza/"
+      },
+      {
+        "title": "ICA: Pizzadeg",
+        "url": "https://www.ica.se/recept/pizzadeg-713099/"
+      },
+      {
+        "title": "Receptfavoriter: Pizzadeg",
+        "url": "https://receptfavoriter.se/recept/pizzadeg.html"
+      }
+    ]
+  ],
+  [
+    "Fiskpinnar med potatis",
+    [
+      {
+        "title": "ICA: Fiskpinnar med potatismos",
+        "url": "https://www.ica.se/recept/fiskpinnar-med-potatismos-726573/"
+      },
+      {
+        "title": "Coop: Fiskpinnar med remouladsås",
+        "url": "https://www.coop.se/recept/fiskpinnar-med-remouladsas/"
+      }
+    ]
+  ],
+  [
+    "Pasta/pesto",
+    [
+      {
+        "title": "Arla: Pasta pesto",
+        "url": "https://www.arla.se/recept/pasta-pesto/"
+      },
+      {
+        "title": "Coop: Pasta pesto",
+        "url": "https://www.coop.se/recept/pasta-pesto/"
+      },
+      {
+        "title": "Receptfavoriter: Pasta med pesto",
+        "url": "https://receptfavoriter.se/recept/pasta-med-pesto.html"
+      }
+    ]
+  ],
+  [
+    "Fläskfilé grönpepparsås",
+    [
+      {
+        "title": "Arla: Fläskfilé med grönpepparsås",
+        "url": "https://www.arla.se/recept/flaskfile-med-gronpepparsas/"
+      },
+      {
+        "title": "Köket: Fläskfilé med grönpepparsås",
+        "url": "https://www.koket.se/flaskfile-med-gronpepparsas"
+      },
+      {
+        "title": "Receptfavoriter: Grönpepparsås",
+        "url": "https://receptfavoriter.se/recept/gronpepparsas.html"
+      }
+    ]
+  ],
+  [
+    "Lax i kokosmjölk",
+    [
+      {
+        "title": "ICA: Lax i kokosmjölk",
+        "url": "https://www.ica.se/recept/lax-i-kokosmjolk-724711/"
+      },
+      {
+        "title": "Coop: Lax med kokosmjölk",
+        "url": "https://www.coop.se/recept/lax-med-kokosmjolk/"
+      },
+      {
+        "title": "Arla: Laxgryta med kokosmjölk",
+        "url": "https://www.arla.se/recept/laxgryta-med-kokosmjolk/"
+      }
+    ]
+  ],
+  [
+    "Köttfärsbiffar/bullar med sås och potatis",
+    [
+      {
+        "title": "Arla: Köttfärsbiffar",
+        "url": "https://www.arla.se/recept/kottfarsbiffar/"
+      },
+      {
+        "title": "Coop: Köttfärsbiffar med gräddsås",
+        "url": "https://www.coop.se/recept/kottfarsbiffar-med-graddsas/"
+      },
+      {
+        "title": "Arla: Köttbullar",
+        "url": "https://www.arla.se/recept/kottbullar/"
+      }
+    ]
+  ],
+  [
+    "Laxsida med ingefära",
+    [
+      {
+        "title": "ICA: Laxsida i ugn",
+        "url": "https://www.ica.se/recept/laxsida-i-ugn-722171/"
+      },
+      {
+        "title": "Coop: Laxsida med ingefära",
+        "url": "https://www.coop.se/recept/laxsida-med-ingefara/"
+      },
+      {
+        "title": "Arla: Hel laxsida i ugn",
+        "url": "https://www.arla.se/recept/hel-laxsida-i-ugn/"
+      }
+    ]
+  ],
+  [
+    "Rödbetspaj",
+    [
+      {
+        "title": "Arla: Rödbetspaj",
+        "url": "https://www.arla.se/recept/rodbetspaj/"
+      },
+      {
+        "title": "Coop: Rödbetspaj med fetaost",
+        "url": "https://www.coop.se/recept/rodbetspaj-med-fetaost/"
+      },
+      {
+        "title": "Köket: Rödbetspaj",
+        "url": "https://www.koket.se/rodbetspaj"
+      }
+    ]
+  ],
+  [
+    "Halloumi tacos",
+    [
+      {
+        "title": "ICA: Halloumitacos",
+        "url": "https://www.ica.se/recept/halloumitacos-722398/"
+      },
+      {
+        "title": "Coop: Halloumitacos",
+        "url": "https://www.coop.se/recept/halloumitacos/"
+      },
+      {
+        "title": "Köket: Halloumitacos",
+        "url": "https://www.koket.se/halloumitacos"
+      }
+    ]
+  ],
+  [
+    "Lax och spenatröra",
+    [
+      {
+        "title": "Arla: Lax med spenat",
+        "url": "https://www.arla.se/recept/lax-med-spenat/"
+      },
+      {
+        "title": "Coop: Lax med spenat",
+        "url": "https://www.coop.se/recept/lax-med-spenat/"
+      },
+      {
+        "title": "ICA: Laxpasta med spenat",
+        "url": "https://www.ica.se/recept/laxpasta-med-spenat-716208/"
+      }
+    ]
+  ],
+  [
+    "Mias tacos tillbehör",
+    [
+      {
+        "title": "ICA: Tacosås",
+        "url": "https://www.ica.se/recept/tacosas-713715/"
+      },
+      {
+        "title": "Receptfavoriter: Tacokrydda",
+        "url": "https://receptfavoriter.se/recept/tacokrydda.html"
+      },
+      {
+        "title": "Köket: Tacokrydda",
+        "url": "https://www.koket.se/tacokrydda"
+      }
+    ]
+  ],
+  [
+    "Våran sallad",
+    [
+      {
+        "title": "Arla: Sallad med mozzarella",
+        "url": "https://www.arla.se/recept/sallad-med-mozzarella/"
+      },
+      {
+        "title": "Coop: Sallad med fetaost",
+        "url": "https://www.coop.se/recept/sallad-med-fetaost/"
+      }
+    ]
+  ],
+  [
+    "Hamburgare med bröd",
+    [
+      {
+        "title": "Arla: Hamburgare",
+        "url": "https://www.arla.se/recept/hamburgare/"
+      },
+      {
+        "title": "Coop: Hamburgare",
+        "url": "https://www.coop.se/recept/hamburgare/"
+      },
+      {
+        "title": "Receptfavoriter: Hamburgare",
+        "url": "https://receptfavoriter.se/recept/hamburgare.html"
+      }
+    ]
+  ],
+  [
+    "Vegetarisk lasagne",
+    [
+      {
+        "title": "Arla: Vegetarisk lasagne",
+        "url": "https://www.arla.se/recept/vegetarisk-lasagne/"
+      },
+      {
+        "title": "Coop: Vegetarisk lasagne",
+        "url": "https://www.coop.se/recept/vegetarisk-lasagne/"
+      },
+      {
+        "title": "ICA: Vegetarisk lasagne",
+        "url": "https://www.ica.se/recept/vegetarisk-lasagne-716948/"
+      }
+    ]
+  ],
+  [
+    "Frukost",
+    [
+      {
+        "title": "ICA: Frukostrecept",
+        "url": "https://www.ica.se/recept/frukost/"
+      },
+      {
+        "title": "Arla: Frukost",
+        "url": "https://www.arla.se/recept/frukost/"
+      }
+    ]
+  ],
+  [
+    "Wasabilaxpasta",
+    [
+      {
+        "title": "ICA: Wasabilaxpasta",
+        "url": "https://www.ica.se/recept/wasabilaxpasta-719690/"
+      },
+      {
+        "title": "Köket: Wasabilaxpasta",
+        "url": "https://www.koket.se/wasabilaxpasta"
+      }
+    ]
+  ],
+  [
+    "Susannes skinksås",
+    [
+      {
+        "title": "Arla: Pastasås med skinka",
+        "url": "https://www.arla.se/recept/pastasas-med-skinka/"
+      },
+      {
+        "title": "Coop: Pasta med skinksås",
+        "url": "https://www.coop.se/recept/pasta-med-skinksas/"
+      }
+    ]
+  ],
+  [
+    "Torskrygg i pepparrotssås",
+    [
+      {
+        "title": "Arla: Torsk i pepparrotssås",
+        "url": "https://www.arla.se/recept/torsk-i-pepparrotssas/"
+      },
+      {
+        "title": "Coop: Torsk med pepparrotssås",
+        "url": "https://www.coop.se/recept/torsk-med-pepparrotssas/"
+      },
+      {
+        "title": "Receptfavoriter: Torsk med pepparrotssås",
+        "url": "https://receptfavoriter.se/recept/torsk-med-pepparrotssas.html"
+      }
+    ]
+  ],
+  [
+    "Korv med bröd",
+    [
+      {
+        "title": "ICA: Korv med bröd",
+        "url": "https://www.ica.se/recept/korv-med-brod-713531/"
+      },
+      {
+        "title": "Coop: Korv med bröd",
+        "url": "https://www.coop.se/recept/korv-med-brod/"
+      }
+    ]
+  ],
+  [
+    "Fröknäcke",
+    [
+      {
+        "title": "Arla: Fröknäcke",
+        "url": "https://www.arla.se/recept/froknacke/"
+      },
+      {
+        "title": "ICA: Fröknäcke",
+        "url": "https://www.ica.se/recept/froknacke-713734/"
+      },
+      {
+        "title": "Coop: Fröknäcke",
+        "url": "https://www.coop.se/recept/froknacke/"
+      }
+    ]
+  ],
+  [
+    "Rotfrukter med tillbehör",
+    [
+      {
+        "title": "Arla: Rostade rotfrukter",
+        "url": "https://www.arla.se/recept/rostade-rotfrukter/"
+      },
+      {
+        "title": "Coop: Rotfrukter i ugn",
+        "url": "https://www.coop.se/recept/rotfrukter-i-ugn/"
+      },
+      {
+        "title": "Receptfavoriter: Ugnsrostade rotfrukter",
+        "url": "https://receptfavoriter.se/recept/ugnsrostade-rotfrukter.html"
+      }
+    ]
+  ],
+  [
+    "Sallad",
+    [
+      {
+        "title": "ICA: Salladsrecept",
+        "url": "https://www.ica.se/recept/sallad/"
+      },
+      {
+        "title": "Arla: Sallad",
+        "url": "https://www.arla.se/recept/sallad/"
+      }
+    ]
+  ],
+  [
+    "Tomtegröt",
+    [
+      {
+        "title": "Arla: Risgrynsgröt",
+        "url": "https://www.arla.se/recept/risgrynsgrot/"
+      },
+      {
+        "title": "ICA: Risgrynsgröt",
+        "url": "https://www.ica.se/recept/risgrynsgrot-713710/"
+      },
+      {
+        "title": "Receptfavoriter: Risgrynsgröt",
+        "url": "https://receptfavoriter.se/recept/risgrynsgroet.html"
+      }
+    ]
+  ],
+  [
+    "Pannkaka",
+    [
+      {
+        "title": "Arla: Klassiska pannkakor",
+        "url": "https://www.arla.se/recept/klassiska-pannkakor/"
+      },
+      {
+        "title": "Coop: Pannkakor",
+        "url": "https://www.coop.se/recept/pannkakor/"
+      },
+      {
+        "title": "Receptfavoriter: Pannkakor",
+        "url": "https://receptfavoriter.se/recept/pannkakor.html"
+      }
+    ]
+  ],
+  [
+    "Våffla",
+    [
+      {
+        "title": "Arla: Frasvåfflor",
+        "url": "https://www.arla.se/recept/frasvafflor/"
+      },
+      {
+        "title": "Coop: Våfflor",
+        "url": "https://www.coop.se/recept/vafflor/"
+      },
+      {
+        "title": "Receptfavoriter: Våfflor",
+        "url": "https://receptfavoriter.se/recept/vafflor.html"
+      }
+    ]
+  ],
+  [
+    "Rotfrukter i ugn",
+    [
+      {
+        "title": "Arla: Rostade rotfrukter",
+        "url": "https://www.arla.se/recept/rostade-rotfrukter/"
+      },
+      {
+        "title": "Coop: Rotfrukter i ugn",
+        "url": "https://www.coop.se/recept/rotfrukter-i-ugn/"
+      }
+    ]
+  ],
+  [
+    "Kött",
+    [
+      {
+        "title": "Arla: Köttrecept",
+        "url": "https://www.arla.se/recept/kott/"
+      },
+      {
+        "title": "ICA: Köttrecept",
+        "url": "https://www.ica.se/recept/kott/"
+      }
+    ]
+  ],
+  [
+    "Fisk",
+    [
+      {
+        "title": "Arla: Fiskrecept",
+        "url": "https://www.arla.se/recept/fisk/"
+      },
+      {
+        "title": "ICA: Fiskrecept",
+        "url": "https://www.ica.se/recept/fisk/"
+      }
+    ]
+  ],
+  [
+    "Grönsaker",
+    [
+      {
+        "title": "ICA: Grönsaksrecept",
+        "url": "https://www.ica.se/recept/gronsaker/"
+      },
+      {
+        "title": "Arla: Grönsaker",
+        "url": "https://www.arla.se/recept/gronsaker/"
+      }
+    ]
+  ],
+  [
+    "Vegetariska grytan",
+    [
+      {
+        "title": "ICA: Vegetarisk gryta",
+        "url": "https://www.ica.se/recept/vegetarisk-gryta-723717/"
+      },
+      {
+        "title": "Coop: Vegetarisk gryta",
+        "url": "https://www.coop.se/recept/vegetarisk-gryta/"
+      },
+      {
+        "title": "Arla: Vegetarisk gryta",
+        "url": "https://www.arla.se/recept/vegetarisk-gryta/"
+      }
+    ]
+  ],
+  [
+    "Pizza",
+    [
+      {
+        "title": "Arla: Pizza",
+        "url": "https://www.arla.se/recept/pizza/"
+      },
+      {
+        "title": "Coop: Pizza",
+        "url": "https://www.coop.se/recept/pizza/"
+      },
+      {
+        "title": "Receptfavoriter: Pizza",
+        "url": "https://receptfavoriter.se/recept/pizza.html"
+      }
+    ]
+  ],
+  [
+    "Rester",
+    [
+      {
+        "title": "ICA: Restfest",
+        "url": "https://www.ica.se/recept/restfest/"
+      },
+      {
+        "title": "Coop: Restmat",
+        "url": "https://www.coop.se/recept/restmat/"
+      }
+    ]
+  ],
+  [
+    "Matlåda",
+    [
+      {
+        "title": "ICA: Matlådor",
+        "url": "https://www.ica.se/recept/matlada/"
+      },
+      {
+        "title": "Arla: Matlåda",
+        "url": "https://www.arla.se/recept/matlada/"
+      }
+    ]
+  ],
+  [
+    "Havregrynsgröt",
+    [
+      {
+        "title": "Arla: Havregrynsgröt",
+        "url": "https://www.arla.se/recept/havregrynsgrot/"
+      },
+      {
+        "title": "ICA: Havregrynsgröt",
+        "url": "https://www.ica.se/recept/havregrynsgrot-713711/"
+      },
+      {
+        "title": "Receptfavoriter: Havregrynsgröt",
+        "url": "https://receptfavoriter.se/recept/havregrynsgroet.html"
+      }
+    ]
+  ],
+  [
+    "Köttfärsbiffar",
+    [
+      {
+        "title": "Arla: Köttfärsbiffar",
+        "url": "https://www.arla.se/recept/kottfarsbiffar/"
+      },
+      {
+        "title": "Coop: Köttfärsbiffar med gräddsås",
+        "url": "https://www.coop.se/recept/kottfarsbiffar-med-graddsas/"
+      }
+    ]
+  ],
+  [
+    "Köttbullar",
+    [
+      {
+        "title": "Arla: Köttbullar",
+        "url": "https://www.arla.se/recept/kottbullar/"
+      },
+      {
+        "title": "Coop: Köttbullar med gräddsås",
+        "url": "https://www.coop.se/recept/kottbullar-med-graddsas/"
+      },
+      {
+        "title": "Receptfavoriter: Köttbullar",
+        "url": "https://receptfavoriter.se/recept/koettbullar.html"
+      }
+    ]
+  ],
+  [
+    "Rödbetspaj m Oliver",
+    [
+      {
+        "title": "Arla: Rödbetspaj",
+        "url": "https://www.arla.se/recept/rodbetspaj/"
+      },
+      {
+        "title": "Coop: Rödbetspaj med fetaost",
+        "url": "https://www.coop.se/recept/rodbetspaj-med-fetaost/"
+      }
+    ]
+  ],
+  [
+    "Parmesanpaj m bladspenat",
+    [
+      {
+        "title": "Arla: Spenatpaj",
+        "url": "https://www.arla.se/recept/spenatpaj/"
+      },
+      {
+        "title": "Coop: Spenatpaj med parmesan",
+        "url": "https://www.coop.se/recept/spenatpaj-med-parmesan/"
+      },
+      {
+        "title": "Köket: Spenatpaj med parmesan",
+        "url": "https://www.koket.se/spenatpaj-med-parmesan"
+      }
+    ]
+  ],
+  [
+    "Kyckling ris",
+    [
+      {
+        "title": "Arla: Kyckling med ris",
+        "url": "https://www.arla.se/recept/kyckling-med-ris/"
+      },
+      {
+        "title": "Coop: Kyckling och ris",
+        "url": "https://www.coop.se/recept/kyckling-och-ris/"
+      }
+    ]
+  ],
+  [
+    "Wok m currypasta kokosmjölk",
+    [
+      {
+        "title": "ICA: Wok med kokosmjölk",
+        "url": "https://www.ica.se/recept/wok-med-kokosmjolk-721129/"
+      },
+      {
+        "title": "Coop: Wok med röd curry",
+        "url": "https://www.coop.se/recept/wok-med-rod-curry/"
+      },
+      {
+        "title": "Arla: Wok med kokosmjölk",
+        "url": "https://www.arla.se/recept/wok-med-kokosmjolk/"
+      }
+    ]
+  ],
+  [
+    "Spenatsoppa",
+    [
+      {
+        "title": "Arla: Spenatsoppa",
+        "url": "https://www.arla.se/recept/spenatsoppa/"
+      },
+      {
+        "title": "Coop: Spenatsoppa",
+        "url": "https://www.coop.se/recept/spenatsoppa/"
+      },
+      {
+        "title": "Receptfavoriter: Spenatsoppa",
+        "url": "https://receptfavoriter.se/recept/spenatsoppa.html"
+      }
+    ]
+  ],
+  [
+    "Potatissoppa",
+    [
+      {
+        "title": "Arla: Potatis- och purjolökssoppa",
+        "url": "https://www.arla.se/recept/potatis--och-purjolokssoppa/"
+      },
+      {
+        "title": "Coop: Potatis- och purjolökssoppa",
+        "url": "https://www.coop.se/recept/potatis-och-purjolokssoppa/"
+      },
+      {
+        "title": "Receptfavoriter: Potatissoppa",
+        "url": "https://receptfavoriter.se/recept/potatissoppa.html"
+      }
+    ]
+  ],
+  [
+    "Fisk i pepparrotssås",
+    [
+      {
+        "title": "Arla: Torsk i pepparrotssås",
+        "url": "https://www.arla.se/recept/torsk-i-pepparrotssas/"
+      },
+      {
+        "title": "Coop: Torsk med pepparrotssås",
+        "url": "https://www.coop.se/recept/torsk-med-pepparrotssas/"
+      }
+    ]
+  ],
+  [
+    "Fisk m kaviar",
+    [
+      {
+        "title": "Arla: Fiskgratäng med kaviar",
+        "url": "https://www.arla.se/recept/fiskgratang-med-kaviar/"
+      },
+      {
+        "title": "Coop: Fisk med kaviar",
+        "url": "https://www.coop.se/recept/fisk-med-kaviar/"
+      },
+      {
+        "title": "Receptfavoriter: Fiskgratäng med kaviar",
+        "url": "https://receptfavoriter.se/recept/fiskgratang-med-kaviar.html"
+      }
+    ]
+  ],
+  [
+    "Panerad fisk remouladsås",
+    [
+      {
+        "title": "ICA: Panerad fisk med remoulad",
+        "url": "https://www.ica.se/recept/panerad-fisk-med-remoulad-721877/"
+      },
+      {
+        "title": "Coop: Panerad fisk med remouladsås",
+        "url": "https://www.coop.se/recept/panerad-fisk-med-remouladsas/"
+      },
+      {
+        "title": "Arla: Remouladsås",
+        "url": "https://www.arla.se/recept/remouladsas/"
+      }
+    ]
+  ]
+];
+// Tidigare version la in många gissade direktlänkar. Några blev 404 när sajterna ändrat URL:er.
+// Vi behåller listan bara för att kunna rensa bort de gamla auto-länkarna ur lokalt sparad data.
+const legacyAutoRecipeLinkUrls = new Set(recipeLinkSuggestionRows.flatMap(([name,links])=>(links||[]).map(l=>normalizeRecipeUrl(l.url||l.href||l.sourceUrl||''))).filter(Boolean));
+const recipeLinkSuggestions = {};
+function recipeSearchQuery(r){return encodeURIComponent(`${r?.name||'recept'} recept`);}
+function recipeSearchUrl(r,site=''){const sitePart=site?`site:${site} `:'';return `https://www.google.com/search?q=${encodeURIComponent(sitePart+(r?.name||'recept')+' recept')}`;}
+function recipeSearchLinks(r){return[
+  {title:'Sök recept',url:recipeSearchUrl(r)},
+  {title:'Sök ICA',url:recipeSearchUrl(r,'ica.se/recept')},
+  {title:'Sök Arla',url:recipeSearchUrl(r,'arla.se/recept')},
+  {title:'Sök Coop',url:recipeSearchUrl(r,'coop.se/recept')}
+];}
+
+const recipeMethods={
+  'tacos':'1. Stek köttfärs eller veggofärs och krydda med tacokrydda.\n2. Skär grönsaker och lägg upp alla tillbehör i skålar.\n3. Värm bröd om ni vill och servera med sås, ost och gräddfil/crème fraîche.',
+  'halloumi-tacos':'1. Skär halloumi i bitar och stek gyllene i lite rapsolja.\n2. Värm svarta bönor och majs med tacokrydda.\n3. Gör avokadokräm av avokado, lime/citron, gräddfil, salt och peppar.\n4. Servera i tacosbröd med sallad och tacosås.',
+  'pasta-pesto':'1. Koka pastan.\n2. Stek eller värm köttbullar, veggobullar eller halloumi.\n3. Blanda pastan med pesto och lite pastavatten.\n4. Servera med tomat/grönt och ev. ketchup till barnen.',
+  'sallad':'1. Skölj och skär grönsaker/frukt.\n2. Lägg sallad/babyspenat i botten och bygg med tomat, ananas, mozzarella, avokado och paprika.\n3. Toppa med frön och oliver. Lägg till halloumi, majs, gurka, morot eller fetaost vid behov.',
+  'våran-sallad':'1. Skölj sallad/babyspenat och lägg i stor skål.\n2. Skär tomat, ananas, mozzarella, avokado och paprika.\n3. Toppa med frön och oliver. Komplettera med halloumi, majs, gurka, morot eller fetaost om ni vill göra den matigare.',
+  'tomtegröt':'1. Värm tomtegröt/risgrynsgröt försiktigt i kastrull eller mikro.\n2. Rör om ofta så den inte bränner fast.\n3. Servera med mjölk, kanel/socker och gärna frukt eller smörgås.',
+  'pannkaka':'1. Vispa ihop mjöl, hälften av mjölken och salt till en slät smet.\n2. Vispa i resten av mjölken och äggen. Låt gärna vila 10 minuter.\n3. Stek tunna pannkakor i smör.\n4. Servera med sylt, grädde, bär eller frukt.',
+  'våffla':'1. Vispa ihop våffelsmeten enligt recept eller mix.\n2. Värm våffeljärnet ordentligt och smörj lätt.\n3. Grädda våfflorna gyllene och servera direkt med sylt, grädde, bär eller frukt.',
+  'korvstroganoff':'1. Skär falukorv och lök. Stek tills löken mjuknat och korven fått lite färg.\n2. Rör ner tomatpuré, chilisås, krossade/passerade tomater, fond och grädde.\n3. Låt puttra tills såsen tjocknat.\n4. Servera med ris.',
+  'halloumistrogano':'1. Skär halloumi och paprika. Stek halloumin gyllene och lägg åt sidan.\n2. Fräs paprika och salladslök/purjo. Rör ner tomatpuré, smoked paprika och oregano.\n3. Tillsätt passerade/krossade tomater och grädde. Lägg ev. i linser.\n4. Vänd ner halloumin mot slutet och servera med ris.',
+  'hamburgare-med-bröd':'1. Stek eller grilla hamburgare/veggoburgare.\n2. Värm bröden lätt.\n3. Skär sallad, tomat och avokado.\n4. Bygg burgarna med dressing, ketchup, senap och ost. Servera ev. med pommes.',
+  'korv-med-bröd':'1. Stek, grilla eller koka korv/veggokorv.\n2. Värm bröden.\n3. Servera med bostongurka, ketchup, senap och söt senap.',
+  'rotfrukter-i-ugn':'1. Sätt ugnen på ca 225°.\n2. Skala/skär potatis, morötter, palsternacka och rödbetor i bitar.\n3. Blanda med olja, salt och peppar på plåt.\n4. Rosta tills rotfrukterna är mjuka och fått färg. Servera med kött, halloumi/oumph och sås.',
+  'rotfrukter-med-tillbehör':'1. Sätt ugnen på ca 225°.\n2. Skär potatis, morötter, palsternacka, rödbetor, zucchini och paprika.\n3. Blanda med olja, salt och peppar och rosta tills allt är mjukt.\n4. Servera med kött, oumph eller halloumi och bearnaisesås.',
+  'kött':'1. Välj kött efter vad som finns hemma.\n2. Krydda med salt, peppar och valfri krydda.\n3. Stek eller grilla tills klart.\n4. Servera med potatis/ris/pasta och grönsaker.',
+  'fisk':'1. Lägg fisken i ugnsform eller stek i panna.\n2. Krydda med salt, peppar, citron och ev. dill.\n3. Tillaga tills fisken är genomvarm och lätt delar sig.\n4. Servera med potatis/ris och grönsaker.',
+  'grönsaker':'1. Skölj och skär grönsaker.\n2. Servera råa som plock, stek snabbt i panna eller rosta i ugn med olja, salt och peppar.\n3. Använd som tillbehör till veckans måltider.',
+  'vegetariska-grytan':'1. Fräs lök och vitlök i olja.\n2. Tillsätt paprika, zucchini/morot och kryddor.\n3. Rör ner krossade tomater, kokosmjölk/grädde, fond och linser/bönor.\n4. Låt puttra tills grönsakerna är mjuka. Servera med ris eller bröd.',
+  'lax-och-spenatröra':'1. Tillaga laxen i ugn eller stekpanna.\n2. Värm fryst hackad spenat med crème fraîche, vitlök/vitlöksolja och salt.\n3. Smaka av med citron, parmesan och ev. pepparrot eller ingefära.\n4. Servera med pasta, ris eller potatis.',
+  'vegetarisk-lasagne':'1. Fräs salladslök och rivna/skurna morötter.\n2. Tillsätt krossade/passerade tomater, basilika och ev. linser. Låt puttra.\n3. Varva tomatsås, bladspenat, crème fraîche, fetaost och lasagneplattor.\n4. Toppa med riven ost och grädda tills lasagnen är mjuk och gyllene.',
+  'pizza':'1. Använd pizzakit eller färdig botten.\n2. Bred på tomatsås och lägg på ost och valfri topping.\n3. Grädda enligt förpackningen eller tills osten bubblar och botten fått färg.',
+  'hemmagjord-pizza':'1. Blanda vetemjöl, bakpulver och salt. Rör ner vatten och olivolja till en deg.\n2. Kavla/tryck ut degen på plåt.\n3. Bred på tomatsås och lägg på ost, skinka/salami/mozzarella/ananas/paprika eller annan topping.\n4. Grädda varmt tills botten är klar och osten fått färg.',
+  'plockmat-barnen':'1. Skär upp små bitar av pålägg, ost, grönsaker och frukt.\n2. Lägg fram kex/smörgåsar, ägg och ev. smoothie/risifrutti.\n3. Servera som enkel plockmiddag eller lunch.',
+  'rester':'1. Plocka fram rester från kylen.\n2. Värm det som ska vara varmt och komplettera med sallad, bröd, pasta, ris eller potatis.\n3. Lägg upp som buffé så alla kan välja.',
+  'matlåda':'1. Välj en färdig rätt eller rester.\n2. Lägg i portionslåda med extra grönsaker och kolhydrat om det behövs.\n3. Kyl snabbt och märk gärna med innehåll/dag.',
+  'havregrynsgröt':'1. Koka havregryn, vatten/mjölk och lite salt under omrörning.\n2. Servera med mjölk och valfri topping som bär, banan, äpple, kanel eller sylt.',
+  'köttfärsbiffar':'1. Blanda färs med ägg, ströbröd, mjölk/grädde, salt, peppar och ev. senap.\n2. Forma biffar och stek i smör tills de är genomstekta.\n3. Gör gärna sås i pannan med grädde och fond. Servera med potatis.',
+  'köttbullar':'1. Blanda färs med ägg, ströbröd, mjölk/grädde, lök, salt och peppar.\n2. Rulla köttbullar och stek i omgångar.\n3. Servera med potatis, sås och lingonsylt.',
+  'köttfärsbiffar-bullar-med-sås-och-potatis':'1. Koka potatis.\n2. Blanda färs med ströbröd, ägg, mjölk/grädde, salt, peppar och ev. senap. Forma biffar eller bullar.\n3. Stek i smör.\n4. Gör sås med grädde, fond, salt, peppar och ev. soja. Servera med potatis.',
+  'rödbetspaj':'1. Förkoka eller rosta rödbetor tills de mjuknar.\n2. Gör pajdeg med smör och dinkelmjöl och förgrädda lätt.\n3. Fyll pajskalet med rödbetor, salladslök, oliver, fetaost och solrosfrön.\n4. Häll över äggstanning med grädde, salt och peppar. Grädda tills pajen stannat.',
+  'rödbetspaj-m-oliver':'1. Förkoka eller rosta rödbetor.\n2. Lägg pajdeg i form och förgrädda lätt.\n3. Fyll med rödbetor, oliver, fetaost och salladslök.\n4. Häll över äggstanning och grädda tills pajen fått färg.',
+  'parmesanpaj-m-bladspenat':'1. Förgrädda pajskal.\n2. Fräs bladspenat med lök/vitlök och krama ur överflödig vätska.\n3. Lägg spenat i pajskalet och toppa med parmesan/riven ost.\n4. Häll över äggstanning och grädda tills pajen stannat.',
+  'kyckling-ris':'1. Koka ris.\n2. Stek kyckling i bitar med salt, peppar och curry/paprika.\n3. Gör enkel sås med grädde/crème fraîche och fond eller servera med mangorajasås.\n4. Lägg till grönsaker.',
+  'kyckling-oumph-med-ris':'1. Koka ris.\n2. Stek kyckling eller oumph.\n3. Gör currysås: smält smör, rör ner curry, tillsätt mjölk/grädde och fond. Red med Maizena vid behov.\n4. Servera med ris och ev. mangorajasås.',
+  'wok-m-currypasta-kokosmjölk':'1. Stek kyckling, oumph eller tofu i het panna.\n2. Lägg i wokgrönsaker och fräs snabbt.\n3. Rör ner currypasta och kokosmjölk.\n4. Låt puttra kort och smaka av med lime/soja. Servera med ris eller nudlar.',
+  'spenatsoppa':'1. Fräs lök/vitlök i lite smör eller olja.\n2. Tillsätt spenat, mjölk/grädde och fond. Låt koka upp.\n3. Mixa slät om ni vill och smaka av med salt, peppar och ev. muskot.\n4. Servera med kokt ägg och bröd.',
+  'potatissoppa':'1. Skala och skär potatis och purjolök/lök.\n2. Fräs i smör/olja och tillsätt fond och vatten.\n3. Koka tills potatisen är mjuk. Mixa eller mosa lätt.\n4. Rör ner grädde/mjölk och smaka av. Toppa ev. med bacon eller ost.',
+  'torskrygg-i-pepparrotssås':'1. Koka potatis.\n2. Tillaga torsken försiktigt i ugn eller panna med salt och peppar.\n3. Värm grädde och smaka av med pepparrot och dill.\n4. Servera med rödbetor.',
+  'fisk-i-pepparrotssås':'1. Koka potatis.\n2. Lägg fisken i ugnsform och krydda med salt, peppar och citron.\n3. Gör sås på grädde, pepparrot och dill.\n4. Tillaga fisken och servera med sås, potatis och rödbetor.',
+  'fisk-m-kaviar':'1. Lägg fiskfilé i ugnsform.\n2. Blanda crème fraîche, kaviar, lite grädde/mjölk, dill/gräslök och citron.\n3. Häll såsen över fisken och tillaga i ugn tills fisken är klar.\n4. Servera med potatis eller ris och grönsaker.',
+  'köttfärssås':'1. Fräs lök och nötfärs.\n2. Tillsätt krossade/passerade tomater, ketchup, chilisås, oregano och kalvfond.\n3. Rör ner grädde och ev. rivna morötter.\n4. Låt puttra och servera med spaghetti.',
+  'lax-i-kokosmjölk':'1. Skär grönsakerna. Fräs rödlök, paprika och röd currypasta.\n2. Tillsätt kokosmjölk, broccoli och tomater.\n3. Lägg i laxen och låt sjuda försiktigt tills laxen är klar.\n4. Smaka av med lime, salt och oregano.',
+  'panerad-fisk-remouladsås':'1. Koka potatis.\n2. Tillaga panerad fisk/fiskpinnar enligt förpackning eller stek i panna.\n3. Servera med remouladsås, ärtor, citron och sallad/grönt.',
+  'fiskpinnar-med-potatis':'1. Koka potatis.\n2. Tillaga fiskpinnar eller spenatpinnar enligt förpackning.\n3. Servera med remouladsås och ärtor.',
+  'ugnsstekt-falukorv-halloumi':'1. Sätt ugnen på ca 225°.\n2. Skär falukorv eller halloumi i skivor. Lägg i form.\n3. Blanda grädde, tomater, ketchup/chilisås, senap och bostongurka. Häll över.\n4. Toppa med ost och gratinera tills allt är varmt och fått färg. Servera med potatis.',
+  'kassler-halloumi-med-ananas':'1. Stek kassler eller halloumi. Krydda halloumi med smoked paprika.\n2. Lägg i form tillsammans med purjolök/salladslök och ananas.\n3. Blanda chilisås, peppar, oregano, ananasspad, curry, fond och lättvispad grädde. Häll över formen.\n4. Toppa med riven ost och gratinera på ca 225° i 15 min.',
+  'mias-special-sallad-bowl':'1. Koka quinoa med buljong och låt svalna lite.\n2. Skär melon, paprika, tomat, avokado och fetaost.\n3. Lägg upp med ärtskott, ruccola/babyspenat, majs, bönor och rostade solrosfrön.\n4. Servera med dressing på crème fraîche + sweet chilisås eller crème fraîche + pesto.',
+  'baguett-med-varmrökt-lax-la-mia':'1. Dela baguetter/bröd och bred på Philadelphiaost eller crème fraîche.\n2. Lägg på varmrökt lax, ost/Västerbotten, tomat/paprika och avokado.\n3. Smaka av med citron/citronjuice och dill/gräslök.',
+  'fläskfil-grönpepparsås':'1. Rosta rotfrukter i ugn.\n2. Stek fläskfilé/kyckling eller halloumi/oumph.\n3. Gör sås med grädde, grönpeppar, smör och fond. Smaka ev. av med senap, lök och lite konjak.\n4. Servera tillsammans.',
+  'laxsida-med-ingefära':'1. Lägg laxsidan i form.\n2. Fördela finhackad ingefära, citrongräs, schalottenlök/salladslök, chili/chiliflakes och citron över laxen. Salta, peppra och ringla över olja.\n3. Tillaga i ugn tills laxen är klar.\n4. Servera med potatis och sås på crème fraîche, vitlök, tångkaviar, citron, salt och peppar.',
+  'mias-tacos-tillbehör':'1. Tacosås: fräs chili och salladslök i olja. Tillsätt krossade tomater, vinäger, socker och salt. Låt koka ihop.\n2. Tacokrydda: blanda chilipulver, anchochili, paprika, spiskummin, oregano, salt och råsocker. Förvara torrt.',
+  'wasabilaxpasta':'1. Koka pasta.\n2. Värm crème fraîche med lite wasabi.\n3. Vänd ner babyspenat och varmrökt lax/lax.\n4. Blanda med pasta och toppa med parmesan.',
+  'susannes-skinksås':'1. Koka pasta.\n2. Värm crème fraîche med strimlad skinka.\n3. Smaka av med svartpeppar och paprikapulver.\n4. Servera med majs till.',
+  'fröknäcke':'1. Blanda frön, majsmjöl, olivolja och vatten till smet.\n2. Bred tunt på bakplåtspapper.\n3. Strö över flingsalt.\n4. Grädda tills knäcket är torrt och krispigt.'
+};
+function applyRecipeMethods(list){
+  for(const r of list||[]){
+    if(!r.method&&recipeMethods[r.id])r.method=recipeMethods[r.id];
+  }
+  return list;
+}
+function cloneWeek(week){return JSON.parse(JSON.stringify(week||{}));}
+function parseISODate(iso){const [y,m,d]=String(iso||'').split('-').map(Number);return new Date(y||new Date().getFullYear(),(m||1)-1,d||1);}
+function toISODateLocal(date){const d=new Date(date);d.setHours(12,0,0,0);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function addDays(date,n){const d=new Date(date);d.setDate(d.getDate()+n);d.setHours(12,0,0,0);return d;}
+function mondayOf(date){const d=new Date(date);d.setHours(12,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d;}
+function currentMondayISO(){return toISODateLocal(mondayOf(new Date()));}
+function isoWeekNumber(date){const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));const dayNum=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-dayNum);const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil((((d-yearStart)/86400000)+1)/7);}
+function monthName(date){return date.toLocaleDateString('sv-SE',{month:'long'});}
+function shortDate(date){return date.toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.', '');}
+function weekRangeText(iso){const m=parseISODate(iso);return `${shortDate(m)}–${shortDate(addDays(m,6))}`;}
+function planWeekKeys(){const start=parseISODate(state?.planStartISO||currentMondayISO());return [0,1,2,3].map(i=>toISODateLocal(addDays(start,i*7)));}
+function markMealKey(weekISO,day,meal){return `${weekISO}|${day}|${meal}`;}
+function isMealMarked(weekISO,day,meal){return !!(state.markedMeals&&state.markedMeals[markMealKey(weekISO,day,meal)]);}
+function countMarkedMeals(weekISO){let n=0;for(const d of days){for(const m of activeMeals()){if(isMealMarked(weekISO,d,m))n++;}}return n;}
+function activeWeekISO(){if(!state.activeWeekISO)state.activeWeekISO=state.planStartISO||currentMondayISO();return state.activeWeekISO;}
+function isWeekEmpty(week){for(const d of days){for(const slot of Object.values((week||{})[d]||{})){if(slot&&slot.recipeId)return false;}}return true;}
+function countPlannedMeals(week){let n=0;for(const d of days){for(const m of Object.keys((week||{})[d]||{})){if(week[d][m]?.recipeId)n++;}}return n;}
+function getWeekForKey(key){return key===activeWeekISO()?state.week:(state.multiWeeks?.[key]||{});}
+function weekTemplateName(key=activeWeekISO()){return (state.weekTemplateNames&&state.weekTemplateNames[key])||'';}
+function commitActiveWeek(){if(!state)return;state.multiWeeks=state.multiWeeks&&typeof state.multiWeeks==='object'?state.multiWeeks:{};state.activeWeekISO=state.activeWeekISO||state.planStartISO||currentMondayISO();ensureWeek();state.multiWeeks[state.activeWeekISO]=cloneWeek(state.week||{});}
+let releaseGuardUntil=0;
+let releaseGuardTimer=0;
+function guardAfterWeekRelease(ms=700){
+  releaseGuardUntil=Date.now()+ms;
+  const detail=document.getElementById('weekDetail');
+  if(detail){
+    detail.classList.add('release-guard');
+    clearTimeout(releaseGuardTimer);
+    releaseGuardTimer=setTimeout(()=>detail.classList.remove('release-guard'),ms);
+  }
+  setTimeout(()=>{
+    const el=document.activeElement;
+    if(el&&/^(SELECT|INPUT|TEXTAREA|BUTTON)$/.test(el.tagName||''))el.blur();
+  },20);
+}
+document.addEventListener('click',e=>{
+  if(Date.now()<releaseGuardUntil){
+    e.preventDefault();
+    e.stopPropagation();
+  }
+},true);
+function syncActiveTab(tabName){document.querySelectorAll('.tab').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===tabName));}
+function scrollPlannerTarget(){const target=plannerView==='detail'?(document.getElementById('weekPlanHeading')||document.getElementById('weekGrid')):(document.getElementById('plannerOverviewTitle')||document.getElementById('plannerOverviewPanel'));target?.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderAppView(){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  if(currentTab==='planner'){
+    const detail=plannerView==='detail';
+    document.getElementById(detail?'weekDetail':'planner')?.classList.add('active');
+    const detailShell=document.getElementById('plannerDetailShell');
+    if(detailShell){detailShell.classList.add('active');detailShell.style.display='block';detailShell.setAttribute('aria-hidden',detail?'false':'true');}
+    syncActiveTab('planner');
+    return;
+  }
+  document.getElementById(currentTab)?.classList.add('active');
+  syncActiveTab(currentTab);
+}
+function setPlannerView(view,scroll=false){currentTab='planner';plannerView=view==='detail'?'detail':'overview';renderAppView();if(scroll)setTimeout(scrollPlannerTarget,60);}
+function renderPlannerView(){renderAppView();}
+function showTab(tabName){
+  currentTab=tabName||'planner';
+  if(currentTab==='planner')plannerView='overview';
+  renderAppView();
+  if(currentTab==='shopping')renderShopping();
+}
+function openWeekPlanner(key,scroll=true){
+  if(!key)return;
+  commitActiveWeek();
+  state.activeWeekISO=key;
+  state.week=cloneWeek(state.multiWeeks?.[key]||{});
+  state.checked={};
+  currentTab='planner';
+  plannerView='detail';
+  save();
+  try{renderAll();}catch(err){console.error('Kunde inte rendera veckovy',err);}
+  renderAppView();
+  if(scroll)setTimeout(scrollPlannerTarget,60);
+  guardAfterWeekRelease(650);
+  toast(`Visar vecka ${isoWeekNumber(parseISODate(key))}.`);
+}
+function movePlanWindow(weeks){commitActiveWeek();state.planStartISO=toISODateLocal(addDays(parseISODate(state.planStartISO||currentMondayISO()),weeks*7));const keys=planWeekKeys();if(!keys.includes(state.activeWeekISO)){state.activeWeekISO=keys[0];}state.week=cloneWeek(state.multiWeeks?.[state.activeWeekISO]||{});state.checked={};save();renderAll();toast(weeks<0?'Visar föregående 4 veckor.':'Visar nästa 4 veckor.');}
+function jumpToCurrentPlanWindow(){commitActiveWeek();state.planStartISO=currentMondayISO();const keys=planWeekKeys();state.activeWeekISO=keys[0];state.week=cloneWeek(state.multiWeeks?.[state.activeWeekISO]||{});state.checked={};save();renderAll();toast('Visar aktuell 4-veckorsperiod.');}
+function migrateState(s){
+  s.settings=s.settings||{};
+  s.migrations=s.migrations||{};
+  s.savedPlans=Array.isArray(s.savedPlans)?s.savedPlans:[];
+  s.currentSavedPlanId=s.currentSavedPlanId||'';
+  s.markedMeals=s.markedMeals&&typeof s.markedMeals==='object'?s.markedMeals:{};
+  s.weekTemplateNames=s.weekTemplateNames&&typeof s.weekTemplateNames==='object'?s.weekTemplateNames:{};
+  s.settings.shoppingScope=s.settings.shoppingScope||'active';
+  s.settings.hideStaples=!!s.settings.hideStaples;
+  s.settings.stapleItems=String(s.settings.stapleItems||'').trim()?String(s.settings.stapleItems):defaultStapleItems.join(', ');
+  s.favoriteRecipeIds=Array.isArray(s.favoriteRecipeIds)?s.favoriteRecipeIds.map(String):[];
+  s.recentRecipeIds=Array.isArray(s.recentRecipeIds)?s.recentRecipeIds.map(String).filter(Boolean).slice(0,30):[];
+  s.shoppingDraft=s.shoppingDraft&&Array.isArray(s.shoppingDraft.rows)?{...s.shoppingDraft,rows:s.shoppingDraft.rows.map(normalizeShoppingRow).filter(Boolean)}:null;
+  s.planStartISO=s.planStartISO||currentMondayISO();
+  s.activeWeekISO=s.activeWeekISO||s.planStartISO;
+  s.multiWeeks=s.multiWeeks&&typeof s.multiWeeks==='object'?s.multiWeeks:{};
+  if(!s.migrations.multiWeekPlanner){
+    if(s.week&&!isWeekEmpty(s.week)&&!s.multiWeeks[s.activeWeekISO])s.multiWeeks[s.activeWeekISO]=cloneWeek(s.week);
+    s.migrations.multiWeekPlanner=true;
+  }
+  if(!s.multiWeeks[s.activeWeekISO]&&s.week&&!isWeekEmpty(s.week))s.multiWeeks[s.activeWeekISO]=cloneWeek(s.week);
+  s.week=cloneWeek(s.multiWeeks[s.activeWeekISO]||s.week||{});
+  if(!s.migrations.lunchAddedToWeek){
+    if(!s.settings.mealMode||s.settings.mealMode==='dinner')s.settings.mealMode='lunchDinner';
+    s.migrations.lunchAddedToWeek=true;
+  }
+  s.recipes=mergeRecipeLinks(applyRecipeMethods(s.recipes||[]));
+  return s;
+}
+
+
+let state=loadState();
+let plannerView='overview';
+let currentTab='planner';
+function cloneRecipe(r){return{...r,tags:[...(r.tags||[])],ingredients:(r.ingredients||[]).map(i=>({...i}))}}
+function cloneRecipes(list){return(list||[]).map(cloneRecipe)}
+function defaultState(){const start=currentMondayISO();return migrateState({recipes:mergeRecipeLinks(applyRecipeMethods(cloneRecipes(seedRecipes))),settings:{defaultServings:4,mealMode:'lunchDinner',shoppingScope:'active',hideStaples:false,stapleItems:defaultStapleItems.join(', ')},week:{},multiWeeks:{},planStartISO:start,activeWeekISO:start,markedMeals:{},weekTemplateNames:{},checked:{},shoppingDraft:null,deletedRecipeIds:[],favoriteRecipeIds:[],recentRecipeIds:[],savedPlans:[],currentSavedPlanId:'',migrations:{lunchAddedToWeek:true,multiWeekPlanner:true}})}
+function mergeSeedRecipes(existingRecipes,deletedRecipeIds=[]){
+  const deleted=new Set(Array.isArray(deletedRecipeIds)?deletedRecipeIds:[]);
+  const merged=Array.isArray(existingRecipes)&&existingRecipes.length?cloneRecipes(existingRecipes):[];
+  const ids=new Set(merged.map(r=>r.id));
+  for(const r of seedRecipes){
+    if(deleted.has(r.id))continue;
+    if(!ids.has(r.id)){merged.push(cloneRecipe(r));ids.add(r.id);}
+  }
+  return mergeRecipeLinks(applyRecipeMethods(merged.length?merged:cloneRecipes(seedRecipes).filter(r=>!deleted.has(r.id))));
+}
+function loadState(){try{const raw=storageGet(STORAGE_KEY);const base=defaultState();if(!raw)return base;const s=JSON.parse(raw);const deletedRecipeIds=Array.isArray(s.deletedRecipeIds)?s.deletedRecipeIds:[];return migrateState({...base,...s,settings:{...base.settings,...(s.settings||{})},migrations:{...(s.migrations||{})},deletedRecipeIds,recipes:mergeSeedRecipes(s.recipes,deletedRecipeIds)})}catch(e){return defaultState()}}
+function save(){commitActiveWeek();storageSet(STORAGE_KEY,JSON.stringify(state));}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2100)}
+function activeMeals(){if(state.settings.mealMode==='all')return['breakfast','lunch','dinner'];if(state.settings.mealMode==='lunchDinner')return['lunch','dinner'];return['dinner'];}
+function recipeById(id){return state.recipes.find(r=>r.id===id)}
+function isRecipeFavorite(id){return Array.isArray(state.favoriteRecipeIds)&&state.favoriteRecipeIds.includes(id)}
+function recentIndex(id){return Array.isArray(state.recentRecipeIds)?state.recentRecipeIds.indexOf(id):-1}
+function noteRecipeUsed(id){if(!id)return;state.recentRecipeIds=Array.isArray(state.recentRecipeIds)?state.recentRecipeIds:[];state.recentRecipeIds=[id,...state.recentRecipeIds.filter(x=>x!==id)].slice(0,30)}
+function toggleFavorite(id){if(!id)return;state.favoriteRecipeIds=Array.isArray(state.favoriteRecipeIds)?state.favoriteRecipeIds:[];if(isRecipeFavorite(id))state.favoriteRecipeIds=state.favoriteRecipeIds.filter(x=>x!==id);else state.favoriteRecipeIds.unshift(id);save();renderRecipes();renderWeek();toast(isRecipeFavorite(id)?'Tillagd som favorit.':'Borttagen från favoriter.');}
+function recipePickerSort(a,b){const fa=isRecipeFavorite(a.id)?0:1,fb=isRecipeFavorite(b.id)?0:1;if(fa!==fb)return fa-fb;const ra=recentIndex(a.id),rb=recentIndex(b.id);if(ra!==rb){if(ra<0)return 1;if(rb<0)return -1;return ra-rb;}return a.name.localeCompare(b.name,'sv')}
+function pickerRecipes(){return state.recipes.slice().sort(recipePickerSort)}
+function ensureWeek(){state.week=state.week||{};for(const d of days){state.week[d]=state.week[d]||{};for(const m of activeMeals()){state.week[d][m]=state.week[d][m]||{recipeId:'',servings:state.settings.defaultServings};}}}
+function renderAll(){ensureWeek();renderTabs();renderWeekCalendar();renderWeek();renderSavedPlans();renderRecipes();renderSide();renderShopping();renderSettings();renderPlannerView();}
+function renderTabs(){document.querySelectorAll('.tab').forEach(btn=>{if(btn.dataset.tabBound)return;btn.dataset.tabBound='1';btn.onclick=()=>showTab(btn.dataset.tab);});syncActiveTab(currentTab);}
+function bindWeekCalendarClicks(wrap){
+  if(!wrap||wrap.dataset.weekClickBound)return;
+  wrap.dataset.weekClickBound='1';
+  let pressStart=null;
+  let lastOpenAt=0;
+  const cardFromEvent=e=>{const t=e.target&&e.target.closest?e.target.closest('[data-plan-week]'):null;return t&&wrap.contains(t)?t:null;};
+  const pointerFromEvent=e=>(e.changedTouches&&e.changedTouches[0])||(e.touches&&e.touches[0])||e;
+  const rememberPress=e=>{
+    const card=cardFromEvent(e);
+    if(!card)return;
+    const p=pointerFromEvent(e);
+    pressStart={card,x:p.clientX||0,y:p.clientY||0,t:Date.now()};
+  };
+  const cancelPress=()=>{pressStart=null;};
+  const openOnRelease=e=>{
+    const card=cardFromEvent(e)||(pressStart&&pressStart.card);
+    if(!card||!wrap.contains(card))return;
+    const p=pointerFromEvent(e);
+    if(pressStart&&pressStart.card===card){
+      const dx=Math.abs((p.clientX||0)-pressStart.x);
+      const dy=Math.abs((p.clientY||0)-pressStart.y);
+      if(dx>18||dy>18){cancelPress();return;}
+    }
+    if(e.cancelable)e.preventDefault();
+    e.stopPropagation();
+    const now=Date.now();
+    if(now-lastOpenAt<450)return;
+    lastOpenAt=now;
+    const key=card.dataset.planWeek;
+    cancelPress();
+    guardAfterWeekRelease(750);
+    openWeekPlanner(key,true);
+  };
+  if('PointerEvent' in window){
+    wrap.addEventListener('pointerdown',rememberPress,{passive:true});
+    wrap.addEventListener('pointerup',openOnRelease,{passive:false});
+    wrap.addEventListener('pointercancel',cancelPress,{passive:true});
+  }else{
+    wrap.addEventListener('touchstart',rememberPress,{passive:true});
+    wrap.addEventListener('touchend',openOnRelease,{passive:false});
+    wrap.addEventListener('touchcancel',cancelPress,{passive:true});
+    wrap.addEventListener('mousedown',rememberPress,{passive:true});
+    wrap.addEventListener('mouseup',openOnRelease,{passive:false});
+  }
+  wrap.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const card=cardFromEvent(e);if(!card)return;e.preventDefault();openWeekPlanner(card.dataset.planWeek,true);});
+}
+function renderWeekCalendar(){const wrap=document.getElementById('fourWeekCalendar');if(!wrap)return;bindWeekCalendarClicks(wrap);const keys=planWeekKeys();const active=activeWeekISO();const start=parseISODate(keys[0]);const end=addDays(parseISODate(keys[3]),6);const title=document.getElementById('calendarTitle');if(title)title.textContent=`4 veckor · ${monthName(start)}${start.getMonth()!==end.getMonth()?` / ${monthName(end)}`:''}`;const activeTemplate=weekTemplateName(active);const info=document.getElementById('activeWeekInfo');if(info)info.textContent=`Aktiv: vecka ${isoWeekNumber(parseISODate(active))} · ${weekRangeText(active)}${activeTemplate?` · Mall: ${activeTemplate}`:''}`;wrap.innerHTML=keys.map((key,i)=>{const monday=parseISODate(key);const weekData=getWeekForKey(key);const planned=countPlannedMeals(weekData);const marked=countMarkedMeals(key);const template=weekTemplateName(key);const meals=activeMeals();return `<div class="week-card week-card-${i} ${key===active?'active':''}" data-plan-week="${escAttr(key)}" role="button" tabindex="0"><b>Vecka ${isoWeekNumber(monday)}</b><span class="range">${weekRangeText(key)}</span><span class="planned">${planned} måltider${marked?` · Lista: ${marked} mål`:''}</span>${template?`<span class="template-badge">Mall: ${esc(template)}</span>`:''}<div class="week-mini-days">${days.map((d,idx)=>{const daySlots=(weekData||{})[d]||{};const filled=meals.filter(m=>daySlots[m]&&daySlots[m].recipeId).length;const cls=filled<=0?'':filled>=meals.length?'has-meal full-meal':'has-meal partial-meal';return `<span class="${cls}">${d.slice(0,1)}<br>${addDays(monday,idx).getDate()}</span>`;}).join('')}</div></div>`}).join('');}
+function renderWeek(){
+  const grid=document.getElementById('weekGrid');
+  const meals=activeMeals();
+  const activeKey=activeWeekISO();
+  const activeStart=parseISODate(activeKey);
+  const heading=document.getElementById('weekPlanHeading');
+  if(heading)heading.textContent=`Veckoplan · vecka ${isoWeekNumber(activeStart)}`;
+  const subheading=document.getElementById('weekPlanSubheading');
+  if(subheading){const template=weekTemplateName(activeKey);subheading.textContent=`${weekRangeText(activeKey)}${template?` · Mall: ${template}`:''}`;}
+  const options='<option value="">– välj recept –</option>'+pickerRecipes().map(r=>`<option value="${esc(r.id)}">${isRecipeFavorite(r.id)?'★ ':''}${esc(r.name)}</option>`).join('');
+  grid.innerHTML=days.map((day,i)=>{
+    const date=addDays(activeStart,i);
+    return `<div class="day day-${i}"><h3><span class="day-title"><span>${day}</span></span><span class="day-tools"><span class="day-date">${shortDate(date)}</span></span></h3>${meals.map(meal=>{
+      const slot=state.week[day]?.[meal]||{recipeId:'',servings:state.settings.defaultServings};
+      const markedMeal=isMealMarked(activeKey,day,meal);
+      return `<div class="meal-slot"><div class="slot-compact"><div class="slot-name"><span class="slot-name-main">${mealLabels[meal]}</span><label class="meal-list-toggle" title="Ta med just denna maträtt när handlingslistan görs för markerade maträtter"><input type="checkbox" ${markedMeal?'checked':''} data-mark-meal="${escAttr(day)}|${escAttr(meal)}"><span>Lista</span></label></div><select class="select" data-slot="${day}|${meal}">${options}</select><label class="port-inline" title="Portioner"><input type="number" min="1" max="20" value="${slot.servings||state.settings.defaultServings}" data-servings="${day}|${meal}" aria-label="Portioner ${mealLabels[meal]} ${day}"><span>port</span></label><button class="slot-icon-btn info" title="Visa recept" data-view-slot="${day}|${meal}">i</button><button class="slot-icon-btn clear" title="Rensa ${mealLabels[meal]}" data-clear-slot="${day}|${meal}">×</button></div></div>`;
+    }).join('')}</div>`;
+  }).join('');
+  grid.querySelectorAll('[data-mark-meal]').forEach(cb=>{
+    cb.onchange=()=>{
+      const[day,meal]=cb.dataset.markMeal.split('|');
+      state.markedMeals=state.markedMeals||{};
+      const key=markMealKey(activeKey,day,meal);
+      if(cb.checked)state.markedMeals[key]=true;else delete state.markedMeals[key];
+      save();renderWeekCalendar();renderShopping();
+    };
+  });
+  grid.querySelectorAll('[data-slot]').forEach(sel=>{const[day,meal]=sel.dataset.slot.split('|');sel.value=state.week[day]?.[meal]?.recipeId||'';sel.onchange=()=>{state.week[day][meal].recipeId=sel.value;noteRecipeUsed(sel.value);save();renderWeekCalendar();renderSide();renderShopping();renderRecipes();}});
+  grid.querySelectorAll('[data-servings]').forEach(inp=>{const[day,meal]=inp.dataset.servings.split('|');inp.onchange=()=>{state.week[day][meal].servings=Math.max(1,Number(inp.value)||state.settings.defaultServings);save();renderWeekCalendar();renderSide();renderShopping();}});
+  grid.querySelectorAll('[data-clear-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.clearSlot.split('|');state.week[day][meal]={recipeId:'',servings:state.settings.defaultServings};if(state.markedMeals)delete state.markedMeals[markMealKey(activeKey,day,meal)];save();renderAll();}});
+  grid.querySelectorAll('[data-view-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.viewSlot.split('|');const r=recipeById(state.week[day]?.[meal]?.recipeId);if(r)showRecipe(r.id);else toast('Ingen maträtt vald här ännu.')}})
+}
+function selectedSavedPlan(){const id=document.getElementById('savedPlanSelect')?.value||state.currentSavedPlanId;return (state.savedPlans||[]).find(p=>p.id===id)||null;}
+function renderSavedPlans(){const sel=document.getElementById('savedPlanSelect');const input=document.getElementById('weekPlanName');if(!sel)return;const plans=(state.savedPlans||[]).slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','sv'));sel.innerHTML='<option value="">Sparade mallar...</option>'+plans.map(p=>`<option value="${escAttr(p.id)}">${esc(p.name)}</option>`).join('');if(state.currentSavedPlanId&&plans.some(p=>p.id===state.currentSavedPlanId)){sel.value=state.currentSavedPlanId;if(input&&!input.value)input.value=plans.find(p=>p.id===state.currentSavedPlanId)?.name||'';}else{sel.value='';}}
+function saveCurrentWeekPlan(){
+  ensureWeek();
+  const sel=document.getElementById('savedPlanSelect');
+  const input=document.getElementById('weekPlanName');
+  const selectedId=sel?.value||state.currentSavedPlanId||'';
+  const selected=(state.savedPlans||[]).find(p=>p.id===selectedId);
+  const typedName=(input?.value.trim()||'').trim();
+  const name=(typedName||selected?.name||'').trim();
+  if(!name){toast('Skriv ett mallnamn, t.ex. Vecka A.');return;}
+  state.savedPlans=Array.isArray(state.savedPlans)?state.savedPlans:[];
+
+  // Viktigt: om en sparad vecka är vald men du skriver ett nytt namn
+  // ska appen skapa en ny vecka, inte döpa om/skriva över den valda.
+  const typedMatchesSelected=selected&&norm(name)===norm(selected.name||'');
+  let plan=null;
+  if(typedMatchesSelected){
+    plan=selected;
+  }else{
+    plan=state.savedPlans.find(p=>norm(p.name)===norm(name));
+    if(plan&&!confirm(`Uppdatera veckomallen "${plan.name}"?`))return;
+  }
+  if(!plan){
+    plan={id:makeLocalId(),createdAt:new Date().toISOString()};
+    state.savedPlans.push(plan);
+  }
+  plan.name=name;
+  plan.mealMode=state.settings.mealMode;
+  plan.week=cloneWeek(state.week);
+  plan.updatedAt=new Date().toISOString();
+  state.currentSavedPlanId=plan.id;
+  state.weekTemplateNames=state.weekTemplateNames||{};
+  state.weekTemplateNames[activeWeekISO()]=plan.name;
+  if(sel)sel.value=plan.id;
+  save();
+  renderSavedPlans();
+  renderWeekCalendar();
+  renderWeek();
+  renderSide();
+  toast(`Sparade mall: ${name}.`);
+}
+function loadSavedWeekPlan(){const plan=selectedSavedPlan();if(!plan){toast('Välj en veckomall först.');return;}state.week=cloneWeek(plan.week||{});if(plan.mealMode)state.settings.mealMode=plan.mealMode;state.checked={};state.currentSavedPlanId=plan.id;state.weekTemplateNames=state.weekTemplateNames||{};state.weekTemplateNames[activeWeekISO()]=plan.name;save();renderAll();toast(`Laddade mall: ${plan.name}.`);}
+function deleteSavedWeekPlan(){const plan=selectedSavedPlan();if(!plan){toast('Välj en veckomall först.');return;}if(!confirm(`Ta bort veckomallen "${plan.name}"?`))return;state.savedPlans=(state.savedPlans||[]).filter(p=>p.id!==plan.id);if(state.currentSavedPlanId===plan.id)state.currentSavedPlanId='';if(state.weekTemplateNames){for(const key of Object.keys(state.weekTemplateNames)){if(norm(state.weekTemplateNames[key])===norm(plan.name))delete state.weekTemplateNames[key];}}const input=document.getElementById('weekPlanName');if(input)input.value='';save();renderAll();toast('Veckomallen togs bort.');}
+
+function renderRecipes(){
+  const list=document.getElementById('recipeList');
+  const filter=document.getElementById('categoryFilter');
+  const viewFilter=document.getElementById('recipeViewFilter');
+  const q=norm(document.getElementById('recipeSearch').value);
+  const cats=['Alla kategorier',...Array.from(new Set(state.recipes.map(r=>r.category||'Övrigt'))).sort((a,b)=>a.localeCompare(b,'sv'))];
+  const oldCat=filter?.value||'Alla kategorier';
+  const catKey=cats.join('|');
+  if(filter&&filter.dataset.catKey!==catKey){
+    filter.innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');
+    filter.dataset.catKey=catKey;
+    filter.value=cats.includes(oldCat)?oldCat:'Alla kategorier';
+  }
+  const cat=filter?.value||'Alla kategorier';
+  const view=viewFilter?.value||'all';
+  let recipes=state.recipes.slice();
+  if(view==='favorites')recipes=recipes.filter(r=>isRecipeFavorite(r.id));
+  if(view==='recent')recipes=recipes.filter(r=>recentIndex(r.id)>=0);
+  recipes=recipes.sort(view==='recent'?(a,b)=>recentIndex(a.id)-recentIndex(b.id):recipePickerSort);
+  recipes=recipes.filter(r=>{const text=norm([r.name,r.category,r.notes||'',r.method||'',r.sourceUrl||'',(r.sourceLinks||[]).map(l=>`${l.title||''} ${l.url||''}`).join(' '),(r.tags||[]).join(' '),(r.ingredients||[]).map(i=>i.name).join(' ')].join(' '));return(!q||text.includes(q))&&(!cat||cat==='Alla kategorier'||r.category===cat)});
+  list.innerHTML=recipes.map(r=>{
+    const direct=recipeLinks(r)[0];
+    const searchUrl=recipeSearchUrl(r);
+    const fav=isRecipeFavorite(r.id);
+    return `<article class="recipe-card ${fav?'favorite':''}"><button class="icon-btn fav-btn ${fav?'active':''}" data-favorite="${esc(r.id)}" title="${fav?'Ta bort favorit':'Markera som favorit'}">${fav?'★':'☆'}</button><button class="icon-btn edit-btn" data-edit="${esc(r.id)}">✎</button><h3>${esc(r.name)}</h3><p>${esc(r.notes||'')}</p><div class="chips">${fav?'<span class="chip orange">Favorit</span>':''}<span class="chip orange">${esc(r.category||'Övrigt')}</span><span class="chip blue">${r.ingredients?.length||0} ingredienser</span>${recentIndex(r.id)>=0?'<span class="chip blue">senast använd</span>':''}${direct?'<span class="chip blue">egen länk</span>':''}${(r.tags||[]).slice(0,3).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}</div><div class="recipe-actions"><button class="small-btn" data-view="${esc(r.id)}">Visa</button><button class="small-btn" data-addfirst="${esc(r.id)}">Lägg i första tomma</button>${direct?`<a class="small-btn" href="${escAttr(direct.url)}" target="_blank" rel="noopener noreferrer">Direktlänk</a>`:''}<a class="small-btn" href="${escAttr(searchUrl)}" target="_blank" rel="noopener noreferrer">Sök online</a><button class="small-btn danger-small" data-delete="${esc(r.id)}">Ta bort</button></div></article>`
+  }).join('')||'<p class="hint">Inga recept matchade sökningen.</p>';
+  list.querySelectorAll('[data-favorite]').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.favorite));
+  list.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showRecipe(b.dataset.view));
+  list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecipe(b.dataset.edit));
+  list.querySelectorAll('[data-addfirst]').forEach(b=>b.onclick=()=>addToFirstEmpty(b.dataset.addfirst));
+  list.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>removeRecipeById(b.dataset.delete));
+}
+function getShoppingScope(){const el=document.getElementById('shoppingScope');const scope=el?.value||state.settings.shoppingScope||'active';state.settings.shoppingScope=scope;return scope;}
+function shoppingScopeLabel(scope){if(scope==='window')return `Alla 4 veckor · ${weekRangeText(planWeekKeys()[0])}–${weekRangeText(planWeekKeys()[3]).split('–').pop()}`;if(scope==='marked')return 'Markerade maträtter';return `Vald vecka · vecka ${isoWeekNumber(parseISODate(activeWeekISO()))}`;}
+function formatScaledNumber(n){const rounded=Math.round(n*10)/10;return String(Number.isInteger(rounded)?Math.round(rounded):rounded).replace('.',',');}
+function scaleAmountText(amount,factor){const txt=String(amount||'');if(!txt||Math.abs((factor||1)-1)<0.05)return txt;let changed=false;const out=txt.replace(/\d+(?:[,.]\d+)?/g,m=>{const n=Number(m.replace(',','.'));if(!Number.isFinite(n))return m;changed=true;return formatScaledNumber(n*factor);});return changed?out:txt;}
+function amountForServings(amount,factor){if(!amount)return '';const scaled=scaleAmountText(amount,factor);if(scaled!==amount)return scaled;return Math.abs((factor||1)-1)>0.05?`${amount} · justera x${factor.toFixed(1)}`:amount;}
+function collectShoppingEntries(scope=getShoppingScope()){
+  const entries=[];const keys=scope==='active'?[activeWeekISO()]:planWeekKeys();
+  for(const key of keys){const week=getWeekForKey(key);const monday=parseISODate(key);for(const d of days){for(const m of activeMeals()){if(scope==='marked'&&!isMealMarked(key,d,m))continue;const slot=week?.[d]?.[m];if(!slot?.recipeId)continue;entries.push({weekISO:key,day:d,meal:m,slot,date:addDays(monday,days.indexOf(d))});}}}
+  return entries;
+}
+function stapleSet(){return new Set(String(state.settings.stapleItems||defaultStapleItems.join(',')).split(/[\n,]+/).map(x=>norm(x).trim()).filter(Boolean));}
+function itemKeyName(name){return norm(name).replace(/^ev\.\s*/,'').replace(/\/.*$/,'').trim()||norm(name);}
+function isStapleItem(name){const key=itemKeyName(name);return stapleSet().has(key);}
+function buildShopping(scope=getShoppingScope()){const entries=collectShoppingEntries(scope);buildShopping.lastMealCount=entries.length;buildShopping.lastScope=scope;const rows=new Map();for(const entry of entries){const slot=entry.slot;const r=recipeById(slot?.recipeId);if(!r)continue;const servingFactor=(Number(slot.servings)||r.servings||state.settings.defaultServings)/(r.servings||state.settings.defaultServings);for(const item of r.ingredients||[]){let key=itemKeyName(item.name);const display=item.name.replace(/^Ev\.\s*/i,'');if(state.settings.hideStaples&&isStapleItem(display))continue;const cat=item.cat||guessCat(display);if(!rows.has(key))rows.set(key,{key,name:display,cat,amounts:[],recipes:[],count:0,manual:false});const row=rows.get(key);row.count++;const when=`${shortDate(entry.date)} ${mealLabels[entry.meal].toLowerCase()}`;row.recipes.push(`${r.name} · ${when}${slot.servings?` (${slot.servings} port.)`:''}`);if(item.amount)row.amounts.push(`${amountForServings(item.amount,servingFactor)} från ${r.name}`);}}
+  return Array.from(rows.values()).sort(sortShoppingRows);
+}
+function sortShoppingRows(a,b){return categories.indexOf(a.cat)-categories.indexOf(b.cat)||a.name.localeCompare(b.name,'sv')}
+function normalizeShoppingRow(r){if(!r||!String(r.name||'').trim())return null;const cat=categories.includes(r.cat)?r.cat:'Övrigt';return{key:String(r.key||('manual-'+makeLocalId())),name:String(r.name||'').trim(),cat,amounts:Array.isArray(r.amounts)?r.amounts.map(x=>String(x).trim()).filter(Boolean):[],recipes:Array.isArray(r.recipes)?r.recipes.map(x=>String(x).trim()).filter(Boolean):[],count:Math.max(1,Number(r.count)||1),manual:!!r.manual};}
+function createShoppingDraft(scope=getShoppingScope()){const rows=buildShopping(scope).map(normalizeShoppingRow).filter(Boolean);state.shoppingDraft={scope,label:shoppingScopeLabel(scope),mealCount:buildShopping.lastMealCount||0,createdAt:new Date().toISOString(),rows};state.checked={};save();renderShopping();return state.shoppingDraft;}
+function ensureShoppingDraft(){if(!state.shoppingDraft||!Array.isArray(state.shoppingDraft.rows)){const scope=getShoppingScope();state.shoppingDraft={scope,label:'Manuell handlingslista',mealCount:0,createdAt:new Date().toISOString(),rows:[]};}return state.shoppingDraft;}
+function currentShoppingRows(){const draft=state.shoppingDraft;return draft&&Array.isArray(draft.rows)?draft.rows.map(normalizeShoppingRow).filter(Boolean):[];}
+function shoppingCategoriesForRows(rows){const extras=unique(rows.map(r=>r.cat).filter(c=>c&&!categories.includes(c)));return [...categories,...extras].filter(c=>rows.some(r=>r.cat===c));}
+function renderShopping(){const scope=getShoppingScope();const scopeEl=document.getElementById('shoppingScope');if(scopeEl)scopeEl.value=scope;const draft=state.shoppingDraft;const rows=currentShoppingRows();if(draft)draft.rows=rows;const meals=draft?.mealCount||0;const label=draft?.label||'Ingen skapad lista';const manualCount=rows.filter(r=>r.manual).length;document.getElementById('shoppingStats').innerHTML=`<div class="stat"><b>${rows.length}</b><span>varor i lista</span></div><div class="stat"><b>${meals}</b><span>måltider</span></div><div class="stat"><b>${manualCount}</b><span>egna varor</span></div>`;const wrap=document.getElementById('shoppingList');if(!draft){wrap.innerHTML='<p class="hint">Ingen handlingslista är skapad ännu. Välj omfattning och tryck på “Skapa/uppdatera lista” eller “Skapa handlingslista” från veckoplanen.</p>';return;}if(!rows.length){wrap.innerHTML=`<p class="hint">Handlingslistan är tom. Lägg till egna varor manuellt eller skapa/uppdatera listan från planeringen.</p><p class="mini">${esc(label)}</p>`;return;}const byCat={};for(const r of rows.sort(sortShoppingRows)){(byCat[r.cat]||(byCat[r.cat]=[])).push(r)}wrap.innerHTML=`<p class="mini">${esc(label)}</p>`+shoppingCategoriesForRows(rows).map(cat=>`<div class="shop-group"><h3>${cat}<span>${byCat[cat].length}</span></h3>${byCat[cat].map(r=>{const checked=!!state.checked[r.key];return `<div class="shop-item ${checked?'done':''} ${r.manual?'manual':''}" data-shop-row="${escAttr(r.key)}"><input type="checkbox" ${checked?'checked':''} data-check="${escAttr(r.key)}"><div><div class="shop-name">${esc(r.name)}</div><div class="shop-detail">${esc(detailForRow(r))}</div></div><div class="shop-actions"><span class="shop-count">${r.count}×</span><button class="shop-mini-btn edit" title="Redigera vara" data-edit-shop="${escAttr(r.key)}">✎</button><button class="shop-mini-btn delete" title="Ta bort vara" data-remove-shop="${escAttr(r.key)}">×</button></div></div>`}).join('')}</div>`).join('');wrap.querySelectorAll('[data-check]').forEach(cb=>cb.onchange=()=>{state.checked[cb.dataset.check]=cb.checked;save();renderShopping();});wrap.querySelectorAll('[data-remove-shop]').forEach(btn=>btn.onclick=()=>removeShoppingItem(btn.dataset.removeShop));wrap.querySelectorAll('[data-edit-shop]').forEach(btn=>btn.onclick=()=>editShoppingItem(btn.dataset.editShop));}
+function detailForRow(r){const a=unique(r.amounts||[]).join(' · ');const rec=unique(r.recipes||[]).join(', ');return a?`${a} · ${rec}`:rec;}
+function addManualShoppingItem(){const draft=ensureShoppingDraft();const name=(prompt('Vilken vara vill du lägga till?','')||'').trim();if(!name)return;const amount=(prompt('Mängd/anteckning, valfritt:','')||'').trim();let cat=(prompt('Kategori, valfritt:',guessCat(name))||guessCat(name)||'Övrigt').trim();if(!categories.includes(cat))cat='Övrigt';draft.rows.push({key:'manual-'+makeLocalId(),name,cat,amounts:amount?[amount]:[],recipes:['Egen vara'],count:1,manual:true});save();renderShopping();toast('Vara tillagd.');}
+function editShoppingItem(key){const draft=ensureShoppingDraft();const row=draft.rows.find(r=>r.key===key);if(!row)return;const name=(prompt('Vara:',row.name)||'').trim();if(!name)return;const amount=(prompt('Mängd/anteckning:',unique(row.amounts||[]).join(' · '))||'').trim();let cat=(prompt('Kategori:',row.cat)||row.cat||'Övrigt').trim();if(!categories.includes(cat))cat='Övrigt';row.name=name;row.cat=cat;row.amounts=amount?[amount]:[];if(!row.recipes?.length)row.recipes=[row.manual?'Egen vara':'Manuellt ändrad'];row.manual=true;save();renderShopping();toast('Vara uppdaterad.');}
+function removeShoppingItem(key){const draft=ensureShoppingDraft();draft.rows=draft.rows.filter(r=>r.key!==key);delete state.checked[key];save();renderShopping();toast('Vara borttagen.');}
+function clearShoppingList(){if(!state.shoppingDraft){toast('Handlingslistan är redan tom.');return;}if(!confirm('Töm hela handlingslistan?'))return;state.shoppingDraft={...state.shoppingDraft,mealCount:0,label:'Tom handlingslista',rows:[]};state.checked={};save();renderShopping();toast('Handlingslistan tömd.');}
+function copyShoppingList(){
+  const draft=state.shoppingDraft;
+  const rows=currentShoppingRows();
+  if(!draft||!rows.length){toast('Handlingslistan är tom.');return;}
+  let text=`HANDLINGSLISTA · ${(draft.label||'Handlingslista').toUpperCase()}\n\n`;
+  for(const cat of shoppingCategoriesForRows(rows)){
+    const items=rows.filter(r=>r.cat===cat);
+    if(!items.length)continue;
+    text+=cat.toUpperCase()+"\n";
+    for(const r of items){
+      text+=`☐ ${r.name}`;
+      const detail=detailForRow(r);
+      if(detail)text+=` – ${detail}`;
+      text+='\n';
+    }
+    text+='\n';
+  }
+  copyText(text,'Handlingslistan kopierad.');
+}
+function normalizeRecipeUrl(url){let u=String(url||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const parsed=new URL(u);if(!['http:','https:'].includes(parsed.protocol))return '';return parsed.href;}catch(e){return '';}}
+function linkTitleFromUrl(url){try{const h=new URL(url).hostname.replace(/^www\./,'');return h.split('.')[0].replace(/^./,c=>c.toUpperCase());}catch(e){return 'Receptlänk';}}
+function normalizeRecipeLink(item){if(!item)return null;let title='',url='';if(typeof item==='string'){url=item;}else{title=String(item.title||'').trim();url=item.url||item.href||item.sourceUrl||'';}url=normalizeRecipeUrl(url);if(!url)return null;if(!title)title=linkTitleFromUrl(url);return {title,url};}
+function recipeLinks(r){const raw=[];if(Array.isArray(r?.sourceLinks))raw.push(...r.sourceLinks);if(r?.sourceUrl)raw.push({title:'Online',url:r.sourceUrl});if(r?.url)raw.push({title:'Online',url:r.url});const out=[];const seen=new Set();for(const item of raw){const l=normalizeRecipeLink(item);if(l&&!seen.has(l.url)){seen.add(l.url);out.push(l);}}return out;}
+function formatSourceLinks(links){return recipeLinks({sourceLinks:links}).map(l=>`${l.title} | ${l.url}`).join('\n');}
+function parseSourceLinks(text){return String(text||'').split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{let title='',url=line;let m=line.match(/^(.*?)\s*\|\s*(https?:\/\/\S+|www\.\S+|[^\s]+\.[^\s]+\S*)$/i);if(m){title=m[1].trim();url=m[2].trim();}else{m=line.match(/(https?:\/\/\S+|www\.\S+|[^\s]+\.[^\s]+\S*)/i);if(m){url=m[1].trim();title=line.replace(m[0],'').replace(/[|–—-]+$/,'').trim();}}return normalizeRecipeLink({title,url});}).filter(Boolean);}
+function mergeRecipeLinks(recipes){return (recipes||[]).map(r=>{const current=recipeLinks(r).filter(l=>!legacyAutoRecipeLinkUrls.has(normalizeRecipeUrl(l.url)));const merged=[];const seen=new Set();for(const l of current){const n=normalizeRecipeLink(l);if(n&&!seen.has(n.url)){seen.add(n.url);merged.push(n);}}return {...r,sourceLinks:merged,sourceUrl:merged[0]?.url||''};});}
+function showRecipe(id){
+  const r=recipeById(id);if(!r)return;
+  const method=r.method||'';
+  const links=recipeLinks(r);
+  const searchLinks=recipeSearchLinks(r);
+  const directHtml=links.length?`<h3>Egna direktlänkar</h3><div class="recipe-link-list">${links.map((l,i)=>`<a class="btn ${i===0?'green':''}" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title||('Recept '+(i+1)))}</a>`).join('')}</div>`:`<p class="hint">Inga egna direktlänkar finns sparade för den här maträtten ännu.</p>`;
+  const searchHtml=`<h3>Sök recept online</h3><div class="recipe-link-list">${searchLinks.map(l=>`<a class="small-btn" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`).join('')}</div>`;
+  document.getElementById('dialogTitle').textContent=r.name;
+  document.getElementById('recipeDialogBody').innerHTML=`<div class="chips"><span class="chip orange">${esc(r.category)}</span><span class="chip blue">${r.servings||state.settings.defaultServings} port.</span>${(r.tags||[]).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}${links.length?`<span class="chip blue">${links.length} egna länkar</span>`:''}</div>${r.notes?`<p>${esc(r.notes)}</p>`:''}${directHtml}${searchHtml}<h3>Ingredienser</h3><ul class="recipe-view-list">${(r.ingredients||[]).map(i=>`<li><b>${esc(i.name)}</b>${i.amount?` <span class="mini">${esc(i.amount)}</span>`:''}</li>`).join('')}</ul>${method?`<h3>Tillvägagångssätt</h3><div class="method-box">${esc(method)}</div>`:'<p class="hint">Inget tillvägagångssätt finns inlagt ännu. Tryck på Redigera om du vill lägga till ett.</p>'}<div class="toolbar"><button class="btn primary" onclick="addToFirstEmpty('${esc(r.id)}');closeDialog('recipeDialog');">Lägg i första tomma plats</button><button class="btn" onclick="toggleFavorite('${esc(r.id)}');showRecipe('${esc(r.id)}');">${isRecipeFavorite(r.id)?'Ta bort favorit':'Gör till favorit'}</button><button class="btn" onclick="editRecipe('${esc(r.id)}');closeDialog('recipeDialog');">Redigera</button><button class="btn danger" onclick="closeDialog('recipeDialog');removeRecipeById('${esc(r.id)}');">Ta bort</button></div>`;
+  openDialog('recipeDialog');
+}
+function editRecipe(id){const r=id?recipeById(id):{id:'',name:'',category:'',servings:state.settings.defaultServings,tags:[],notes:'',sourceLinks:[],method:'',ingredients:[]};document.getElementById('editTitle').textContent=id?'Redigera recept':'Lägg till recept';document.getElementById('editId').value=r.id||'';document.getElementById('editName').value=r.name||'';document.getElementById('editCategory').value=r.category||'';document.getElementById('editServings').value=r.servings||state.settings.defaultServings;document.getElementById('editTags').value=(r.tags||[]).join(', ');document.getElementById('editNotes').value=r.notes||'';document.getElementById('editSourceLinks').value=formatSourceLinks(recipeLinks(r));document.getElementById('editMethod').value=r.method||'';renderIngredientEditor(r.ingredients||[]);document.getElementById('deleteRecipeBtn').style.display=id?'inline-block':'none';openDialog('editDialog');}
+function renderIngredientEditor(items){const ed=document.getElementById('ingredientEditor');ed.innerHTML=items.map((i,idx)=>`<div class="ing-row"><input class="input" placeholder="Ingrediens" value="${escAttr(i.name)}" data-ing-name="${idx}"><input class="input" placeholder="Mängd/anteckning" value="${escAttr(i.amount||'')}" data-ing-amount="${idx}"><select class="select" data-ing-cat="${idx}">${categories.map(c=>`<option ${c===(i.cat||guessCat(i.name))?'selected':''}>${c}</option>`).join('')}</select><button data-remove-ing="${idx}">×</button></div>`).join('')||'<p class="hint">Lägg till ingredienser nedan.</p>';ed.querySelectorAll('[data-remove-ing]').forEach(b=>b.onclick=()=>{const items=readIngredientEditor();items.splice(Number(b.dataset.removeIng),1);renderIngredientEditor(items);});}
+function readIngredientEditor(){const rows=[...document.querySelectorAll('#ingredientEditor .ing-row')];return rows.map((row,idx)=>({name:row.querySelector(`[data-ing-name="${idx}"]`)?.value.trim()||'',amount:row.querySelector(`[data-ing-amount="${idx}"]`)?.value.trim()||'',cat:row.querySelector(`[data-ing-cat="${idx}"]`)?.value||'Övrigt'})).filter(i=>i.name);}
+function saveRecipe(){const id=document.getElementById('editId').value||idFromName(document.getElementById('editName').value+'-'+Date.now());const sourceLinks=parseSourceLinks(document.getElementById('editSourceLinks').value);const r={id,name:document.getElementById('editName').value.trim(),category:document.getElementById('editCategory').value.trim()||'Övrigt',servings:Math.max(1,Number(document.getElementById('editServings').value)||state.settings.defaultServings),tags:document.getElementById('editTags').value.split(',').map(x=>x.trim()).filter(Boolean),notes:document.getElementById('editNotes').value.trim(),sourceLinks,sourceUrl:sourceLinks[0]?.url||'',method:document.getElementById('editMethod').value.trim(),ingredients:readIngredientEditor()};if(!r.name){toast('Receptet behöver ett namn.');return;}const idx=state.recipes.findIndex(x=>x.id===id);if(idx>=0)state.recipes[idx]=r;else state.recipes.push(r);save();closeDialog('editDialog');renderAll();toast('Receptet sparades.');}
+function markRecipeDeleted(id){state.deletedRecipeIds=Array.isArray(state.deletedRecipeIds)?state.deletedRecipeIds:[];if(seedRecipes.some(r=>r.id===id)&&!state.deletedRecipeIds.includes(id))state.deletedRecipeIds.push(id);}function removeRecipeFromWeekData(week,id){for(const d of days)for(const m of Object.keys((week||{})[d]||{}))if(week[d][m].recipeId===id)week[d][m].recipeId='';}function removeRecipeById(id){const r=recipeById(id);if(!r)return;if(!confirm(`Ta bort "${r.name}" från receptlistan?`))return;markRecipeDeleted(id);state.recipes=state.recipes.filter(x=>x.id!==id);removeRecipeFromWeekData(state.week,id);for(const key of Object.keys(state.multiWeeks||{}))removeRecipeFromWeekData(state.multiWeeks[key],id);for(const p of state.savedPlans||[])removeRecipeFromWeekData(p.week,id);save();if(editDialog.open)closeDialog('editDialog');renderAll();toast('Maträtten togs bort.');}function deleteRecipe(){const id=document.getElementById('editId').value;if(!id)return;removeRecipeById(id);}
+function addToFirstEmpty(recipeId){ensureWeek();for(const d of days){for(const m of activeMeals()){if(!state.week[d][m].recipeId){state.week[d][m]={recipeId,servings:state.settings.defaultServings};noteRecipeUsed(recipeId);save();renderAll();toast('Maträtten lades in i veckan.');return;}}}toast('Veckan är full. Rensa en plats först.');}
+function recipeSmartText(r){return norm([r?.name,r?.category,(r?.tags||[]).join(' '),r?.notes||'',r?.method||''].join(' '));}
+function recipeHas(r,pattern){return pattern.test(recipeSmartText(r));}
+function recipeSmartType(r){
+  const t=recipeSmartText(r);
+  if(/taco/.test(t))return 'tacos';
+  if(/pizza/.test(t))return 'pizza';
+  if(/hamburg|burger/.test(t))return 'burger';
+  if(/lax|torsk|fisk|panerad|remoulad|kaviar|pepparrot/.test(t))return 'fisk';
+  if(/soppa/.test(t))return 'soppa';
+  if(/sallad|bowl/.test(t))return 'sallad';
+  if(/pannkaka|våffla|gröt|plock|baguett|korv med bröd|bp med potatisbullar|matlåda|rester/.test(t))return 'lätt';
+  if(/halloumi|vegetar|veggo|vego|oumph|rödbet|spenat|parmesanpaj|grönsaker|gryta/.test(t))return 'veggo';
+  if(/pasta|spaghetti|lasagne|pesto|köttfärssås|skinksås|wasabi/.test(t))return 'pasta';
+  if(/kyckling|ris|wok|kokos|curry/.test(t))return 'ris';
+  if(/korv|kött|färs|biff|bullar|falukorv|kassler|fläskfilé/.test(t))return 'kött';
+  return norm(r?.category||'övrigt');
+}
+function recipeSmartGroup(r){
+  const t=recipeSmartText(r);
+  if(/köttfärssås|veggosås/.test(t))return 'färssås';
+  if(/stroganoff/.test(t))return 'stroganoff';
+  if(/köttbull|köttfärsbiff|biffar\/bullar/.test(t))return 'köttbullar-biffar';
+  if(/pannkaka|våffla|gröt/.test(t))return 'sött-lätt';
+  if(/paj/.test(t))return 'paj';
+  if(/lax/.test(t))return 'lax';
+  if(/torsk|pepparrot/.test(t))return 'torsk-pepparrot';
+  if(/fiskpinnar|panerad/.test(t))return 'panerad-fisk';
+  if(/kokos|curry|wok/.test(t))return 'kokos-curry';
+  if(/pizza/.test(t))return 'pizza';
+  if(/taco/.test(t))return 'tacos';
+  if(/hamburg|burger/.test(t))return 'burgare';
+  if(/soppa/.test(t))return 'soppa';
+  if(/sallad|bowl/.test(t))return 'sallad';
+  return recipeSmartType(r);
+}
+function isGenericSmartRecipe(r){
+  const n=norm(r?.name||'');
+  if(['kött','fisk','grönsaker','bra att ha hemma','mias tacos tillbehör','frukost'].includes(n))return true;
+  if(['Tillbehör','Baslista','Frukost','Bakning'].includes(r?.category||''))return true;
+  return false;
+}
+function isWeekendRecipe(r){return recipeHas(r,/taco|pizza|hamburg|burger|plock/);}
+function isLunchFriendly(r){
+  const t=recipeSmartText(r);
+  return /rester|matlåda|plock|sallad|bowl|soppa|pannkaka|våffla|baguett|korv med bröd|bp med potatisbullar|pasta\/pesto|tomtegröt/.test(t);
+}
+function isDinnerFriendly(r){
+  const n=norm(r?.name||'');
+  if(['rester','matlåda','tomtegröt','havregrynsgröt','plockmat barnen','baguett med varmrökt lax à la mia','bp med potatisbullar'].includes(n))return false;
+  return !isGenericSmartRecipe(r);
+}
+function isLargeDinnerForLeftovers(r){
+  if(!r)return false;
+  const t=recipeSmartText(r);
+  return /lasagne|köttfärssås|veggosås|stroganoff|gryta|wok|tacos|pizza|falukorv|kyckling|rotfrukter|biff|bullar|köttbull|fläskfilé|lax i kokosmjölk/.test(t);
+}
+function smartPoolForMeal(meal){
+  return state.recipes.filter(r=>{
+    if(isGenericSmartRecipe(r))return false;
+    if(meal==='lunch')return isLunchFriendly(r);
+    if(meal==='dinner')return isDinnerFriendly(r);
+    return /frukost|gröt/.test(recipeSmartText(r));
+  });
+}
+function smartScoreRecipe(r,ctx,target){
+  const type=recipeSmartType(r);
+  const group=recipeSmartGroup(r);
+  const t=recipeSmartText(r);
+  let score=Math.random()*1.5;
+  if(isRecipeFavorite(r.id))score+=5;
+  const ri=recentIndex(r.id); if(ri>=0)score+=Math.max(0,2-ri*0.15);
+
+  if(ctx.usedIds.has(r.id)&&!['rester','matlåda'].includes(norm(r.name)))score-=1000;
+  if(ctx.weekGroups.has(group))score-=18;
+  if(ctx.recentGroups.slice(-2).includes(group))score-=32;
+  if(ctx.prevType===type)score-=12;
+  if(ctx.prevDinnerType===type&&ctx.meal==='dinner')score-=10;
+  if(ctx.prevLunchType===type&&ctx.meal==='lunch')score-=8;
+
+  if(target){
+    const targets=Array.isArray(target)?target:[target];
+    if(targets.includes(type)||targets.includes(group))score+=18;
+    if(targets.includes('helg')&&isWeekendRecipe(r))score+=20;
+    if(targets.includes('lätt')&&isLunchFriendly(r))score+=12;
+    if(targets.includes('stor')&&isLargeDinnerForLeftovers(r))score+=6;
+    if(targets.includes('barn')&&/pannkaka|våffla|fiskpinnar|korv med bröd|hamburg|pizza|tacos/.test(t))score+=10;
+  }
+
+  if(ctx.meal==='lunch'){
+    if(isLunchFriendly(r))score+=12; else score-=25;
+    if(['kött','pasta','ris'].includes(type)&&!/pasta\/pesto|matlåda|rester/.test(t))score-=10;
+    if(/köttfärssås|veggosås|stroganoff|fläskfilé|torskrygg|laxsida/.test(t))score-=18;
+  }
+  if(ctx.meal==='dinner'){
+    if(!isDinnerFriendly(r))score-=50;
+    if(isWeekendRecipe(r)&&!ctx.isWeekend)score-=8;
+    if(ctx.isWeekend&&isWeekendRecipe(r))score+=12;
+  }
+
+  if(type==='fisk'&&ctx.counts.fisk>=2)score-=45;
+  if(type==='veggo'&&ctx.counts.veggo>=3)score-=18;
+  if(type==='pasta'&&ctx.counts.pasta>=2)score-=35;
+  if(type==='kött'&&ctx.counts.kött>=3)score-=20;
+  if(type==='lätt'&&ctx.counts.lätt>=3)score-=18;
+  if(type==='tacos'&&ctx.counts.tacos>=1)score-=40;
+  if(type==='pizza'&&ctx.counts.pizza>=1)score-=35;
+  if(group==='sött-lätt'&&ctx.counts['sött-lätt']>=1)score-=45;
+  if(group==='soppa'&&ctx.counts.soppa>=2)score-=25;
+  if(group==='paj'&&ctx.counts.paj>=1)score-=30;
+  if(group==='lax'&&ctx.counts.lax>=1)score-=25;
+  return score;
+}
+function pickSmartRecipe(pool,ctx,target){
+  let ranked=pool.map(r=>({r,score:smartScoreRecipe(r,ctx,target)})).sort((a,b)=>b.score-a.score);
+  ranked=ranked.filter(x=>x.score>-900);
+  if(!ranked.length)return pool[Math.floor(Math.random()*pool.length)]||null;
+  const best=ranked.slice(0,Math.min(3,ranked.length));
+  const weighted=[];
+  best.forEach((x,i)=>{for(let n=0;n<3-i;n++)weighted.push(x.r);});
+  return weighted[Math.floor(Math.random()*weighted.length)]||best[0].r;
+}
+function registerSmartPick(r,ctx,meal){
+  if(!r)return;
+  const type=recipeSmartType(r), group=recipeSmartGroup(r);
+  ctx.usedIds.add(r.id);
+  ctx.weekGroups.add(group);
+  ctx.recentGroups.push(group);
+  ctx.counts[type]=(ctx.counts[type]||0)+1;
+  ctx.counts[group]=(ctx.counts[group]||0)+1;
+  ctx.prevType=type;
+  if(meal==='dinner')ctx.prevDinnerType=type;
+  if(meal==='lunch')ctx.prevLunchType=type;
+  noteRecipeUsed(r.id);
+}
+function clearActiveWeekMealMarks(){
+  const activeKey=activeWeekISO();
+  if(!state.markedMeals)return;
+  for(const key of Object.keys(state.markedMeals)){
+    if(key.startsWith(activeKey+'|'))delete state.markedMeals[key];
+  }
+}
+function randomWeek(){
+  ensureWeek();
+  const meals=activeMeals();
+  const lunchPool=smartPoolForMeal('lunch');
+  const dinnerPool=smartPoolForMeal('dinner');
+  const leftoverRecipe=state.recipes.find(r=>norm(r.name)==='rester')||state.recipes.find(r=>norm(r.name)==='matlåda');
+  const breakfastRecipe=state.recipes.find(r=>r.name==='Frukost')||state.recipes.find(r=>norm(r.name)==='havregrynsgröt');
+  const dinnerTargets=[['veggo','stor'],['fisk'],['kött','ris','stor'],['veggo','pasta'],['helg'],['helg','barn'],['ugn','soppa','fisk','veggo']];
+  const lunchTargets=[['sallad','lätt'],['soppa','lätt'],['pasta','lätt'],['sallad','lätt'],['plock','lätt'],['barn','lätt'],['soppa','lätt']];
+  const ctx={usedIds:new Set(),weekGroups:new Set(),recentGroups:[],counts:{},prevType:'',prevDinnerType:'',prevLunchType:'',meal:'',isWeekend:false};
+  const plannedDinners={};
+  let leftoversUsed=0;
+
+  clearActiveWeekMealMarks();
+
+  for(let i=0;i<days.length;i++){
+    const d=days[i];
+    for(const meal of meals){
+      if(meal==='breakfast'){
+        state.week[d][meal]={recipeId:breakfastRecipe?.id||'',servings:state.settings.defaultServings};
+        if(breakfastRecipe)noteRecipeUsed(breakfastRecipe.id);
+        continue;
+      }
+      ctx.meal=meal;
+      ctx.isWeekend=i>=4;
+      let recipe=null;
+      if(meal==='lunch'){
+        const yesterdayDinner=plannedDinners[days[i-1]];
+        const shouldUseLeftovers=!!(i>0&&leftoverRecipe&&isLargeDinnerForLeftovers(yesterdayDinner)&&leftoversUsed<2&&(i===1||i===3||i===5));
+        if(shouldUseLeftovers){
+          recipe=leftoverRecipe;
+          leftoversUsed++;
+        }else{
+          recipe=pickSmartRecipe(lunchPool,ctx,lunchTargets[i]);
+        }
+      }else{
+        recipe=pickSmartRecipe(dinnerPool,ctx,dinnerTargets[i]);
+        plannedDinners[d]=recipe;
+      }
+      state.week[d][meal]={recipeId:recipe?.id||'',servings:state.settings.defaultServings};
+      registerSmartPick(recipe,ctx,meal);
+    }
+  }
+  save();renderAll();toast('Veckan smartplanerad med mer variation.');
+}
+function clearWeek(){if(!confirm('Töm den valda veckan?'))return;state.week={};state.checked={};save();renderAll();}
+function renderSettings(){document.getElementById('defaultServings').value=state.settings.defaultServings;document.getElementById('mealMode').value=state.settings.mealMode;const hide=document.getElementById('hideStaples');if(hide)hide.checked=!!state.settings.hideStaples;const staples=document.getElementById('stapleItems');if(staples)staples.value=state.settings.stapleItems||defaultStapleItems.join(', ');}
+function saveSettings(){state.settings.defaultServings=Math.max(1,Number(document.getElementById('defaultServings').value)||4);state.settings.mealMode=document.getElementById('mealMode').value;const hide=document.getElementById('hideStaples');state.settings.hideStaples=!!hide?.checked;const staples=document.getElementById('stapleItems');state.settings.stapleItems=String(staples?.value||defaultStapleItems.join(', ')).trim()||defaultStapleItems.join(', ');save();renderAll();toast('Inställningar sparade. Skapa/uppdatera handlingslistan för att använda basvarufiltret.');}
+function exportBackup(){
+  const text=JSON.stringify(state,null,2);
+  const filename='matplanerare_backup.json';
+  const blob=new Blob([text],{type:'application/json'});
+  if(isIOSDevice()&&navigator.share&&navigator.canShare&&typeof File==='function'){
+    try{
+      const file=new File([blob],filename,{type:'application/json'});
+      if(navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'Matplanerare backup'}).then(()=>toast('Backup exporterad.')).catch(()=>{});
+        return;
+      }
+    }catch(e){}
+  }
+  try{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},800);
+    toast(isIOSDevice()?'Backup skapad. Spara filen om Safari frågar.':'Backup exporterad.');
+  }catch(e){prompt('Kopiera backup:',text);}
+}
+function importBackup(file){const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!data.recipes)throw new Error('Ingen receptdata');const deletedRecipeIds=Array.isArray(data.deletedRecipeIds)?data.deletedRecipeIds:[];state=migrateState({...defaultState(),...data,settings:{...defaultState().settings,...(data.settings||{})},migrations:{...(data.migrations||{})},deletedRecipeIds,recipes:mergeSeedRecipes(data.recipes,deletedRecipeIds)});save();renderAll();toast('Backup importerad.')}catch(e){alert('Kunde inte importera filen.')}};r.readAsText(file);}
+function unique(arr){return Array.from(new Set(arr.filter(Boolean)))}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function escAttr(s){return esc(s).replace(/'/g,'&#039;')}
+
+document.getElementById('backToWeeksBtn').onclick=()=>setPlannerView('overview',true);document.getElementById('recipeSearch').oninput=renderRecipes;document.getElementById('categoryFilter').onchange=renderRecipes;document.getElementById('recipeViewFilter').onchange=renderRecipes;document.getElementById('addRecipeBtn').onclick=()=>editRecipe('');document.getElementById('addIngBtn').onclick=()=>{const items=readIngredientEditor();items.push({name:'',amount:'',cat:'Övrigt'});renderIngredientEditor(items);};document.getElementById('saveRecipeBtn').onclick=saveRecipe;document.getElementById('deleteRecipeBtn').onclick=deleteRecipe;document.getElementById('generateBtn').onclick=()=>{createShoppingDraft(getShoppingScope());document.querySelector('[data-tab="shopping"]').click();toast('Handlingslistan är skapad.');};document.getElementById('shoppingScope').onchange=e=>{state.settings.shoppingScope=e.target.value;createShoppingDraft(e.target.value);};document.getElementById('rebuildShoppingBtn').onclick=()=>{createShoppingDraft(getShoppingScope());toast('Handlingslistan uppdaterad.');};document.getElementById('addShopItemBtn').onclick=addManualShoppingItem;document.getElementById('clearShoppingBtn').onclick=clearShoppingList;document.getElementById('copyListBtn').onclick=copyShoppingList;document.getElementById('printBtn').onclick=()=>window.print();document.getElementById('clearChecksBtn').onclick=()=>{state.checked={};save();renderShopping();};document.getElementById('clearWeekBtn').onclick=clearWeek;document.getElementById('randomWeekBtn').onclick=randomWeek;document.getElementById('saveSettingsBtn').onclick=saveSettings;document.getElementById('prevWeeksBtn').onclick=()=>movePlanWindow(-4);document.getElementById('todayWeekBtn').onclick=jumpToCurrentPlanWindow;document.getElementById('nextWeeksBtn').onclick=()=>movePlanWindow(4);document.getElementById('saveWeekPlanBtn').onclick=saveCurrentWeekPlan;document.getElementById('loadWeekPlanBtn').onclick=loadSavedWeekPlan;document.getElementById('deleteWeekPlanBtn').onclick=deleteSavedWeekPlan;document.getElementById('weekPlanName').oninput=()=>{const input=document.getElementById('weekPlanName');const sel=document.getElementById('savedPlanSelect');const p=selectedSavedPlan();if(p&&norm(input.value)!==norm(p.name||'')){if(sel)sel.value='';state.currentSavedPlanId='';save();}};document.getElementById('savedPlanSelect').onchange=()=>{const p=selectedSavedPlan();document.getElementById('weekPlanName').value=p?p.name:'';state.currentSavedPlanId=p?p.id:'';save();};document.getElementById('exportBtn').onclick=exportBackup;document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='';};document.getElementById('resetBtn').onclick=()=>{if(confirm('Återställ allt till ursprungliga receptsamlingen? Egna ändringar försvinner.')){storageRemove(STORAGE_KEY);state=defaultState();renderAll();toast('Återställt.')}};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{d.classList.remove('dialog-polyfill-open');document.body.classList.remove('dialog-open');}));
+renderAll();
+</script>
+</body>
+</html>
