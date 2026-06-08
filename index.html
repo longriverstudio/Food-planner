@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Matplanerare – receptsamling v4.9</title>
+  <title>Matplanerare – receptsamling v5.0</title>
   <style>
     :root{
       --bg:#101318;
@@ -1864,9 +1864,14 @@ function smartScoreRecipe(r,ctx,target){
   const type=recipeSmartType(r);
   const group=recipeSmartGroup(r);
   const t=recipeSmartText(r);
-  let score=Math.random()*1.5;
-  if(isRecipeFavorite(r.id))score+=5;
-  const ri=recentIndex(r.id); if(ri>=0)score+=Math.max(0,2-ri*0.15);
+  let score=Math.random()*3.2;
+  if(isRecipeFavorite(r.id))score+=12;
+  const ri=recentIndex(r.id);
+  if(ri>=0){
+    // Senast använda ska minska chansen, inte öka den.
+    // ri=0 är nyast och får störst straff; äldre val får snabbt mindre betydelse.
+    score-=Math.max(0,9-ri*1.4);
+  }
 
   if(ctx.usedIds.has(r.id)&&!['rester','matlåda'].includes(norm(r.name)))score-=1000;
   if(ctx.weekGroups.has(group))score-=18;
@@ -1879,15 +1884,17 @@ function smartScoreRecipe(r,ctx,target){
     const targets=Array.isArray(target)?target:[target];
     if(targets.includes(type)||targets.includes(group))score+=18;
     if(targets.includes('helg')&&isWeekendRecipe(r))score+=20;
-    if(targets.includes('lätt')&&isLunchFriendly(r))score+=12;
-    if(targets.includes('stor')&&isLargeDinnerForLeftovers(r))score+=6;
+    if(targets.includes('lätt')&&isLunchFriendly(r))score+=14;
+    if(targets.includes('stor')&&isLargeDinnerForLeftovers(r))score+=7;
     if(targets.includes('barn')&&/pannkaka|våffla|fiskpinnar|korv med bröd|hamburg|pizza|tacos/.test(t))score+=10;
+    if(targets.includes('snabb')&&/pasta pesto|sallad|soppa|korv med bröd|pannkaka|våffla|rester|matlåda|plock/.test(t))score+=8;
   }
 
   if(ctx.meal==='lunch'){
-    if(isLunchFriendly(r))score+=12; else score-=25;
-    if(['kött','pasta','ris'].includes(type)&&!/pasta\/pesto|matlåda|rester/.test(t))score-=10;
-    if(/köttfärssås|veggosås|stroganoff|fläskfilé|torskrygg|laxsida/.test(t))score-=18;
+    if(isLunchFriendly(r))score+=16; else score-=32;
+    if(['kött','pasta','ris'].includes(type)&&!/pasta\/pesto|matlåda|rester/.test(t))score-=12;
+    if(/köttfärssås|veggosås|stroganoff|fläskfilé|torskrygg|laxsida/.test(t))score-=22;
+    if(isRecipeFavorite(r.id)&&isLunchFriendly(r))score+=4;
   }
   if(ctx.meal==='dinner'){
     if(!isDinnerFriendly(r))score-=50;
@@ -1908,14 +1915,27 @@ function smartScoreRecipe(r,ctx,target){
   if(group==='lax'&&ctx.counts.lax>=1)score-=25;
   return score;
 }
+
 function pickSmartRecipe(pool,ctx,target){
   let ranked=pool.map(r=>({r,score:smartScoreRecipe(r,ctx,target)})).sort((a,b)=>b.score-a.score);
   ranked=ranked.filter(x=>x.score>-900);
   if(!ranked.length)return pool[Math.floor(Math.random()*pool.length)]||null;
-  const best=ranked.slice(0,Math.min(3,ranked.length));
-  const weighted=[];
-  best.forEach((x,i)=>{for(let n=0;n<3-i;n++)weighted.push(x.r);});
-  return weighted[Math.floor(Math.random()*weighted.length)]||best[0].r;
+
+  // Tidigare valdes nästan alltid topp 3. Det blev för förutsägbart.
+  // Nu får toppskiktet vara bredare, men väldigt svaga kandidater sorteras bort.
+  const topScore=ranked[0].score;
+  let candidates=ranked.filter(x=>x.score>=topScore-18).slice(0,Math.min(9,ranked.length));
+  if(candidates.length<4)candidates=ranked.slice(0,Math.min(6,ranked.length));
+
+  const minScore=candidates[candidates.length-1].score;
+  const weights=candidates.map(x=>Math.max(1,Math.round((x.score-minScore)+3)));
+  const total=weights.reduce((sum,w)=>sum+w,0);
+  let roll=Math.random()*total;
+  for(let i=0;i<candidates.length;i++){
+    roll-=weights[i];
+    if(roll<=0)return candidates[i].r;
+  }
+  return candidates[0].r;
 }
 function registerSmartPick(r,ctx,meal){
   if(!r)return;
@@ -1937,15 +1957,32 @@ function clearActiveWeekMealMarks(){
     if(key.startsWith(activeKey+'|'))delete state.markedMeals[key];
   }
 }
+function shuffledSmartPlanTargets(){
+  const dinnerPlans=[
+    [['veggo','stor'],['fisk'],['kött','ris','stor'],['veggo','pasta'],['helg'],['helg','barn'],['ugn','soppa','fisk','veggo']],
+    [['fisk'],['veggo','pasta'],['kött','stor'],['soppa','veggo'],['helg','barn'],['helg'],['ugn','fisk']],
+    [['kött','ris','stor'],['veggo'],['fisk'],['pasta'],['helg'],['helg','plock'],['soppa','veggo']],
+    [['veggo','soppa'],['kött','stor'],['fisk'],['veggo','pasta'],['helg','barn'],['helg'],['ugn']]
+  ];
+  const lunchPlans=[
+    [['sallad','lätt','snabb'],['soppa','lätt'],['rester','lätt'],['pasta','lätt','snabb'],['plock','lätt'],['barn','lätt'],['soppa','lätt']],
+    [['soppa','lätt'],['sallad','lätt'],['matlåda','lätt'],['plock','lätt'],['pasta','lätt','snabb'],['barn','lätt'],['sallad','lätt']],
+    [['pasta','lätt','snabb'],['soppa','lätt'],['sallad','lätt'],['rester','lätt'],['plock','lätt'],['barn','lätt'],['soppa','lätt']],
+    [['sallad','lätt'],['matlåda','lätt'],['soppa','lätt'],['pasta','lätt','snabb'],['plock','lätt'],['barn','lätt'],['sallad','lätt']]
+  ];
+  const idx=Math.floor(Math.random()*dinnerPlans.length);
+  return {dinnerTargets:dinnerPlans[idx],lunchTargets:lunchPlans[idx]||lunchPlans[0]};
+}
 function randomWeek(){
   ensureWeek();
   const meals=activeMeals();
-  const lunchPool=smartPoolForMeal('lunch');
+  const allLunchPool=smartPoolForMeal('lunch');
+  const lunchFriendlyPool=allLunchPool.filter(isLunchFriendly);
+  const lunchPool=lunchFriendlyPool.length>=8?lunchFriendlyPool:allLunchPool;
   const dinnerPool=smartPoolForMeal('dinner');
   const leftoverRecipe=state.recipes.find(r=>norm(r.name)==='rester')||state.recipes.find(r=>norm(r.name)==='matlåda');
   const breakfastRecipe=state.recipes.find(r=>norm(r.name)==='frukost')||state.recipes.find(r=>norm(r.name)==='havregrynsgröt');
-  const dinnerTargets=[['veggo','stor'],['fisk'],['kött','ris','stor'],['veggo','pasta'],['helg'],['helg','barn'],['ugn','soppa','fisk','veggo']];
-  const lunchTargets=[['sallad','lätt'],['soppa','lätt'],['pasta','lätt'],['sallad','lätt'],['plock','lätt'],['barn','lätt'],['soppa','lätt']];
+  const {dinnerTargets,lunchTargets}=shuffledSmartPlanTargets();
   const ctx={usedIds:new Set(),weekGroups:new Set(),recentGroups:[],counts:{},prevType:'',prevDinnerType:'',prevLunchType:'',meal:'',isWeekend:false};
   const plannedDinners={};
   let leftoversUsed=0;
