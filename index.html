@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Matplanerare – receptsamling v4.5</title>
+  <title>Matplanerare – receptsamling v4.9</title>
   <style>
     :root{
       --bg:#101318;
@@ -47,7 +47,7 @@
       border-color:#ffd36b;
     }
     input[type="checkbox"]:checked::after{
-      content:"✓";color:#171006;font-weight:1000;font-size:15px;line-height:1;
+      content:"✓";color:#171006;font-weight:900;font-size:15px;line-height:1;
     }
     input[type="checkbox"]:focus-visible{
       outline:3px solid rgba(240,180,41,.28);outline-offset:2px;
@@ -90,7 +90,7 @@
     .hint{color:var(--muted);font-size:13px;line-height:1.45;margin:8px 0 0}
     .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
     .saved-week-panel{display:grid;grid-template-columns:minmax(170px,1.15fr) minmax(160px,1fr) minmax(170px,1.05fr) auto auto auto;gap:8px;align-items:center;background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:16px;padding:10px;margin:4px 0 14px}
-    .saved-week-panel .btn{width:100%}.template-label b{display:block;font-size:14px}.template-label span{display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:2px}
+    .saved-week-panel .btn{width:100%}.week-template-panel-bottom{margin:14px 0 0}.template-label b{display:block;font-size:14px}.template-label span{display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:2px}
     .week-calendar-panel{background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:18px;padding:12px;margin:6px 0 14px}
     .week-calendar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
     .week-calendar-head h3{margin:0;font-size:17px}.week-calendar-head p{margin:4px 0 0}.calendar-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.calendar-controls .btn{padding:8px 10px}
@@ -134,7 +134,7 @@
     .recipe-card{background:#131821;border:1px solid #303847;border-radius:16px;padding:12px;position:relative;min-height:162px}
     .recipe-card h3{font-size:18px;margin:0 0 6px;padding-right:78px}.recipe-card p{color:var(--muted);font-size:13px;line-height:1.35;margin:0 0 10px}.recipe-card.favorite{border-color:color-mix(in srgb,var(--accent) 55%,#303847);box-shadow:0 0 0 1px rgba(240,180,41,.12),0 12px 28px rgba(0,0,0,.22)}.recipe-card .fav-btn{right:50px;background:#241d10;border-color:#8d7130;color:#ffd36b}.recipe-card .fav-btn.active{background:linear-gradient(180deg,#f6c756,#d99b14);border-color:#ffd36b;color:#171006}.recipe-card .edit-btn{right:10px}
     .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.chip{font-size:11px;padding:4px 7px;border-radius:999px;background:#283140;color:#d7e0ee;border:1px solid #3c4658;font-weight:800}.chip.green{background:rgba(98,214,164,.12);border-color:rgba(98,214,164,.45);color:#aef3d0}.chip.blue{background:rgba(123,183,255,.12);border-color:rgba(123,183,255,.45);color:#b9d8ff}.chip.orange{background:rgba(240,180,41,.12);border-color:rgba(240,180,41,.45);color:#ffd987}
-    .recipe-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.small-btn{font-size:12px;padding:7px 9px;border-radius:10px;background:#283140;border:1px solid #3d4658;font-weight:800}.small-btn.danger-small{background:#3a2020;border-color:#854747;color:#ffd1d1}.icon-btn{width:34px;height:34px;border-radius:10px;background:#283140;border:1px solid #3d4658;display:inline-grid;place-items:center;font-weight:900}.recipe-card .icon-btn{position:absolute;top:10px;right:10px}
+    .recipe-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.small-btn{font-size:12px;padding:7px 9px;border-radius:10px;background:#283140;border:1px solid #3d4658;font-weight:800;color:#eef4ff;text-decoration:none}.small-btn.link-btn{background:linear-gradient(180deg,#324963,#233247);border-color:#57749b;color:#f4f8ff;gap:4px}.small-btn:hover{filter:brightness(1.06)}.small-btn.danger-small{background:#3a2020;border-color:#854747;color:#ffd1d1}.icon-btn{width:34px;height:34px;border-radius:10px;background:#283140;border:1px solid #3d4658;display:inline-grid;place-items:center;font-weight:900}.recipe-card .icon-btn{position:absolute;top:10px;right:10px}
 
     .planner-detail-shell{display:none}
     .planner-detail-shell.active{display:block}
@@ -212,16 +212,16 @@
               <button class="btn" id="clearWeekBtn">Töm vald vecka</button>
               <button class="btn green" id="randomWeekBtn">Planera smart</button>
             </div>
-            <div class="saved-week-panel no-print">
-              <div class="template-label"><b>Veckomallar</b><span>Spara återanvändbara veckor, t.ex. Vecka A/B.</span></div>
+            <div class="week-grid" id="weekGrid"></div>
+            <p class="hint">Tips: bocka i “Lista” på de enskilda maträtter du vill ta med när handlingslistan görs för markerade maträtter.</p>
+            <div class="saved-week-panel no-print week-template-panel-bottom">
+              <div class="template-label"><b>Veckomallar</b><span>Spara eller ladda återanvändbara veckor, t.ex. Vecka A/B.</span></div>
               <input class="input" id="weekPlanName" placeholder="Mallnamn, t.ex. Vecka A">
               <select class="select" id="savedPlanSelect"><option value="">Sparade mallar...</option></select>
               <button class="btn primary" id="saveWeekPlanBtn">Spara som mall</button>
               <button class="btn" id="loadWeekPlanBtn">Ladda mall</button>
               <button class="btn danger" id="deleteWeekPlanBtn">Ta bort mall</button>
             </div>
-            <div class="week-grid" id="weekGrid"></div>
-            <p class="hint">Tips: bocka i “Lista” på de enskilda maträtter du vill ta med när handlingslistan görs för markerade maträtter.</p>
           </div>
         </div>
       </section>
@@ -1334,15 +1334,21 @@ const recipeLinkSuggestionRows = [
 ];
 // Tidigare version la in många gissade direktlänkar. Några blev 404 när sajterna ändrat URL:er.
 // Vi behåller listan bara för att kunna rensa bort de gamla auto-länkarna ur lokalt sparad data.
-const legacyAutoRecipeLinkUrls = new Set(recipeLinkSuggestionRows.flatMap(([name,links])=>(links||[]).map(l=>normalizeRecipeUrl(l.url||l.href||l.sourceUrl||''))).filter(Boolean));
+let legacyAutoRecipeLinkUrlsCache=null;
+function getLegacyAutoRecipeLinkUrls(){
+  if(!legacyAutoRecipeLinkUrlsCache){
+    legacyAutoRecipeLinkUrlsCache=new Set(recipeLinkSuggestionRows.flatMap(([name,links])=>(links||[]).map(l=>normalizeRecipeUrl(l.url||l.href||l.sourceUrl||''))).filter(Boolean));
+  }
+  return legacyAutoRecipeLinkUrlsCache;
+}
 const recipeLinkSuggestions = {};
 function recipeSearchQuery(r){return encodeURIComponent(`${r?.name||'recept'} recept`);}
 function recipeSearchUrl(r,site=''){const sitePart=site?`site:${site} `:'';return `https://www.google.com/search?q=${encodeURIComponent(sitePart+(r?.name||'recept')+' recept')}`;}
 function recipeSearchLinks(r){return[
-  {title:'Sök recept',url:recipeSearchUrl(r)},
-  {title:'Sök ICA',url:recipeSearchUrl(r,'ica.se/recept')},
-  {title:'Sök Arla',url:recipeSearchUrl(r,'arla.se/recept')},
-  {title:'Sök Coop',url:recipeSearchUrl(r,'coop.se/recept')}
+  {title:'🔎 Sök recept',url:recipeSearchUrl(r)},
+  {title:'🔎 Sök ICA',url:recipeSearchUrl(r,'ica.se/recept')},
+  {title:'🔎 Sök Arla',url:recipeSearchUrl(r,'arla.se/recept')},
+  {title:'🔎 Sök Coop',url:recipeSearchUrl(r,'coop.se/recept')}
 ];}
 
 const recipeMethods={
@@ -1536,7 +1542,20 @@ function mergeSeedRecipes(existingRecipes,deletedRecipeIds=[]){
   return mergeRecipeLinks(applyRecipeMethods(merged.length?merged:cloneRecipes(seedRecipes).filter(r=>!deleted.has(r.id))));
 }
 function loadState(){try{const raw=storageGet(STORAGE_KEY);const base=defaultState();if(!raw)return base;const s=JSON.parse(raw);const deletedRecipeIds=Array.isArray(s.deletedRecipeIds)?s.deletedRecipeIds:[];return migrateState({...base,...s,settings:{...base.settings,...(s.settings||{})},migrations:{...(s.migrations||{})},deletedRecipeIds,recipes:mergeSeedRecipes(s.recipes,deletedRecipeIds)})}catch(e){return defaultState()}}
-function save(){commitActiveWeek();storageSet(STORAGE_KEY,JSON.stringify(state));}
+function save(){
+  commitActiveWeek();
+  let ok=false;
+  try{
+    ok=storageSet(STORAGE_KEY,JSON.stringify(state));
+  }catch(e){
+    ok=false;
+  }
+  if(!ok&&!window.__matplanerareStorageWarned){
+    window.__matplanerareStorageWarned=true;
+    setTimeout(()=>toast('Kunde inte spara i webbläsaren. Exportera backup och minska datamängden om detta återkommer.'),0);
+  }
+  return ok;
+}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2100)}
 function activeMeals(){if(state.settings.mealMode==='all')return['breakfast','lunch','dinner'];if(state.settings.mealMode==='lunchDinner')return['lunch','dinner'];return['dinner'];}
 function recipeById(id){return state.recipes.find(r=>r.id===id)}
@@ -1547,6 +1566,7 @@ function toggleFavorite(id){if(!id)return;state.favoriteRecipeIds=Array.isArray(
 function recipePickerSort(a,b){const fa=isRecipeFavorite(a.id)?0:1,fb=isRecipeFavorite(b.id)?0:1;if(fa!==fb)return fa-fb;const ra=recentIndex(a.id),rb=recentIndex(b.id);if(ra!==rb){if(ra<0)return 1;if(rb<0)return -1;return ra-rb;}return a.name.localeCompare(b.name,'sv')}
 function pickerRecipes(){return state.recipes.slice().sort(recipePickerSort)}
 function ensureWeek(){state.week=state.week||{};for(const d of days){state.week[d]=state.week[d]||{};for(const m of activeMeals()){state.week[d][m]=state.week[d][m]||{recipeId:'',servings:state.settings.defaultServings};}}}
+function blankWeek(){const week={};const servings=state?.settings?.defaultServings||4;for(const d of days){week[d]={};for(const m of activeMeals()){week[d][m]={recipeId:'',servings};}}return week;}
 function renderAll(){ensureWeek();renderTabs();renderWeekCalendar();renderWeek();renderSavedPlans();renderRecipes();renderSide();renderShopping();renderSettings();renderPlannerView();}
 function renderTabs(){document.querySelectorAll('.tab').forEach(btn=>{if(btn.dataset.tabBound)return;btn.dataset.tabBound='1';btn.onclick=()=>showTab(btn.dataset.tab);});syncActiveTab(currentTab);}
 function bindWeekCalendarClicks(wrap){
@@ -1697,7 +1717,7 @@ function renderRecipes(){
     const direct=recipeLinks(r)[0];
     const searchUrl=recipeSearchUrl(r);
     const fav=isRecipeFavorite(r.id);
-    return `<article class="recipe-card ${fav?'favorite':''}"><button class="icon-btn fav-btn ${fav?'active':''}" data-favorite="${esc(r.id)}" title="${fav?'Ta bort favorit':'Markera som favorit'}">${fav?'★':'☆'}</button><button class="icon-btn edit-btn" data-edit="${esc(r.id)}">✎</button><h3>${esc(r.name)}</h3><p>${esc(r.notes||'')}</p><div class="chips">${fav?'<span class="chip orange">Favorit</span>':''}<span class="chip orange">${esc(r.category||'Övrigt')}</span><span class="chip blue">${r.ingredients?.length||0} ingredienser</span>${recentIndex(r.id)>=0?'<span class="chip blue">senast använd</span>':''}${direct?'<span class="chip blue">egen länk</span>':''}${(r.tags||[]).slice(0,3).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}</div><div class="recipe-actions"><button class="small-btn" data-view="${esc(r.id)}">Visa</button><button class="small-btn" data-addfirst="${esc(r.id)}">Lägg i första tomma</button>${direct?`<a class="small-btn" href="${escAttr(direct.url)}" target="_blank" rel="noopener noreferrer">Direktlänk</a>`:''}<a class="small-btn" href="${escAttr(searchUrl)}" target="_blank" rel="noopener noreferrer">Sök online</a><button class="small-btn danger-small" data-delete="${esc(r.id)}">Ta bort</button></div></article>`
+    return `<article class="recipe-card ${fav?'favorite':''}"><button class="icon-btn fav-btn ${fav?'active':''}" data-favorite="${esc(r.id)}" title="${fav?'Ta bort favorit':'Markera som favorit'}">${fav?'★':'☆'}</button><button class="icon-btn edit-btn" data-edit="${esc(r.id)}">✎</button><h3>${esc(r.name)}</h3><p>${esc(r.notes||'')}</p><div class="chips">${fav?'<span class="chip orange">Favorit</span>':''}<span class="chip orange">${esc(r.category||'Övrigt')}</span><span class="chip blue">${r.ingredients?.length||0} ingredienser</span>${recentIndex(r.id)>=0?'<span class="chip blue">senast använd</span>':''}${direct?'<span class="chip blue">egen länk</span>':''}${(r.tags||[]).slice(0,3).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}</div><div class="recipe-actions"><button class="small-btn" data-view="${esc(r.id)}">Visa</button><button class="small-btn" data-addfirst="${esc(r.id)}">Lägg i första tomma</button>${direct?`<a class="small-btn link-btn" href="${escAttr(direct.url)}" target="_blank" rel="noopener noreferrer">↗ Direktlänk</a>`:''}<a class="small-btn link-btn" href="${escAttr(searchUrl)}" target="_blank" rel="noopener noreferrer">🔎 Sök online</a><button class="small-btn danger-small" data-delete="${esc(r.id)}">Ta bort</button></div></article>`
   }).join('')||'<p class="hint">Inga recept matchade sökningen.</p>';
   list.querySelectorAll('[data-favorite]').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.favorite));
   list.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showRecipe(b.dataset.view));
@@ -1758,14 +1778,14 @@ function normalizeRecipeLink(item){if(!item)return null;let title='',url='';if(t
 function recipeLinks(r){const raw=[];if(Array.isArray(r?.sourceLinks))raw.push(...r.sourceLinks);if(r?.sourceUrl)raw.push({title:'Online',url:r.sourceUrl});if(r?.url)raw.push({title:'Online',url:r.url});const out=[];const seen=new Set();for(const item of raw){const l=normalizeRecipeLink(item);if(l&&!seen.has(l.url)){seen.add(l.url);out.push(l);}}return out;}
 function formatSourceLinks(links){return recipeLinks({sourceLinks:links}).map(l=>`${l.title} | ${l.url}`).join('\n');}
 function parseSourceLinks(text){return String(text||'').split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{let title='',url=line;let m=line.match(/^(.*?)\s*\|\s*(https?:\/\/\S+|www\.\S+|[^\s]+\.[^\s]+\S*)$/i);if(m){title=m[1].trim();url=m[2].trim();}else{m=line.match(/(https?:\/\/\S+|www\.\S+|[^\s]+\.[^\s]+\S*)/i);if(m){url=m[1].trim();title=line.replace(m[0],'').replace(/[|–—-]+$/,'').trim();}}return normalizeRecipeLink({title,url});}).filter(Boolean);}
-function mergeRecipeLinks(recipes){return (recipes||[]).map(r=>{const current=recipeLinks(r).filter(l=>!legacyAutoRecipeLinkUrls.has(normalizeRecipeUrl(l.url)));const merged=[];const seen=new Set();for(const l of current){const n=normalizeRecipeLink(l);if(n&&!seen.has(n.url)){seen.add(n.url);merged.push(n);}}return {...r,sourceLinks:merged,sourceUrl:merged[0]?.url||''};});}
+function mergeRecipeLinks(recipes){return (recipes||[]).map(r=>{const current=recipeLinks(r).filter(l=>!getLegacyAutoRecipeLinkUrls().has(normalizeRecipeUrl(l.url)));const merged=[];const seen=new Set();for(const l of current){const n=normalizeRecipeLink(l);if(n&&!seen.has(n.url)){seen.add(n.url);merged.push(n);}}return {...r,sourceLinks:merged,sourceUrl:merged[0]?.url||''};});}
 function showRecipe(id){
   const r=recipeById(id);if(!r)return;
   const method=r.method||'';
   const links=recipeLinks(r);
   const searchLinks=recipeSearchLinks(r);
-  const directHtml=links.length?`<h3>Egna direktlänkar</h3><div class="recipe-link-list">${links.map((l,i)=>`<a class="btn ${i===0?'green':''}" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title||('Recept '+(i+1)))}</a>`).join('')}</div>`:`<p class="hint">Inga egna direktlänkar finns sparade för den här maträtten ännu.</p>`;
-  const searchHtml=`<h3>Sök recept online</h3><div class="recipe-link-list">${searchLinks.map(l=>`<a class="small-btn" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`).join('')}</div>`;
+  const directHtml=links.length?`<h3>Egna direktlänkar</h3><div class="recipe-link-list">${links.map((l,i)=>`<a class="btn ${i===0?'green':''}" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(l.title||('Recept '+(i+1)))}</a>`).join('')}</div>`:`<p class="hint">Inga egna direktlänkar finns sparade för den här maträtten ännu.</p>`;
+  const searchHtml=`<h3>Sök recept online</h3><div class="recipe-link-list">${searchLinks.map(l=>`<a class="small-btn link-btn" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`).join('')}</div>`;
   document.getElementById('dialogTitle').textContent=r.name;
   document.getElementById('recipeDialogBody').innerHTML=`<div class="chips"><span class="chip orange">${esc(r.category)}</span><span class="chip blue">${r.servings||state.settings.defaultServings} port.</span>${(r.tags||[]).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}${links.length?`<span class="chip blue">${links.length} egna länkar</span>`:''}</div>${r.notes?`<p>${esc(r.notes)}</p>`:''}${directHtml}${searchHtml}<h3>Ingredienser</h3><ul class="recipe-view-list">${(r.ingredients||[]).map(i=>`<li><b>${esc(i.name)}</b>${i.amount?` <span class="mini">${esc(i.amount)}</span>`:''}</li>`).join('')}</ul>${method?`<h3>Tillvägagångssätt</h3><div class="method-box">${esc(method)}</div>`:'<p class="hint">Inget tillvägagångssätt finns inlagt ännu. Tryck på Redigera om du vill lägga till ett.</p>'}<div class="toolbar"><button class="btn primary" onclick="addToFirstEmpty('${esc(r.id)}');closeDialog('recipeDialog');">Lägg i första tomma plats</button><button class="btn" onclick="toggleFavorite('${esc(r.id)}');showRecipe('${esc(r.id)}');">${isRecipeFavorite(r.id)?'Ta bort favorit':'Gör till favorit'}</button><button class="btn" onclick="editRecipe('${esc(r.id)}');closeDialog('recipeDialog');">Redigera</button><button class="btn danger" onclick="closeDialog('recipeDialog');removeRecipeById('${esc(r.id)}');">Ta bort</button></div>`;
   openDialog('recipeDialog');
@@ -1923,7 +1943,7 @@ function randomWeek(){
   const lunchPool=smartPoolForMeal('lunch');
   const dinnerPool=smartPoolForMeal('dinner');
   const leftoverRecipe=state.recipes.find(r=>norm(r.name)==='rester')||state.recipes.find(r=>norm(r.name)==='matlåda');
-  const breakfastRecipe=state.recipes.find(r=>r.name==='Frukost')||state.recipes.find(r=>norm(r.name)==='havregrynsgröt');
+  const breakfastRecipe=state.recipes.find(r=>norm(r.name)==='frukost')||state.recipes.find(r=>norm(r.name)==='havregrynsgröt');
   const dinnerTargets=[['veggo','stor'],['fisk'],['kött','ris','stor'],['veggo','pasta'],['helg'],['helg','barn'],['ugn','soppa','fisk','veggo']];
   const lunchTargets=[['sallad','lätt'],['soppa','lätt'],['pasta','lätt'],['sallad','lätt'],['plock','lätt'],['barn','lätt'],['soppa','lätt']];
   const ctx={usedIds:new Set(),weekGroups:new Set(),recentGroups:[],counts:{},prevType:'',prevDinnerType:'',prevLunchType:'',meal:'',isWeekend:false};
@@ -1962,7 +1982,23 @@ function randomWeek(){
   }
   save();renderAll();toast('Veckan smartplanerad med mer variation.');
 }
-function clearWeek(){if(!confirm('Töm den valda veckan?'))return;state.week={};state.checked={};save();renderAll();}
+function clearWeek(){
+  const key=activeWeekISO();
+  if(!confirm(`Töm vecka ${isoWeekNumber(parseISODate(key))}?`))return;
+  state.week=blankWeek();
+  state.multiWeeks=state.multiWeeks&&typeof state.multiWeeks==='object'?state.multiWeeks:{};
+  state.multiWeeks[key]=cloneWeek(state.week);
+  if(state.markedMeals&&typeof state.markedMeals==='object'){
+    const prefix=key+'|';
+    for(const k of Object.keys(state.markedMeals))if(k.startsWith(prefix))delete state.markedMeals[k];
+  }
+  if(state.weekTemplateNames&&typeof state.weekTemplateNames==='object')delete state.weekTemplateNames[key];
+  state.checked={};
+  state.shoppingDraft=null;
+  save();
+  renderAll();
+  toast('Vald vecka är tömd.');
+}
 function renderSettings(){document.getElementById('defaultServings').value=state.settings.defaultServings;document.getElementById('mealMode').value=state.settings.mealMode;const hide=document.getElementById('hideStaples');if(hide)hide.checked=!!state.settings.hideStaples;const staples=document.getElementById('stapleItems');if(staples)staples.value=state.settings.stapleItems||defaultStapleItems.join(', ');}
 function saveSettings(){state.settings.defaultServings=Math.max(1,Number(document.getElementById('defaultServings').value)||4);state.settings.mealMode=document.getElementById('mealMode').value;const hide=document.getElementById('hideStaples');state.settings.hideStaples=!!hide?.checked;const staples=document.getElementById('stapleItems');state.settings.stapleItems=String(staples?.value||defaultStapleItems.join(', ')).trim()||defaultStapleItems.join(', ');save();renderAll();toast('Inställningar sparade. Skapa/uppdatera handlingslistan för att använda basvarufiltret.');}
 function exportBackup(){
@@ -1990,7 +2026,59 @@ function unique(arr){return Array.from(new Set(arr.filter(Boolean)))}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function escAttr(s){return esc(s).replace(/'/g,'&#039;')}
 
-document.getElementById('backToWeeksBtn').onclick=()=>setPlannerView('overview',true);document.getElementById('recipeSearch').oninput=renderRecipes;document.getElementById('categoryFilter').onchange=renderRecipes;document.getElementById('recipeViewFilter').onchange=renderRecipes;document.getElementById('addRecipeBtn').onclick=()=>editRecipe('');document.getElementById('addIngBtn').onclick=()=>{const items=readIngredientEditor();items.push({name:'',amount:'',cat:'Övrigt'});renderIngredientEditor(items);};document.getElementById('saveRecipeBtn').onclick=saveRecipe;document.getElementById('deleteRecipeBtn').onclick=deleteRecipe;document.getElementById('generateBtn').onclick=()=>{createShoppingDraft(getShoppingScope());document.querySelector('[data-tab="shopping"]').click();toast('Handlingslistan är skapad.');};document.getElementById('shoppingScope').onchange=e=>{state.settings.shoppingScope=e.target.value;createShoppingDraft(e.target.value);};document.getElementById('rebuildShoppingBtn').onclick=()=>{createShoppingDraft(getShoppingScope());toast('Handlingslistan uppdaterad.');};document.getElementById('addShopItemBtn').onclick=addManualShoppingItem;document.getElementById('clearShoppingBtn').onclick=clearShoppingList;document.getElementById('copyListBtn').onclick=copyShoppingList;document.getElementById('printBtn').onclick=()=>window.print();document.getElementById('clearChecksBtn').onclick=()=>{state.checked={};save();renderShopping();};document.getElementById('clearWeekBtn').onclick=clearWeek;document.getElementById('randomWeekBtn').onclick=randomWeek;document.getElementById('saveSettingsBtn').onclick=saveSettings;document.getElementById('prevWeeksBtn').onclick=()=>movePlanWindow(-4);document.getElementById('todayWeekBtn').onclick=jumpToCurrentPlanWindow;document.getElementById('nextWeeksBtn').onclick=()=>movePlanWindow(4);document.getElementById('saveWeekPlanBtn').onclick=saveCurrentWeekPlan;document.getElementById('loadWeekPlanBtn').onclick=loadSavedWeekPlan;document.getElementById('deleteWeekPlanBtn').onclick=deleteSavedWeekPlan;document.getElementById('weekPlanName').oninput=()=>{const input=document.getElementById('weekPlanName');const sel=document.getElementById('savedPlanSelect');const p=selectedSavedPlan();if(p&&norm(input.value)!==norm(p.name||'')){if(sel)sel.value='';state.currentSavedPlanId='';save();}};document.getElementById('savedPlanSelect').onchange=()=>{const p=selectedSavedPlan();document.getElementById('weekPlanName').value=p?p.name:'';state.currentSavedPlanId=p?p.id:'';save();};document.getElementById('exportBtn').onclick=exportBackup;document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='';};document.getElementById('resetBtn').onclick=()=>{if(confirm('Återställ allt till ursprungliga receptsamlingen? Egna ändringar försvinner.')){storageRemove(STORAGE_KEY);state=defaultState();renderAll();toast('Återställt.')}};
+function bind(id,event,handler){
+  const el=document.getElementById(id);
+  if(el)el.addEventListener(event,handler);
+}
+function initEventListeners(){
+  bind('backToWeeksBtn','click',()=>setPlannerView('overview',true));
+  bind('recipeSearch','input',renderRecipes);
+  bind('categoryFilter','change',renderRecipes);
+  bind('recipeViewFilter','change',renderRecipes);
+  bind('addRecipeBtn','click',()=>editRecipe(''));
+  bind('addIngBtn','click',()=>{const items=readIngredientEditor();items.push({name:'',amount:'',cat:'Övrigt'});renderIngredientEditor(items);});
+  bind('saveRecipeBtn','click',saveRecipe);
+  bind('deleteRecipeBtn','click',deleteRecipe);
+  bind('generateBtn','click',()=>{createShoppingDraft(getShoppingScope());document.querySelector('[data-tab="shopping"]')?.click();toast('Handlingslistan är skapad.');});
+  bind('shoppingScope','change',e=>{state.settings.shoppingScope=e.target.value;createShoppingDraft(e.target.value);});
+  bind('rebuildShoppingBtn','click',()=>{createShoppingDraft(getShoppingScope());toast('Handlingslistan uppdaterad.');});
+  bind('addShopItemBtn','click',addManualShoppingItem);
+  bind('clearShoppingBtn','click',clearShoppingList);
+  bind('copyListBtn','click',copyShoppingList);
+  bind('printBtn','click',()=>window.print());
+  bind('clearChecksBtn','click',()=>{state.checked={};save();renderShopping();});
+  bind('clearWeekBtn','click',clearWeek);
+  bind('randomWeekBtn','click',randomWeek);
+  bind('saveSettingsBtn','click',saveSettings);
+  bind('prevWeeksBtn','click',()=>movePlanWindow(-4));
+  bind('todayWeekBtn','click',jumpToCurrentPlanWindow);
+  bind('nextWeeksBtn','click',()=>movePlanWindow(4));
+  bind('saveWeekPlanBtn','click',saveCurrentWeekPlan);
+  bind('loadWeekPlanBtn','click',loadSavedWeekPlan);
+  bind('deleteWeekPlanBtn','click',deleteSavedWeekPlan);
+  bind('weekPlanName','input',()=>{
+    const input=document.getElementById('weekPlanName');
+    const sel=document.getElementById('savedPlanSelect');
+    const p=selectedSavedPlan();
+    if(p&&norm(input.value)!==norm(p.name||'')){
+      if(sel)sel.value='';
+      state.currentSavedPlanId='';
+      save();
+    }
+  });
+  bind('savedPlanSelect','change',()=>{
+    const p=selectedSavedPlan();
+    const input=document.getElementById('weekPlanName');
+    if(input)input.value=p?p.name:'';
+    state.currentSavedPlanId=p?p.id:'';
+    save();
+  });
+  bind('exportBtn','click',exportBackup);
+  bind('importBtn','click',()=>document.getElementById('importFile')?.click());
+  bind('importFile','change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='';});
+  bind('resetBtn','click',()=>{if(confirm('Återställ allt till ursprungliga receptsamlingen? Egna ändringar försvinner.')){storageRemove(STORAGE_KEY);state=defaultState();renderAll();toast('Återställt.')}});
+}
+initEventListeners();
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{d.classList.remove('dialog-polyfill-open');document.body.classList.remove('dialog-open');}));
 renderAll();
 </script>
