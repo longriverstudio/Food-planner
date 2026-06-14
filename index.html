@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Matplanerare – receptsamling v5.8</title>
+  <title>Matplanerare – receptsamling v5.22</title>
   <style>
+    /*
+      CSS STRUKTUR
+      1. Designsystem och grundelement
+      2. Appskal, header och navigation
+      3. Veckoöversikt och veckokort
+      4. Formulär, veckoplan och måltidsrader
+      5. Receptkort och receptdialoger
+      6. Handlingslista och statistik
+      7. Modal/dialog, toast och importfält
+      8. Responsiv layout och utskrift
+    */
+
+    /* 1. Designsystem och grundelement */
     :root{
       --bg:#101318;
       --panel:#171b22;
@@ -54,6 +67,7 @@
     }
     .check-row{display:flex;align-items:center;gap:9px;line-height:1.3;font-weight:850;color:var(--text)}
     .check-row input[type="checkbox"]{flex:0 0 auto}
+    /* 2. Appskal, header och navigation */
     .app{max-width:1280px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-left,0px)) calc(42px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px))}
     header{
       display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
@@ -91,6 +105,7 @@
     .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
     .saved-week-panel{display:grid;grid-template-columns:minmax(170px,1.15fr) minmax(160px,1fr) minmax(170px,1.05fr) auto auto auto;gap:8px;align-items:center;background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:16px;padding:10px;margin:4px 0 14px}
     .saved-week-panel .btn{width:100%}.week-template-panel-bottom{margin:14px 0 0}.template-label b{display:block;font-size:14px}.template-label span{display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:2px}
+    /* 3. Veckoöversikt och veckokort */
     .week-calendar-panel{background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:18px;padding:12px;margin:6px 0 14px}
     .week-calendar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
     .week-calendar-head h3{margin:0;font-size:17px}.week-calendar-head p{margin:4px 0 0}.calendar-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.calendar-controls .btn{padding:8px 10px}
@@ -101,6 +116,7 @@
     .week-card b{display:block;font-size:17px;margin-top:2px}.week-card .range{display:block;color:var(--muted);font-size:12px;margin:2px 0 8px}.week-card .planned{display:inline-block;font-size:11px;color:#111;background:var(--week-color);padding:3px 7px;border-radius:999px;font-weight:900;margin:0 5px 8px 0}.week-card .template-badge{display:inline-block;font-size:11px;color:#eaf2ff;background:rgba(255,255,255,.08);border:1px solid color-mix(in srgb,var(--week-color) 55%,#303847);padding:3px 7px;border-radius:999px;font-weight:900;margin-bottom:8px}
     .week-mini-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.week-mini-days span{font-size:10px;text-align:center;color:var(--muted);background:#111720;border:1px solid #26303d;border-radius:7px;padding:3px 1px;line-height:1.05;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}.week-mini-days span.has-meal{color:#eef7ff;border-color:color-mix(in srgb,var(--week-color) 70%,#26303d);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--week-color) 18%,transparent)}.week-mini-days span.partial-meal{background:linear-gradient(135deg,color-mix(in srgb,var(--week-color) 38%,#111720) 0 50%,#111720 50% 100%)}.week-mini-days span.full-meal{background:color-mix(in srgb,var(--week-color) 38%,#111720)}.week-card.active .week-mini-days span{color:#eaf2ff;border-color:color-mix(in srgb,var(--week-color) 35%,#26303d)}.week-card.active .week-mini-days span.has-meal{border-color:var(--week-color);box-shadow:0 0 0 1px color-mix(in srgb,var(--week-color) 25%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--week-color) 15%,transparent)}.week-card.active .week-mini-days span.partial-meal{background:linear-gradient(135deg,color-mix(in srgb,var(--week-color) 52%,#111720) 0 50%,#111720 50% 100%)}.week-card.active .week-mini-days span.full-meal{background:color-mix(in srgb,var(--week-color) 52%,#111720)}
     .week-card.week-card-0{--week-color:#7bb7ff}.week-card.week-card-1{--week-color:#62d6a4}.week-card.week-card-2{--week-color:#f0b429}.week-card.week-card-3{--week-color:#d78cff}
+    /* 4. Formulär, veckoplan och måltidsrader */
     .input,.select,textarea{
       width:100%;background:#0d1016;border:1px solid #343d4e;border-radius:12px;padding:10px 12px;color:var(--text);outline:none;
       font-size:16px;line-height:1.25;
@@ -112,6 +128,10 @@
     input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     .mini{font-size:12px;color:var(--muted)}
     .week-grid{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px}
+    .week-grid.dinner-only-week .day{min-height:165px}
+    .week-grid.dinner-only-week .meal-slot{margin-bottom:0}
+    /* 8. Responsiv layout och utskrift */
+    @media(max-width:1050px) and (orientation:landscape){.week-grid.dinner-only-week{gap:8px}.week-grid.dinner-only-week .day{min-height:155px;padding:8px}.week-grid.dinner-only-week .day h3{margin-bottom:6px}.week-grid.dinner-only-week .meal-slot{padding:6px}}
     .day{
       --day-color:var(--accent);--day-glow:rgba(240,180,41,.10);
       position:relative;overflow:hidden;
@@ -130,7 +150,8 @@
     .day-title{display:flex;align-items:center;gap:8px;min-width:0}.day-title span:first-child{white-space:nowrap}.day-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}.day-date{font-size:11px;color:#111;background:var(--day-color);font-weight:900;border-radius:999px;padding:3px 7px}.day-select{display:flex;align-items:center;gap:4px;color:#dce5f4;font-size:11px;font-weight:900;margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:3px 7px}.day-select input{width:14px;height:14px;accent-color:var(--day-color);margin:0}.day-select span{line-height:1}.meal-list-toggle{display:flex;align-items:center;gap:3px;margin-top:4px;color:#dce5f4;font-size:10px;font-weight:900;line-height:1;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:3px 5px;width:max-content}.meal-list-toggle input[type="checkbox"]{width:14px;height:14px;min-width:14px;min-height:14px;border-radius:4px;border-width:1.5px;margin:0}.meal-list-toggle input[type="checkbox"]:checked::after{font-size:11px}.slot-name-main{display:block}
     .meal-slot{background:#171c25;border:1px solid #2d3544;border-radius:13px;padding:7px;margin-bottom:6px}
     .meal-slot.veg-enabled{background:linear-gradient(180deg,rgba(98,214,164,.055),#171c25 42%)}
-    .slot-compact{display:grid;grid-template-columns:62px minmax(0,1fr) 62px 36px 36px 38px;gap:6px;align-items:center}.slot-name{font-size:13px;color:var(--accent);font-weight:900;line-height:1.1}.slot-compact .select{padding:7px 9px;font-size:14px;min-height:36px;border-radius:12px}.port-inline{height:36px;display:flex;align-items:center;justify-content:center;gap:2px;background:#0d1016;border:1px solid #343d4e;border-radius:12px;padding:0 5px}.port-inline input{width:28px;background:transparent;border:0;outline:0;padding:0;text-align:center;font-size:16px;font-weight:900;color:var(--text);-moz-appearance:textfield}.port-inline input::-webkit-outer-spin-button,.port-inline input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.port-inline span{font-size:10px;color:var(--muted);font-weight:900}.slot-icon-btn{height:36px;min-width:36px;border-radius:12px;background:#2c3444;border:1px solid #414b5d;font-weight:900;display:inline-grid;place-items:center}.slot-icon-btn.smart{background:linear-gradient(180deg,#3f5a48,#263d30);border-color:#62d6a4;color:#d9ffee;font-size:15px}.slot-icon-btn.clear{color:#ffd56b;font-size:18px}.slot-icon-btn.info{font-size:16px}.slot-compact.veg-alt-row{margin-top:6px;padding-top:6px;border-top:1px solid #2a3342}.veg-alt-row .slot-name{color:var(--accent2)}.veg-auto-note{grid-column:2/-1;color:var(--muted);font-size:10px;line-height:1.15;margin-top:-2px}
+    .slot-compact{display:grid;grid-template-columns:58px minmax(0,1fr) 50px 32px 32px 32px;gap:5px;align-items:center}.slot-name{font-size:13px;color:var(--accent);font-weight:900;line-height:1.1}.slot-compact .select{padding:6px 8px;font-size:14px;min-height:34px;border-radius:12px}.port-inline{height:34px;display:flex;align-items:center;justify-content:center;gap:1px;background:#0d1016;border:1px solid #343d4e;border-radius:11px;padding:0 4px}.port-inline input{width:23px;background:transparent;border:0;outline:0;padding:0;text-align:center;font-size:15px;font-weight:900;color:var(--text);-moz-appearance:textfield}.port-inline input::-webkit-outer-spin-button,.port-inline input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.port-inline span{font-size:8.5px;color:var(--muted);font-weight:900}.slot-icon-btn{height:34px;min-width:32px;border-radius:11px;background:#2c3444;border:1px solid #414b5d;font-weight:900;display:inline-grid;place-items:center}.slot-icon-btn.smart{background:linear-gradient(180deg,#3f5a48,#263d30);border-color:#62d6a4;color:#d9ffee;font-size:15px}.slot-icon-btn.clear{color:#ffd56b;font-size:17px}.slot-icon-btn.info{font-size:15px}.slot-compact.veg-alt-row{margin-top:5px;padding-top:5px;border-top:1px solid #2a3342}.veg-alt-row .slot-name{color:var(--accent2)}.veg-auto-note{grid-column:2/-1;color:var(--muted);font-size:10px;line-height:1.15;margin-top:-2px}
+    /* 5. Receptkort och receptdialoger */
     .recipe-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
     .recipe-card{background:#131821;border:1px solid #303847;border-radius:16px;padding:12px;position:relative;min-height:162px}
     .recipe-card h3{font-size:18px;margin:0 0 6px;padding-right:78px}.recipe-card p{color:var(--muted);font-size:13px;line-height:1.35;margin:0 0 10px}.recipe-card.favorite{border-color:color-mix(in srgb,var(--accent) 55%,#303847);box-shadow:0 0 0 1px rgba(240,180,41,.12),0 12px 28px rgba(0,0,0,.22)}.recipe-card .fav-btn{right:50px;background:#241d10;border-color:#8d7130;color:#ffd36b}.recipe-card .fav-btn.active{background:linear-gradient(180deg,#f6c756,#d99b14);border-color:#ffd36b;color:#171006}.recipe-card .edit-btn{right:10px}
@@ -144,17 +165,19 @@
     .planner-detail-head h2{margin:0 0 3px}
     .planner-detail-head .btn{flex:0 0 auto}
     .week-detail-card{margin-top:0}
+    /* 6. Handlingslista och statistik */
     .shopping-scope{max-width:230px}.shopping-list{display:flex;flex-direction:column;gap:9px}.shop-group{background:#121720;border:1px solid #2d3544;border-radius:15px;overflow:hidden}.shop-group h3{font-size:15px;margin:0;padding:10px 12px;background:#1e2530;display:flex;justify-content:space-between;align-items:center}.shop-item{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:start;padding:9px 12px;border-top:1px solid #242b37}.shop-item input[type="checkbox"]{width:20px;height:20px;min-width:20px;min-height:20px;margin-top:1px}.shop-name{font-weight:800}.shop-detail{color:var(--muted);font-size:12px;margin-top:2px}.shop-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}.shop-count{font-size:12px;color:#111;background:var(--accent);padding:3px 7px;border-radius:999px;font-weight:900}.shop-mini-btn{min-width:27px;height:27px;padding:0 7px;border-radius:9px;background:#1c2430;border:1px solid #3a4658;color:#eef4ff;font-weight:900;line-height:1}.shop-mini-btn.edit{background:#172335;border-color:#39577c}.shop-mini-btn.delete{background:#3a2020;border-color:#854747;color:#ffdada}.shop-item.manual .shop-name::after{content:"egen";display:inline-block;margin-left:6px;font-size:10px;color:#111;background:var(--accent2);padding:2px 5px;border-radius:999px;vertical-align:middle}.shop-item.done .shop-name,.shop-item.done .shop-detail{text-decoration:line-through;color:#6f7a89}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat{background:#111720;border:1px solid #303847;border-radius:14px;padding:10px}.stat b{font-size:21px;display:block}.stat span{color:var(--muted);font-size:12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.stat{background:#111720;border:1px solid #303847;border-radius:14px;padding:10px;text-align:left;color:var(--text)}.stat b{font-size:21px;display:block}.stat span{color:var(--muted);font-size:12px}.stat.clickable{cursor:pointer}.stat.clickable:hover,.stat.clickable:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,180,41,.12);outline:none}.week-grid.dinner-only-week{align-items:start}.week-grid.dinner-only-week .day{min-height:0;padding-bottom:8px}.week-grid.dinner-only-week .day h3{margin-bottom:5px}.week-grid.dinner-only-week .meal-slot{margin-bottom:0;padding:5px}.week-grid.dinner-only-week .slot-compact.veg-alt-row{margin-top:4px;padding-top:4px}
     .plan-summary{display:flex;flex-direction:column;gap:8px}.summary-row{background:#121720;border:1px solid #2d3544;border-radius:13px;padding:9px}.summary-row b{display:block}.summary-row span{font-size:12px;color:var(--muted)}
     .compact-overview{padding:10px 12px}.compact-overview h2{font-size:17px;margin-bottom:7px}.compact-overview .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:0}.compact-overview .stat{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:6px 5px;border-radius:11px;min-width:0}.compact-overview .stat b{font-size:17px;display:inline;line-height:1}.compact-overview .stat span{font-size:10px;display:inline;line-height:1.05;white-space:normal}.compact-overview .hint{display:none}
     .settings-data-panel{margin-top:14px;padding:12px;border:1px solid #303847;border-radius:16px;background:rgba(13,16,22,.55)}.settings-data-panel h3{margin:0 0 4px;font-size:16px}.settings-data-panel .toolbar{margin-bottom:0}.settings-data-panel .hint{margin-top:4px}
+    /* 7. Modal/dialog, toast och importfält */
     dialog{border:none;border-radius:22px;background:#151a23;color:var(--text);padding:0;box-shadow:0 20px 80px rgba(0,0,0,.6);width:min(760px,calc(100vw - 20px));max-height:92vh;max-height:calc(var(--vh, 1vh) * 92);overflow:auto;-webkit-overflow-scrolling:touch}dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}dialog.dialog-polyfill-open{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000}body.dialog-open{overflow:hidden}body.dialog-open::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:999}.modal-head{position:sticky;top:0;background:#151a23;z-index:1;border-bottom:1px solid #303847;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-body{padding:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 5px}.check-row{display:flex!important;gap:8px;align-items:center;background:#111720;border:1px solid #303847;border-radius:12px;padding:10px 12px;color:var(--text)!important;margin:0!important}.check-row input{width:18px;height:18px;accent-color:var(--accent)}.wide{grid-column:1/-1}.ingredient-editor{display:flex;flex-direction:column;gap:8px}.ing-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 42px;gap:6px}.ing-row button{background:#3a2020;border:1px solid #854747;border-radius:10px}.recipe-view-list{columns:2;column-gap:24px}.recipe-view-list li{break-inside:avoid;margin-bottom:6px;color:#e6edf8}.method-box{white-space:pre-line;line-height:1.45;color:#e6edf8;background:#111720;border:1px solid #303847;border-radius:14px;padding:10px;margin:8px 0 14px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2633;border:1px solid #465165;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);z-index:1100;display:none;font-weight:800;max-width:calc(100vw - 24px);text-align:center}.toast.show{display:block;animation:pop .2s ease-out}@keyframes pop{from{transform:translateX(-50%) translateY(10px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
     .recipe-link-list{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.recipe-link-list .btn{padding:8px 10px}.recipe-link-list .small-btn{text-decoration:none;display:inline-block}.import-link-box{background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:16px;padding:10px}.import-link-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.import-link-row .btn{height:100%}.import-paste-area{margin-top:10px;border-top:1px solid #303847;padding-top:10px}.import-paste-area textarea{min-height:92px}.import-text-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.import-status{min-height:18px}.import-status.warn{color:#ffd987}.import-status.good{color:#aef3d0}.import-status.bad{color:#ffd1d1}
     @media(max-width:1050px){.grid{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,1fr)}.calendar-weeks{grid-template-columns:repeat(2,1fr)}.side{order:-1}.recipe-view-list{columns:1}}
-    @media(max-width:620px){.app{padding:calc(9px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-left,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}header{align-items:flex-start;flex-direction:column;padding:6px 0 8px}.title h1{font-size:29px}.title p{font-size:12px;margin-top:3px}.top-actions{justify-content:flex-start}.tabs{gap:6px;margin:3px 0 10px;padding-bottom:3px}.tab{padding:8px 12px;font-size:14px}.card{padding:10px;border-radius:16px}.card + .card{margin-top:9px}.card h2{font-size:20px;margin-bottom:7px}.card h3{font-size:16px;margin-bottom:7px}.toolbar{gap:6px;margin:6px 0 9px}.week-grid,.form-grid,.saved-week-panel,.calendar-weeks{grid-template-columns:1fr}.week-calendar-panel{padding:9px;margin:4px 0 10px}.week-calendar-head{flex-direction:column;gap:7px;margin-bottom:8px}.calendar-controls{justify-content:flex-start}.calendar-controls .btn{padding:7px 9px;font-size:13px}.week-card{min-height:88px;padding:8px}.week-card b{font-size:15px}.shopping-scope{max-width:none}.ing-row{grid-template-columns:1fr 1fr}.ing-row button{grid-column:1/-1;padding:8px}.btn{padding:8px 10px}.recipe-list{grid-template-columns:1fr}.day{min-height:0;padding:7px}.day h3{margin-bottom:6px}.day-select{padding:3px 6px;font-size:10px}.slot-compact{grid-template-columns:44px minmax(0,1fr) 48px 32px 32px 32px;gap:4px}.slot-name{font-size:11px}.meal-list-toggle{font-size:9px;padding:2px 4px;margin-top:3px}.meal-list-toggle input[type="checkbox"]{width:12px;height:12px;min-width:12px;min-height:12px}.slot-compact .select{font-size:16px;padding:5px 8px;min-height:32px}.port-inline{height:32px;padding:0 3px}.port-inline input{width:22px}.port-inline span{font-size:8.5px}.slot-icon-btn{height:32px;min-width:32px}.meal-slot{padding:5px;margin-bottom:5px;border-radius:12px}.compact-overview{padding:8px 9px}.compact-overview h2{font-size:15px;margin-bottom:5px}.compact-overview .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.compact-overview .stat{padding:5px 3px;gap:3px}.compact-overview .stat b{font-size:15px}.compact-overview .stat span{font-size:9px}.settings-data-panel{padding:10px;margin-top:10px}.modal-head{padding:12px}.modal-body{padding:12px}}
+    @media(max-width:620px){.app{padding:calc(9px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-left,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}header{align-items:flex-start;flex-direction:column;padding:6px 0 8px}.title h1{font-size:29px}.title p{font-size:12px;margin-top:3px}.top-actions{justify-content:flex-start}.tabs{gap:6px;margin:3px 0 10px;padding-bottom:3px}.tab{padding:8px 12px;font-size:14px}.card{padding:10px;border-radius:16px}.card + .card{margin-top:9px}.card h2{font-size:20px;margin-bottom:7px}.card h3{font-size:16px;margin-bottom:7px}.toolbar{gap:6px;margin:6px 0 9px}.week-grid,.form-grid,.saved-week-panel,.calendar-weeks{grid-template-columns:1fr}.week-calendar-panel{padding:9px;margin:4px 0 10px}.week-calendar-head{flex-direction:column;gap:7px;margin-bottom:8px}.calendar-controls{justify-content:flex-start}.calendar-controls .btn{padding:7px 9px;font-size:13px}.week-card{min-height:88px;padding:8px}.week-card b{font-size:15px}.shopping-scope{max-width:none}.ing-row{grid-template-columns:1fr 1fr}.ing-row button{grid-column:1/-1;padding:8px}.btn{padding:8px 10px}.recipe-list{grid-template-columns:1fr}.day{min-height:0;padding:7px}.day h3{margin-bottom:6px}.day-select{padding:3px 6px;font-size:10px}.slot-compact{grid-template-columns:42px minmax(0,1fr) 42px 29px 29px 29px;gap:3px}.slot-name{font-size:11px}.meal-list-toggle{font-size:9px;padding:2px 4px;margin-top:3px}.meal-list-toggle input[type="checkbox"]{width:12px;height:12px;min-width:12px;min-height:12px}.slot-compact .select{font-size:16px;padding:4px 7px;min-height:30px}.port-inline{height:30px;padding:0 2px}.port-inline input{width:19px;font-size:14px}.port-inline span{font-size:7.8px}.slot-icon-btn{height:30px;min-width:29px;border-radius:10px}.meal-slot{padding:4px;margin-bottom:4px;border-radius:12px}.week-grid.dinner-only-week .day{padding:6px;min-height:0}.week-grid.dinner-only-week .meal-slot{padding:4px}.week-grid.dinner-only-week .slot-compact.veg-alt-row{margin-top:3px;padding-top:3px}.compact-overview{padding:8px 9px}.compact-overview h2{font-size:15px;margin-bottom:5px}.compact-overview .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.compact-overview .stat{padding:5px 3px;gap:3px}.compact-overview .stat b{font-size:15px}.compact-overview .stat span{font-size:9px}.settings-data-panel{padding:10px;margin-top:10px}.modal-head{padding:12px}.modal-body{padding:12px}}
     @supports (height:100dvh){body{min-height:100dvh}dialog{max-height:92dvh}}
-    @media print{body{background:white;color:black}.tabs,header,.toolbar,.side,.no-print,.btn,dialog{display:none!important}.app{max-width:none;padding:0}.section{display:block}.section:not(#shopping){display:none!important}.card{box-shadow:none;border:none;background:white}.shop-group{border:1px solid #999}.shop-group h3{background:#eee;color:black}.shop-item{color:black}.shop-detail{color:#444}}
+    @media print{@page{size:A4;margin:9mm 10mm}body{background:white!important;color:black!important;font-family:Arial,sans-serif;font-size:9pt;line-height:1.15}.tabs,header,.toolbar,.side,.no-print,.btn,dialog,.stats,.hint,.mini,.shop-detail,.shop-actions{display:none!important}.app{max-width:none!important;padding:0!important;margin:0!important}.section{display:block}.section:not(#shopping){display:none!important}.card{box-shadow:none!important;border:none!important;background:white!important;padding:0!important;margin:0!important}.card h2{font-size:14pt!important;margin:0 0 4mm!important;color:black!important;line-height:1.1}.shopping-list{display:block!important;column-count:2;column-gap:10mm;column-rule:0 solid transparent}.shop-group{display:block;border:0!important;background:white!important;break-inside:avoid;page-break-inside:avoid;margin:0 0 3mm!important;padding:0!important}.shop-group h3{background:white!important;color:black!important;border-bottom:.35mm solid #999;padding:0 0 1mm!important;margin:0 0 .8mm!important;font-size:9.5pt!important;line-height:1.1}.shop-group h3 span{display:none}.shop-item{display:grid!important;grid-template-columns:4.6mm 1fr!important;gap:2mm!important;align-items:center!important;padding:.75mm 0!important;border-top:0!important;color:black!important;background:white!important;break-inside:avoid;page-break-inside:avoid}.shop-item input[type="checkbox"]{display:block!important;-webkit-appearance:none!important;appearance:none!important;width:3.7mm!important;height:3.7mm!important;min-width:3.7mm!important;min-height:3.7mm!important;border:.35mm solid #111!important;border-radius:.6mm!important;background:white!important;margin:0!important;box-shadow:none!important}.shop-item input[type="checkbox"]:checked::after{content:""!important}.shop-name{font-size:9pt!important;font-weight:700!important;color:black!important;line-height:1.1}.shop-item.done .shop-name{text-decoration:none!important;color:black!important}.shop-item.manual .shop-name::after{display:none!important}}
   </style>
 </head>
 <body>
@@ -167,6 +190,7 @@
 
   </header>
 
+  <!-- Huvudnavigation -->
   <nav class="tabs no-print">
     <button class="tab active" data-tab="planner">Veckoplan</button>
     <button class="tab" data-tab="shopping">Handlingslista</button>
@@ -176,6 +200,7 @@
 
   <main class="grid">
     <div>
+      <!-- Vy: 4-veckorsöversikt -->
       <section class="section active" id="planner">
         <div class="card planner-card">
           <h2 id="plannerOverviewTitle">Välj vecka</h2>
@@ -198,6 +223,7 @@
         </div>
       </section>
 
+      <!-- Vy: vald veckas måltidsplanering -->
       <section class="section" id="weekDetail">
         <div class="card planner-card week-detail-card">
           <div class="planner-detail-shell" id="plannerDetailShell">
@@ -227,6 +253,7 @@
         </div>
       </section>
 
+      <!-- Vy: handlingslista -->
       <section class="section" id="shopping">
         <div class="card">
           <h2>Handlingslista</h2>
@@ -249,6 +276,7 @@
         </div>
       </section>
 
+      <!-- Vy: receptbank -->
       <section class="section" id="recipes">
         <div class="card">
           <h2>Receptbank</h2>
@@ -266,6 +294,7 @@
         </div>
       </section>
 
+      <!-- Vy: inställningar och backup -->
       <section class="section" id="settings">
         <div class="card">
           <h2>Inställningar</h2>
@@ -303,6 +332,7 @@
   </main>
 </div>
 
+<!-- Dialog: visa recept / översiktssammanställning -->
 <dialog id="recipeDialog">
   <div class="modal-head">
     <h2 id="dialogTitle">Recept</h2>
@@ -311,6 +341,7 @@
   <div class="modal-body" id="recipeDialogBody"></div>
 </dialog>
 
+<!-- Dialog: lägg till/redigera recept -->
 <dialog id="editDialog">
   <div class="modal-head">
     <h2 id="editTitle">Redigera recept</h2>
@@ -361,7 +392,23 @@ Arla | https://..."></textarea><p class="hint">Format: Titel | länk. Du kan lä
 <div class="toast" id="toast"></div>
 
 <script>
+/*
+  JAVASCRIPT STRUKTUR
+  1. Plattform, dialoger och lagring
+  2. Grunddata: recept, metoder och standardinställningar
+  3. Datum, veckonycklar och state-migrering
+  4. Recept- och veglogik
+  5. Rendering: vyer, veckor, måltider och recept
+  6. Handlingslista och utskrift
+  7. Receptimport och recepteditor
+  8. Smart planering
+  9. Inställningar, backup/import och init
 
+  Appen är fortfarande en enda HTML-fil för enkel GitHub Pages-uppdatering,
+  men logiken är grupperad med tydliga avsnitt så framtida patchar blir säkrare.
+*/
+
+/* 1. Plattform, dialoger och lagring */
 function setIOSViewportHeight(){
   document.documentElement.style.setProperty('--vh',(window.innerHeight*0.01)+'px');
 }
@@ -396,6 +443,7 @@ function copyText(text,successMsg){
   fallbackCopyText(text,successMsg);
 }
 
+/* 2. Grunddata: recept, metoder och standardinställningar */
 const STORAGE_KEY='matplanerare_receptsamling_v1';
 const days=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
 const mealLabels={breakfast:'Frukost',lunch:'Lunch',dinner:'Middag'};
@@ -1363,7 +1411,7 @@ function getLegacyAutoRecipeLinkUrls(){
 }
 const recipeLinkSuggestions = {};
 function recipeSearchQuery(r){return encodeURIComponent(`${r?.name||'recept'} recept`);}
-function recipeSearchUrl(r,site=''){const sitePart=site?`site:${site} `:'';return `https://www.google.com/search?q=${encodeURIComponent(sitePart+(r?.name||'recept')+' recept')}`;}
+function recipeSearchUrl(r,site=''){const sitePart=site?`site:${site} `:'';return `https://duckduckgo.com/?q=${encodeURIComponent(sitePart+(r?.name||'recept')+' recept')}`;}
 function recipeSearchLinks(r){return[
   {title:'🔎 Sök recept',url:recipeSearchUrl(r)},
   {title:'🔎 Sök ICA',url:recipeSearchUrl(r,'ica.se/recept')},
@@ -1444,12 +1492,66 @@ function monthName(date){return date.toLocaleDateString('sv-SE',{month:'long'});
 function shortDate(date){return date.toLocaleDateString('sv-SE',{day:'numeric',month:'short'}).replace('.', '');}
 function weekRangeText(iso){const m=parseISODate(iso);return `${shortDate(m)}–${shortDate(addDays(m,6))}`;}
 function planWeekKeys(){const start=parseISODate(state?.planStartISO||currentMondayISO());return [0,1,2,3].map(i=>toISODateLocal(addDays(start,i*7)));}
-function markMealKey(weekISO,day,meal){return `${weekISO}|${day}|${meal}`;}
-function isMealMarked(weekISO,day,meal){return !!(state.markedMeals&&state.markedMeals[markMealKey(weekISO,day,meal)]);}
-function countMarkedMeals(weekISO){let n=0;for(const d of days){for(const m of activeMeals()){if(isMealMarked(weekISO,d,m))n++;}}return n;}
+function legacyMarkMealKey(weekISO,day,meal){return `${weekISO}|${day}|${meal}`;}
+function markMealKey(weekISO,day,meal,kind='main'){return `${weekISO}|${day}|${meal}|${kind}`;}
+function isMealMarked(weekISO,day,meal,kind='main'){
+  const marks=state.markedMeals||{};
+  return !!(marks[markMealKey(weekISO,day,meal,kind)]||marks[legacyMarkMealKey(weekISO,day,meal)]);
+}
+function clearMealMarks(weekISO,day,meal){
+  if(!state.markedMeals)return;
+  delete state.markedMeals[legacyMarkMealKey(weekISO,day,meal)];
+  delete state.markedMeals[markMealKey(weekISO,day,meal,'main')];
+  delete state.markedMeals[markMealKey(weekISO,day,meal,'veg')];
+}
+function countMarkedMeals(weekISO){
+  let n=0;const week=getWeekForKey(weekISO)||{};
+  for(const d of days){for(const m of activeMeals()){
+    const slot=normalizeMealSlot(week?.[d]?.[m]||{},m);
+    if(slot.recipeId&&isMealMarked(weekISO,d,m,'main'))n++;
+    if(vegetarianAlternativesEnabled()&&m!=='breakfast'&&slot.vegRecipeId&&isMealMarked(weekISO,d,m,'veg'))n++;
+  }}
+  return n;
+}
+/* 3. Datum, veckonycklar och state-migrering */
 function activeWeekISO(){if(!state.activeWeekISO)state.activeWeekISO=state.planStartISO||currentMondayISO();return state.activeWeekISO;}
-function isWeekEmpty(week){for(const d of days){for(const slot of Object.values((week||{})[d]||{})){if(slot&&slot.recipeId)return false;}}return true;}
-function countPlannedMeals(week){let n=0;for(const d of days){for(const m of Object.keys((week||{})[d]||{})){if(week[d][m]?.recipeId)n++;}}return n;}
+function slotGoalCapacity(meal){return vegetarianAlternativesEnabled()&&meal!=='breakfast'?2:1;}
+function countSlotGoals(slot,meal='dinner'){
+  const s=normalizeMealSlot(slot||{},meal);
+  let n=s.recipeId?1:0;
+  if(vegetarianAlternativesEnabled()&&meal!=='breakfast'&&s.vegRecipeId)n++;
+  return n;
+}
+function dayPlannedGoalStats(daySlots={},meals=activeMeals()){
+  let filled=0,capacity=0;
+  for(const m of meals){
+    filled+=countSlotGoals(daySlots[m]||{},m);
+    capacity+=slotGoalCapacity(m);
+  }
+  return {filled,capacity};
+}
+function isWeekEmpty(week){
+  // Körs även under state-migrering innan den globala state-variabeln är initierad.
+  // Därför får den inte använda activeMeals(), vegetarianAlternativesEnabled() eller countSlotGoals().
+  const allMeals=['breakfast','lunch','dinner'];
+  for(const d of days){
+    const daySlots=(week||{})[d]||{};
+    for(const m of allMeals){
+      const slot=daySlots[m]||{};
+      if(slot.recipeId||slot.vegRecipeId)return false;
+    }
+  }
+  return true;
+}
+function countPlannedMeals(week){
+  let n=0;
+  const meals=activeMeals();
+  for(const d of days){
+    const daySlots=(week||{})[d]||{};
+    for(const m of meals)n+=countSlotGoals(daySlots[m]||{},m);
+  }
+  return n;
+}
 function getWeekForKey(key){return key===activeWeekISO()?state.week:(state.multiWeeks?.[key]||{});}
 function weekTemplateName(key=activeWeekISO()){return (state.weekTemplateNames&&state.weekTemplateNames[key])||'';}
 function commitActiveWeek(){if(!state)return;state.multiWeeks=state.multiWeeks&&typeof state.multiWeeks==='object'?state.multiWeeks:{};state.activeWeekISO=state.activeWeekISO||state.planStartISO||currentMondayISO();ensureWeek();state.multiWeeks[state.activeWeekISO]=cloneWeek(state.week||{});}
@@ -1476,6 +1578,7 @@ document.addEventListener('click',e=>{
 },true);
 function syncActiveTab(tabName){document.querySelectorAll('.tab').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===tabName));}
 function scrollPlannerTarget(){const target=plannerView==='detail'?(document.getElementById('weekPlanHeading')||document.getElementById('weekGrid')):(document.getElementById('plannerOverviewTitle')||document.getElementById('plannerOverviewPanel'));target?.scrollIntoView({behavior:'smooth',block:'start'});}
+/* 5. Rendering: vyer, veckor, måltider och recept */
 function renderAppView(){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   if(currentTab==='planner'){
@@ -1492,15 +1595,62 @@ function renderAppView(){
 function setPlannerView(view,scroll=false){currentTab='planner';plannerView=view==='detail'?'detail':'overview';renderAppView();if(scroll)setTimeout(scrollPlannerTarget,60);}
 function renderPlannerView(){renderAppView();}
 
+function countPlannedMealsForWeeks(keys){
+  return (keys||[]).reduce((sum,key)=>sum+countPlannedMeals(getWeekForKey(key)),0);
+}
+function countMarkedMealsForWeeks(keys){
+  return (keys||[]).reduce((sum,key)=>sum+countMarkedMeals(key),0);
+}
 function renderSide(){
   const stats=document.getElementById('planStats');
   if(!stats)return;
-  const active=activeWeekISO();
-  const week=getWeekForKey(active);
-  const planned=countPlannedMeals(week);
-  const marked=countMarkedMeals(active);
+  const keys=planWeekKeys();
+  const planned=countPlannedMealsForWeeks(keys);
+  const marked=countMarkedMealsForWeeks(keys);
   const recipeCount=(state.recipes||[]).length;
-  stats.innerHTML=`<div class="stat"><b>${planned}</b><span>planerade mål</span></div><div class="stat"><b>${marked}</b><span>markerade till lista</span></div><div class="stat"><b>${recipeCount}</b><span>recept</span></div>`;
+  stats.innerHTML=`<button class="stat clickable" type="button" data-summary-planned><b>${planned}</b><span>planerade mål i 4 veckor</span></button><div class="stat"><b>${marked}</b><span>markerade till lista i 4 veckor</span></div><div class="stat"><b>${recipeCount}</b><span>recept</span></div>`;
+  stats.querySelector('[data-summary-planned]')?.addEventListener('click',showPlannedMealsSummary);
+}
+function plannedMealSummaryEntries(){
+  const entries=[];
+  const keys=planWeekKeys();
+  for(const key of keys){
+    const week=getWeekForKey(key)||{};
+    const monday=parseISODate(key);
+    for(const d of days){
+      const date=addDays(monday,days.indexOf(d));
+      for(const m of activeMeals()){
+        const slot=normalizeMealSlot(week?.[d]?.[m]||{},m);
+        if(slot.recipeId){
+          const r=recipeById(slot.recipeId);
+          entries.push({weekISO:key,weekNo:isoWeekNumber(monday),range:weekRangeText(key),day:d,date,meal:m,kind:'Huvudrätt',name:r?.name||'Okänd maträtt',servings:slot.servings||state.settings.defaultServings});
+        }
+        if(vegetarianAlternativesEnabled()&&m!=='breakfast'&&slot.vegRecipeId){
+          const r=recipeForMealSlot(slot,'veg')||recipeById(slot.vegRecipeId);
+          entries.push({weekISO:key,weekNo:isoWeekNumber(monday),range:weekRangeText(key),day:d,date,meal:m,kind:'Veg alt',name:r?.name||'Okänt veg-alternativ',servings:slot.vegServings||defaultVegServings()});
+        }
+      }
+    }
+  }
+  return entries;
+}
+function showPlannedMealsSummary(){
+  const entries=plannedMealSummaryEntries();
+  document.getElementById('dialogTitle').textContent='Planerade maträtter';
+  if(!entries.length){
+    document.getElementById('recipeDialogBody').innerHTML='<p class="hint">Det finns inga planerade maträtter i de 4 veckor som visas.</p>';
+    openDialog('recipeDialog');
+    return;
+  }
+  const grouped=new Map();
+  for(const e of entries){
+    const key=e.weekISO;
+    if(!grouped.has(key))grouped.set(key,{weekNo:e.weekNo,range:e.range,items:[]});
+    grouped.get(key).items.push(e);
+  }
+  const html=[...grouped.values()].map(g=>`<h3>Vecka ${g.weekNo} · ${esc(g.range)}</h3><div class="plan-summary">${g.items.map(e=>`<div class="summary-row"><b>${esc(e.day)} ${esc(shortDate(e.date))} · ${esc(mealLabels[e.meal]||e.meal)} · ${esc(e.kind)}</b><span>${esc(e.name)} · ${esc(e.servings)} port.</span></div>`).join('')}</div>`).join('');
+  document.getElementById('recipeDialogBody').innerHTML=`<p class="hint">Sammanställning för de ${entries.length} planerade mål som visas i 4-veckorsöversikten.</p>${html}<div class="toolbar"><button class="btn" onclick="closeDialog('recipeDialog')">Stäng</button></div>`;
+  openDialog('recipeDialog');
 }
 function showTab(tabName){
   currentTab=tabName||'planner';
@@ -1653,7 +1803,7 @@ function findRecipeByNames(names){
   return state.recipes.find(r=>wanted.includes(norm(r.name)))||state.recipes.find(r=>wanted.some(n=>norm(r.name).includes(n)))||null;
 }
 function findVegAlternativeFor(r){
-  if(!r||isGenericSmartRecipe(r))return null;
+  if(!r||isGenericSmartRecipe(r)||isLeftoverPlaceholderRecipe(r))return null;
   if(isVegetarianRecipe(r))return null;
   const n=norm(r.name||'');
   const t=recipeSmartText(r);
@@ -1692,6 +1842,7 @@ function normalizeMealSlot(slot={},meal='dinner'){
   out.servings=Math.max(1,Number(out.servings)||base.servings);
   out.vegServings=Math.max(1,Number(out.vegServings)||defaultVegServings());
   if(meal==='breakfast'||!vegetarianAlternativesEnabled())out.vegRecipeId='';
+  if(['rester','matlåda','matlada'].includes(norm(out.recipeId)))out.vegRecipeId='';
   return out;
 }
 function slotFromRecipe(recipe,meal='dinner'){
@@ -1769,10 +1920,11 @@ function bindWeekCalendarClicks(wrap){
   }
   wrap.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const card=cardFromEvent(e);if(!card)return;e.preventDefault();openWeekPlanner(card.dataset.planWeek,true);});
 }
-function renderWeekCalendar(){const wrap=document.getElementById('fourWeekCalendar');if(!wrap)return;bindWeekCalendarClicks(wrap);const keys=planWeekKeys();const active=activeWeekISO();const start=parseISODate(keys[0]);const end=addDays(parseISODate(keys[3]),6);const title=document.getElementById('calendarTitle');if(title)title.textContent=`4 veckor · ${monthName(start)}${start.getMonth()!==end.getMonth()?` / ${monthName(end)}`:''}`;const activeTemplate=weekTemplateName(active);const info=document.getElementById('activeWeekInfo');if(info)info.textContent=`Aktiv: vecka ${isoWeekNumber(parseISODate(active))} · ${weekRangeText(active)}${activeTemplate?` · Mall: ${activeTemplate}`:''}`;wrap.innerHTML=keys.map((key,i)=>{const monday=parseISODate(key);const weekData=getWeekForKey(key);const planned=countPlannedMeals(weekData);const marked=countMarkedMeals(key);const template=weekTemplateName(key);const meals=activeMeals();return `<div class="week-card week-card-${i} ${key===active?'active':''}" data-plan-week="${escAttr(key)}" role="button" tabindex="0"><b>Vecka ${isoWeekNumber(monday)}</b><span class="range">${weekRangeText(key)}</span><span class="planned">${planned} måltider${marked?` · Lista: ${marked} mål`:''}</span>${template?`<span class="template-badge">Mall: ${esc(template)}</span>`:''}<div class="week-mini-days">${days.map((d,idx)=>{const daySlots=(weekData||{})[d]||{};const filled=meals.filter(m=>daySlots[m]&&daySlots[m].recipeId).length;const cls=filled<=0?'':filled>=meals.length?'has-meal full-meal':'has-meal partial-meal';return `<span class="${cls}">${d.slice(0,1)}<br>${addDays(monday,idx).getDate()}</span>`;}).join('')}</div></div>`}).join('');}
+function renderWeekCalendar(){const wrap=document.getElementById('fourWeekCalendar');if(!wrap)return;bindWeekCalendarClicks(wrap);const keys=planWeekKeys();const active=activeWeekISO();const start=parseISODate(keys[0]);const end=addDays(parseISODate(keys[3]),6);const title=document.getElementById('calendarTitle');if(title)title.textContent=`4 veckor · ${monthName(start)}${start.getMonth()!==end.getMonth()?` / ${monthName(end)}`:''}`;const activeTemplate=weekTemplateName(active);const info=document.getElementById('activeWeekInfo');if(info)info.textContent=`Aktiv: vecka ${isoWeekNumber(parseISODate(active))} · ${weekRangeText(active)}${activeTemplate?` · Mall: ${activeTemplate}`:''}`;wrap.innerHTML=keys.map((key,i)=>{const monday=parseISODate(key);const weekData=getWeekForKey(key);const planned=countPlannedMeals(weekData);const marked=countMarkedMeals(key);const template=weekTemplateName(key);const meals=activeMeals();return `<div class="week-card week-card-${i} ${key===active?'active':''}" data-plan-week="${escAttr(key)}" role="button" tabindex="0"><b>Vecka ${isoWeekNumber(monday)}</b><span class="range">${weekRangeText(key)}</span><span class="planned">${planned} mål${marked?` · Lista: ${marked} mål`:''}</span>${template?`<span class="template-badge">Mall: ${esc(template)}</span>`:''}<div class="week-mini-days">${days.map((d,idx)=>{const daySlots=(weekData||{})[d]||{};const stats=dayPlannedGoalStats(daySlots,meals);const cls=stats.filled<=0?'':stats.filled>=stats.capacity?'has-meal full-meal':'has-meal partial-meal';return `<span class="${cls}">${d.slice(0,1)}<br>${addDays(monday,idx).getDate()}</span>`;}).join('')}</div></div>`}).join('');}
 function renderWeek(){
   const grid=document.getElementById('weekGrid');
   const meals=activeMeals();
+  if(grid)grid.classList.toggle('dinner-only-week',meals.length===1);
   const activeKey=activeWeekISO();
   const activeStart=parseISODate(activeKey);
   const heading=document.getElementById('weekPlanHeading');
@@ -1789,9 +1941,26 @@ function renderWeek(){
     cb.onchange=()=>{
       const[day,meal]=cb.dataset.markMeal.split('|');
       state.markedMeals=state.markedMeals||{};
-      const key=markMealKey(activeKey,day,meal);
+      const legacy=legacyMarkMealKey(activeKey,day,meal);
+      const hadLegacy=!!state.markedMeals[legacy];
+      delete state.markedMeals[legacy];
+      const key=markMealKey(activeKey,day,meal,'main');
       if(cb.checked)state.markedMeals[key]=true;else delete state.markedMeals[key];
-      save();renderWeekCalendar();renderShopping();
+      if(hadLegacy&&!cb.checked&&vegetarianAlternativesEnabled()&&state.week?.[day]?.[meal]?.vegRecipeId)state.markedMeals[markMealKey(activeKey,day,meal,'veg')]=true;
+      save();renderWeekCalendar();renderShopping();renderSide();
+    };
+  });
+  grid.querySelectorAll('[data-mark-veg]').forEach(cb=>{
+    cb.onchange=()=>{
+      const[day,meal]=cb.dataset.markVeg.split('|');
+      state.markedMeals=state.markedMeals||{};
+      const legacy=legacyMarkMealKey(activeKey,day,meal);
+      const hadLegacy=!!state.markedMeals[legacy];
+      delete state.markedMeals[legacy];
+      const key=markMealKey(activeKey,day,meal,'veg');
+      if(cb.checked)state.markedMeals[key]=true;else delete state.markedMeals[key];
+      if(hadLegacy&&!cb.checked&&state.week?.[day]?.[meal]?.recipeId)state.markedMeals[markMealKey(activeKey,day,meal,'main')]=true;
+      save();renderWeekCalendar();renderShopping();renderSide();
     };
   });
   grid.querySelectorAll('[data-slot]').forEach(sel=>{const[day,meal]=sel.dataset.slot.split('|');sel.value=state.week[day]?.[meal]?.recipeId||'';sel.onchange=()=>{const r=recipeById(sel.value);state.week[day][meal]=slotFromRecipe(r,meal);noteRecipeUsed(sel.value);save();renderAll();}});
@@ -1799,17 +1968,18 @@ function renderWeek(){
   grid.querySelectorAll('[data-servings]').forEach(inp=>{const[day,meal]=inp.dataset.servings.split('|');inp.onchange=()=>{state.week[day][meal]=normalizeMealSlot(state.week[day][meal],meal);state.week[day][meal].servings=Math.max(1,Number(inp.value)||state.settings.defaultServings);save();renderWeekCalendar();renderSide();renderShopping();}});
   grid.querySelectorAll('[data-veg-servings]').forEach(inp=>{const[day,meal]=inp.dataset.vegServings.split('|');inp.onchange=()=>{state.week[day][meal]=normalizeMealSlot(state.week[day][meal],meal);state.week[day][meal].vegServings=Math.max(1,Number(inp.value)||defaultVegServings());save();renderWeekCalendar();renderSide();renderShopping();}});
   grid.querySelectorAll('[data-smart-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.smartSlot.split('|');smartPlanSlot(day,meal);}});
-  grid.querySelectorAll('[data-clear-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.clearSlot.split('|');state.week[day][meal]=normalizeMealSlot({},meal);if(state.markedMeals)delete state.markedMeals[markMealKey(activeKey,day,meal)];save();renderAll();}});
+  grid.querySelectorAll('[data-clear-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.clearSlot.split('|');state.week[day][meal]=normalizeMealSlot({},meal);clearMealMarks(activeKey,day,meal);save();renderAll();}});
   grid.querySelectorAll('[data-view-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.viewSlot.split('|');const r=recipeById(state.week[day]?.[meal]?.recipeId);if(r)showRecipe(r.id);else toast('Ingen maträtt vald här ännu.')}});
-  grid.querySelectorAll('[data-view-veg-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.viewVegSlot.split('|');const r=recipeById(state.week[day]?.[meal]?.vegRecipeId);if(r)showRecipe(r.id);else toast('Inget vegetariskt alternativ valt ännu.')}});
+  grid.querySelectorAll('[data-view-veg-slot]').forEach(btn=>{btn.onclick=()=>{const[day,meal]=btn.dataset.viewVegSlot.split('|');const r=recipeForMealSlot(state.week[day]?.[meal],'veg');if(r)showRecipeData(r);else toast('Inget vegetariskt alternativ valt ännu.')}});
 }
 function renderMealSlot(day,meal,rawSlot,options,vegOptions,activeKey){
   const slot=normalizeMealSlot(rawSlot,meal);
-  const markedMeal=isMealMarked(activeKey,day,meal);
+  const markedMeal=isMealMarked(activeKey,day,meal,'main');
+  const markedVeg=isMealMarked(activeKey,day,meal,'veg');
   const vegActive=vegetarianAlternativesEnabled()&&meal!=='breakfast';
-  const mainRow=`<div class="slot-compact"><div class="slot-name"><span class="slot-name-main">${mealLabels[meal]}</span><label class="meal-list-toggle" title="Ta med just denna maträtt när handlingslistan görs för markerade maträtter"><input type="checkbox" ${markedMeal?'checked':''} data-mark-meal="${escAttr(day)}|${escAttr(meal)}"><span>Lista</span></label></div><select class="select" data-slot="${day}|${meal}">${options}</select><label class="port-inline" title="Portioner huvudrätt"><input type="number" min="1" max="20" value="${slot.servings||state.settings.defaultServings}" data-servings="${day}|${meal}" aria-label="Portioner ${mealLabels[meal]} ${day}"><span>port</span></label><button class="slot-icon-btn smart" title="Planera denna måltid smart" data-smart-slot="${day}|${meal}">✨</button><button class="slot-icon-btn info" title="Visa recept" data-view-slot="${day}|${meal}">i</button><button class="slot-icon-btn clear" title="Rensa ${mealLabels[meal]}" data-clear-slot="${day}|${meal}">×</button></div>`;
+  const mainRow=`<div class="slot-compact"><div class="slot-name"><span class="slot-name-main">${mealLabels[meal]}</span><label class="meal-list-toggle" title="Ta med huvudrätten när handlingslistan görs för markerade maträtter"><input type="checkbox" ${markedMeal?'checked':''} data-mark-meal="${escAttr(day)}|${escAttr(meal)}"><span>Lista</span></label></div><select class="select" data-slot="${day}|${meal}">${options}</select><label class="port-inline" title="Portioner huvudrätt"><input type="number" min="1" max="20" value="${slot.servings||state.settings.defaultServings}" data-servings="${day}|${meal}" aria-label="Portioner ${mealLabels[meal]} ${day}"><span>port</span></label><button class="slot-icon-btn smart" title="Planera denna måltid smart" data-smart-slot="${day}|${meal}">✨</button><button class="slot-icon-btn info" title="Visa recept" data-view-slot="${day}|${meal}">i</button><button class="slot-icon-btn clear" title="Rensa ${mealLabels[meal]}" data-clear-slot="${day}|${meal}">×</button></div>`;
   if(!vegActive)return `<div class="meal-slot">${mainRow}</div>`;
-  const vegRow=`<div class="slot-compact veg-alt-row"><div class="slot-name"><span class="slot-name-main">Veg alt</span></div><select class="select" data-veg-slot="${day}|${meal}">${vegOptions}</select><label class="port-inline" title="Portioner veg-alternativ"><input type="number" min="1" max="20" value="${slot.vegServings||defaultVegServings()}" data-veg-servings="${day}|${meal}" aria-label="Portioner veg alt ${mealLabels[meal]} ${day}"><span>port</span></label><span></span><button class="slot-icon-btn info" title="Visa veg-recept" data-view-veg-slot="${day}|${meal}">i</button><span></span></div>`;
+  const vegRow=`<div class="slot-compact veg-alt-row"><div class="slot-name"><span class="slot-name-main">Veg alt</span><label class="meal-list-toggle" title="Ta med veg-alternativet när handlingslistan görs för markerade maträtter"><input type="checkbox" ${markedVeg?'checked':''} data-mark-veg="${escAttr(day)}|${escAttr(meal)}"><span>Lista</span></label></div><select class="select" data-veg-slot="${day}|${meal}">${vegOptions}</select><label class="port-inline" title="Portioner veg-alternativ"><input type="number" min="1" max="20" value="${slot.vegServings||defaultVegServings()}" data-veg-servings="${day}|${meal}" aria-label="Portioner veg alt ${mealLabels[meal]} ${day}"><span>port</span></label><span></span><button class="slot-icon-btn info" title="Visa veg-recept" data-view-veg-slot="${day}|${meal}">i</button><span></span></div>`;
   return `<div class="meal-slot veg-enabled">${mainRow}${vegRow}</div>`;
 }
 
@@ -1897,16 +2067,103 @@ function scaleAmountText(amount,factor){const txt=String(amount||'');if(!txt||Ma
 function amountForServings(amount,factor){if(!amount)return '';const scaled=scaleAmountText(amount,factor);if(scaled!==amount)return scaled;return Math.abs((factor||1)-1)>0.05?`${amount} · justera x${factor.toFixed(1)}`:amount;}
 function collectShoppingEntries(scope=getShoppingScope()){
   const entries=[];const keys=scope==='active'?[activeWeekISO()]:planWeekKeys();
-  for(const key of keys){const week=getWeekForKey(key);const monday=parseISODate(key);for(const d of days){for(const m of activeMeals()){if(scope==='marked'&&!isMealMarked(key,d,m))continue;const slot=normalizeMealSlot(week?.[d]?.[m]||{},m);const date=addDays(monday,days.indexOf(d));if(slot.recipeId)entries.push({weekISO:key,day:d,meal:m,kind:'main',recipeId:slot.recipeId,servings:slot.servings,slot,date});if(vegetarianAlternativesEnabled()&&m!=='breakfast'&&slot.vegRecipeId)entries.push({weekISO:key,day:d,meal:m,kind:'veg',recipeId:slot.vegRecipeId,servings:slot.vegServings,slot,date});}}}
+  for(const key of keys){const week=getWeekForKey(key);const monday=parseISODate(key);for(const d of days){for(const m of activeMeals()){const slot=normalizeMealSlot(week?.[d]?.[m]||{},m);const date=addDays(monday,days.indexOf(d));if(slot.recipeId&&(scope!=='marked'||isMealMarked(key,d,m,'main')))entries.push({weekISO:key,day:d,meal:m,kind:'main',recipeId:slot.recipeId,servings:slot.servings,slot,date});if(vegetarianAlternativesEnabled()&&m!=='breakfast'&&slot.vegRecipeId&&(scope!=='marked'||isMealMarked(key,d,m,'veg')))entries.push({weekISO:key,day:d,meal:m,kind:'veg',recipeId:slot.vegRecipeId,servings:slot.vegServings,slot,date});}}}
   return entries;
 }
 function stapleSet(){return new Set(String(state.settings.stapleItems||defaultStapleItems.join(',')).split(/[\n,]+/).map(x=>norm(x).trim()).filter(Boolean));}
-function itemKeyName(name){return norm(name).replace(/^ev\.\s*/,'').replace(/\/.*$/,'').trim()||norm(name);}
+function itemKeyName(name){
+  return (norm(name).replace(/^ev\.\s*/,'').replace(/\/.*$/,'').trim()||norm(name))
+    .replace(/^vegofärs$/,'veggofärs')
+    .replace(/^vegoburgare$/,'veggoburgare')
+    .replace(/^vegobullar$/,'veggobullar')
+    .replace(/^vegobiffar$/,'veggobiffar')
+    .replace(/^vegokorv$/,'veggokorv');
+}
 function isStapleItem(name){const key=itemKeyName(name);return stapleSet().has(key);}
+function recipeIngredientText(r){return norm((r?.ingredients||[]).map(i=>i?.name||'').join(' '));}
+function recipeVegContextText(r){return norm(recipeIngredientText(r)+' '+recipeSmartText(r||{}));}
+
+function capFirst(s){s=String(s||'').trim();return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function clearVegIngredientForRecipe(item,recipe){
+  const sourceName=String(item?.name||'').trim();
+  if(!sourceName)return null;
+  const slashVeg=chooseVegPartFromSlash(sourceName);
+  if(slashVeg&&norm(slashVeg)!==norm(sourceName))return {...item,name:capFirst(slashVeg),cat:guessCat(slashVeg)};
+  const n=norm(sourceName);
+  const hasVegWord=/veggo|vego|vegetar|halloumi|oumph|quorn|tofu|lins|bön|grönsaksfond/.test(n);
+  if(hasVegWord&&!hasMeatOrFishText(n))return {...item,name:sourceName,cat:item.cat||guessCat(sourceName)};
+  if(hasExplicitVegReplacementForIngredient(sourceName,recipe))return null;
+  const replacement=vegSubstitutionName(sourceName,recipe);
+  if(replacement&&norm(replacement)!==norm(sourceName))return {...item,name:replacement,cat:guessCat(replacement)};
+  if(hasMeatOrFishText(sourceName)||/kalvfond|köttfond|hönsbuljong|kycklingfond/.test(n))return null;
+  return {...item,name:sourceName,cat:item.cat||guessCat(sourceName)};
+}
+function dedupeRecipeIngredients(items){
+  const map=new Map();
+  for(const item of items||[]){
+    if(!item||!String(item.name||'').trim())continue;
+    const key=itemKeyName(item.name);
+    if(!map.has(key)){map.set(key,{...item,cat:item.cat||guessCat(item.name)});continue;}
+    const old=map.get(key);
+    if(!old.amount&&item.amount)old.amount=item.amount;
+    if(!old.cat&&item.cat)old.cat=item.cat;
+  }
+  return Array.from(map.values());
+}
+function makeVegetarianRecipeVariant(base){
+  if(!base)return null;
+  if(isStrictVegetarianRecipe(base))return base;
+  const cleanIngredients=dedupeRecipeIngredients((base.ingredients||[]).map(item=>clearVegIngredientForRecipe(item,base)).filter(Boolean));
+  return {
+    ...base,
+    id:'vegvariant__'+base.id,
+    baseRecipeId:base.id,
+    isDerivedVegVariant:true,
+    name:vegAlternativeDisplayName(base),
+    category:/veg|vegetar/i.test(base.category||'')?base.category:'Vegetariskt',
+    tags:unique([...(base.tags||[]),'vegetarisk','veg-alt']),
+    notes:(base.notes?base.notes+'\n\n':'')+'Automatiskt tydliggjord vegetarisk variant av '+base.name+'. Ingredienslistan är rensad så handlingslistan utgår från veg-varianten, inte från kötträtten.',
+    ingredients:cleanIngredients.length?cleanIngredients:(base.ingredients||[]),
+    sourceLinks:recipeLinks(base)
+  };
+}
+function recipeForPlannedEntry(entry){
+  const r=recipeById(entry?.recipeId);
+  if(!r)return null;
+  return entry?.kind==='veg'?makeVegetarianRecipeVariant(r):r;
+}
+function isLeftoverPlaceholderRecipe(recipe){
+  if(!recipe)return false;
+  const name=norm(recipe.name||'');
+  const id=norm(recipe.id||'');
+  const tags=(recipe.tags||[]).map(norm).join(' ');
+  // "Rester" och "Matlåda" i veckoplanen är planeringsplatshållare:
+  // de betyder att man äter mat som redan finns hemma, och ska därför inte
+  // lägga till nya basingredienser som ägg, ost, gräddfil osv. i handlingslistan.
+  return name==='rester'||name==='matlåda'||id==='rester'||id==='matlåda'||(/(^| )utkast($| )/.test(tags)&&(name.includes('rester')||name.includes('matlåda')));
+}
+function recipeForMealSlot(slot,kind='main'){
+  const s=normalizeMealSlot(slot||{});
+  if(kind==='veg')return recipeForPlannedEntry({kind:'veg',recipeId:s.vegRecipeId});
+  return recipeById(s.recipeId);
+}
 
 function chooseVegPartFromSlash(name){
   const parts=String(name||'').split('/').map(x=>x.trim()).filter(Boolean);
   return parts.find(p=>/veggo|vego|vegan|halloumi|oumph|quorn|tofu|lins|bön|grönsaksfond/i.test(p))||'';
+}
+function hasExplicitVegReplacementForIngredient(name,recipe){
+  const n=norm(name);
+  const t=recipeVegContextText(recipe||{});
+  if(/nötfärs|köttfärs|blandfärs|färs/.test(n)&&!/veg|soja|quorn|lins/.test(n))return /veggofärs|vegofärs|sojafärs|quornfärs|linsfärs|linser|veggobullar|vegobullar|veggobiffar|vegobiffar/.test(t);
+  if(/falukorv|grillkorv|korv/.test(n)&&!/veg/.test(n))return /halloumi|veggokorv|vegokorv|veggo grillkorv|vegetarisk korv/.test(t);
+  if(/hamburgare|burgare/.test(n)&&!/veg|halloumi/.test(n))return /veggoburgare|vegoburgare|halloumiburgare|vegetarisk hamburgare/.test(t);
+  if(/köttbull|köttbulle|köttbiff|biffar|biff/.test(n)&&!/veg|halloumi/.test(n))return /veggobullar|vegobullar|veggobiffar|vegobiffar|vegetariska bullar|vegetariska biffar/.test(t);
+  if(/kyckling/.test(n)&&!/oumph|quorn/.test(n))return /oumph|quorn|tofu|halloumi/.test(t);
+  if(/kassler|fläskfilé|fläskfile|skinka|bacon/.test(n))return /halloumi|oumph|quorn|tofu/.test(t);
+  if(/lax|torsk|fisk|räk|räkor|tonfisk/.test(n))return /halloumi|oumph|quorn|tofu|spenatpinnar/.test(t);
+  if(/kalvfond|köttfond|hönsbuljong|kycklingfond/.test(n))return /grönsaksfond|grönsaksbuljong/.test(t);
+  return false;
 }
 function vegSubstitutionName(name,recipe){
   const original=String(name||'').trim();
@@ -1914,13 +2171,13 @@ function vegSubstitutionName(name,recipe){
   const slashVeg=chooseVegPartFromSlash(original);
   if(slashVeg)return slashVeg.charAt(0).toUpperCase()+slashVeg.slice(1);
   const n=norm(original);
-  const recipeText=recipeSmartText(recipe||{});
+  const recipeText=recipeVegContextText(recipe||{});
   const hasVegWord=/veggo|vego|vegetar|halloumi|oumph|quorn|tofu|lins|bön/.test(n);
   if(hasVegWord&&!hasMeatOrFishText(n))return original;
-  if(/nötfärs|köttfärs|blandfärs|färs/.test(n)&&!/veg|soja|quorn|lins/.test(n))return 'Vegofärs';
+  if(/nötfärs|köttfärs|blandfärs|färs/.test(n)&&!/veg|soja|quorn|lins/.test(n))return 'Veggofärs';
   if(/falukorv|grillkorv|korv/.test(n)&&!/veg/.test(n))return 'Veggokorv';
-  if(/hamburgare|burgare/.test(n)&&!/veg|halloumi/.test(n))return 'Vegoburgare';
-  if(/köttbull|köttbulle|köttbiff|biffar|biff/.test(n)&&!/veg|halloumi/.test(n))return 'Veggobullar/vegobiffar';
+  if(/hamburgare|burgare/.test(n)&&!/veg|halloumi/.test(n))return 'Veggoburgare';
+  if(/köttbull|köttbulle|köttbiff|biffar|biff/.test(n)&&!/veg|halloumi/.test(n))return 'Veggobullar/veggobiffar';
   if(/kyckling/.test(n)&&!/oumph|quorn/.test(n))return 'Oumph eller quorn';
   if(/kassler|fläskfilé|fläskfile|skinka|bacon/.test(n))return /grönpeppar|sås/.test(recipeText)?'Halloumi eller oumph':'Halloumi';
   if(/lax|torsk|fisk|räk|räkor|tonfisk/.test(n))return 'Halloumi, tofu eller oumph';
@@ -1930,21 +2187,18 @@ function vegSubstitutionName(name,recipe){
 function shoppingIngredientForEntry(item,entry,recipe){
   const sourceName=String(item?.name||'').trim();
   if(!sourceName)return null;
-  if(entry.kind!=='veg')return {name:sourceName,amount:item.amount||'',cat:item.cat||guessCat(sourceName),substituted:false,sourceName};
-  const replacement=vegSubstitutionName(sourceName,recipe);
-  if(!replacement)return null;
-  const substituted=norm(replacement)!==norm(sourceName);
-  const cat=guessCat(replacement)||item.cat||guessCat(sourceName);
-  return {name:replacement,amount:item.amount||'',cat,substituted,sourceName};
+  return {name:sourceName,amount:item.amount||'',cat:item.cat||guessCat(sourceName),substituted:false,sourceName};
 }
+/* 6. Handlingslista och utskrift */
 function buildShopping(scope=getShoppingScope()){
   const entries=collectShoppingEntries(scope);
-  buildShopping.lastMealCount=entries.filter(e=>e.kind==='main').length;
+  buildShopping.lastMealCount=entries.length;
   buildShopping.lastScope=scope;
   const rows=new Map();
   for(const entry of entries){
-    const r=recipeById(entry.recipeId);
+    const r=recipeForPlannedEntry(entry);
     if(!r)continue;
+    if(isLeftoverPlaceholderRecipe(r))continue;
     const servings=Number(entry.servings)||r.servings||state.settings.defaultServings;
     const servingFactor=servings/(r.servings||state.settings.defaultServings);
     for(const item of r.ingredients||[]){
@@ -1957,10 +2211,9 @@ function buildShopping(scope=getShoppingScope()){
       const row=rows.get(key);row.count++;
       const role=entry.kind==='veg'?' · veg alt':'';
       const when=`${shortDate(entry.date)} ${mealLabels[entry.meal].toLowerCase()}${role}`;
-      const recipeLabel=entry.kind==='veg'?vegAlternativeDisplayName(r):r.name;
-      const repl=shopItem.substituted?` · ersätter ${shopItem.sourceName}`:'';
-      row.recipes.push(`${recipeLabel}${repl} · ${when} (${servings} port.)`);
-      if(shopItem.amount)row.amounts.push(`${amountForServings(shopItem.amount,servingFactor)} från ${recipeLabel}${entry.kind==='veg'?' veg':''}${shopItem.substituted?` (ersätter ${shopItem.sourceName})`:''}`);
+      const recipeLabel=r.name;
+      row.recipes.push(`${recipeLabel} · ${when} (${servings} port.)`);
+      if(shopItem.amount)row.amounts.push(`${amountForServings(shopItem.amount,servingFactor)} från ${recipeLabel}`);
     }
   }
   return Array.from(rows.values()).sort(sortShoppingRows);
@@ -1981,38 +2234,43 @@ function copyShoppingList(){
   const draft=state.shoppingDraft;
   const rows=currentShoppingRows();
   if(!draft||!rows.length){toast('Handlingslistan är tom.');return;}
-  let text=`HANDLINGSLISTA · ${(draft.label||'Handlingslista').toUpperCase()}\n\n`;
+  let text='HANDLINGSLISTA\n\n';
   for(const cat of shoppingCategoriesForRows(rows)){
-    const items=rows.filter(r=>r.cat===cat);
+    const items=rows.filter(r=>r.cat===cat).sort(sortShoppingRows);
     if(!items.length)continue;
     text+=cat.toUpperCase()+"\n";
     for(const r of items){
-      text+=`☐ ${r.name}`;
-      const detail=detailForRow(r);
-      if(detail)text+=` – ${detail}`;
-      text+='\n';
+      text+=`☐ ${r.name}\n`;
     }
     text+='\n';
   }
-  copyText(text,'Handlingslistan kopierad.');
+  copyText(text.trimEnd(),'Ren handlingslista kopierad.');
 }
 function normalizeRecipeUrl(url){let u=String(url||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;try{const parsed=new URL(u);if(!['http:','https:'].includes(parsed.protocol))return '';return parsed.href;}catch(e){return '';}}
 function linkTitleFromUrl(url){try{const h=new URL(url).hostname.replace(/^www\./,'');return h.split('.')[0].replace(/^./,c=>c.toUpperCase());}catch(e){return 'Receptlänk';}}
 function normalizeRecipeLink(item){if(!item)return null;let title='',url='';if(typeof item==='string'){url=item;}else{title=String(item.title||'').trim();url=item.url||item.href||item.sourceUrl||'';}url=normalizeRecipeUrl(url);if(!url)return null;if(!title)title=linkTitleFromUrl(url);return {title,url};}
 function recipeLinks(r){const raw=[];if(Array.isArray(r?.sourceLinks))raw.push(...r.sourceLinks);if(r?.sourceUrl)raw.push({title:'Online',url:r.sourceUrl});if(r?.url)raw.push({title:'Online',url:r.url});const out=[];const seen=new Set();for(const item of raw){const l=normalizeRecipeLink(item);if(l&&!seen.has(l.url)){seen.add(l.url);out.push(l);}}return out;}
 function formatSourceLinks(links){return recipeLinks({sourceLinks:links}).map(l=>`${l.title} | ${l.url}`).join('\n');}
+/* 7. Receptimport och recepteditor */
 function parseSourceLinks(text){return String(text||'').split(/\n+/).map(line=>line.trim()).filter(Boolean).map(line=>{let title='',url=line;let m=line.match(/^(.*?)\s*\|\s*(https?:\/\/\S+|www\.\S+|[^\s]+\.[^\s]+\S*)$/i);if(m){title=m[1].trim();url=m[2].trim();}else{m=line.match(/(https?:\/\/\S+|www\.\S+|[^\s]+\.[^\s]+\S*)/i);if(m){url=m[1].trim();title=line.replace(m[0],'').replace(/[|–—-]+$/,'').trim();}}return normalizeRecipeLink({title,url});}).filter(Boolean);}
 function mergeRecipeLinks(recipes){return (recipes||[]).map(r=>{const current=recipeLinks(r).filter(l=>!getLegacyAutoRecipeLinkUrls().has(normalizeRecipeUrl(l.url)));const merged=[];const seen=new Set();for(const l of current){const n=normalizeRecipeLink(l);if(n&&!seen.has(n.url)){seen.add(n.url);merged.push(n);}}return {...r,sourceLinks:merged,sourceUrl:merged[0]?.url||''};});}
-function showRecipe(id){
-  const r=recipeById(id);if(!r)return;
+function showRecipeData(r){
+  if(!r)return;
   const method=r.method||'';
   const links=recipeLinks(r);
   const searchLinks=recipeSearchLinks(r);
+  const derived=!!r.isDerivedVegVariant;
   const directHtml=links.length?`<h3>Egna direktlänkar</h3><div class="recipe-link-list">${links.map((l,i)=>`<a class="btn ${i===0?'green':''}" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(l.title||('Recept '+(i+1)))}</a>`).join('')}</div>`:`<p class="hint">Inga egna direktlänkar finns sparade för den här maträtten ännu.</p>`;
   const searchHtml=`<h3>Sök recept online</h3><div class="recipe-link-list">${searchLinks.map(l=>`<a class="small-btn link-btn" href="${escAttr(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.title)}</a>`).join('')}</div>`;
+  const derivedHint=derived?`<p class="hint">Det här är en tydlig veg-variant av <b>${esc(recipeById(r.baseRecipeId)?.name||'grundreceptet')}</b>. Ändra grundreceptets ingredienser om du vill påverka veg-varianten.</p>`:'';
+  const toolbar=derived?`<div class="toolbar"><button class="btn" onclick="closeDialog('recipeDialog');">Stäng</button></div>`:`<div class="toolbar"><button class="btn primary" onclick="addToFirstEmpty('${esc(r.id)}');closeDialog('recipeDialog');">Lägg i första tomma plats</button><button class="btn" onclick="toggleFavorite('${esc(r.id)}');showRecipe('${esc(r.id)}');">${isRecipeFavorite(r.id)?'Ta bort favorit':'Gör till favorit'}</button><button class="btn" onclick="editRecipe('${esc(r.id)}');closeDialog('recipeDialog');">Redigera</button><button class="btn danger" onclick="closeDialog('recipeDialog');removeRecipeById('${esc(r.id)}');">Ta bort</button></div>`;
   document.getElementById('dialogTitle').textContent=r.name;
-  document.getElementById('recipeDialogBody').innerHTML=`<div class="chips"><span class="chip orange">${esc(r.category)}</span><span class="chip blue">${r.servings||state.settings.defaultServings} port.</span>${(r.tags||[]).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}${links.length?`<span class="chip blue">${links.length} egna länkar</span>`:''}</div>${r.notes?`<p>${esc(r.notes)}</p>`:''}${directHtml}${searchHtml}<h3>Ingredienser</h3><ul class="recipe-view-list">${(r.ingredients||[]).map(i=>`<li><b>${esc(i.name)}</b>${i.amount?` <span class="mini">${esc(i.amount)}</span>`:''}</li>`).join('')}</ul>${method?`<h3>Tillvägagångssätt</h3><div class="method-box">${esc(method)}</div>`:'<p class="hint">Inget tillvägagångssätt finns inlagt ännu. Tryck på Redigera om du vill lägga till ett.</p>'}<div class="toolbar"><button class="btn primary" onclick="addToFirstEmpty('${esc(r.id)}');closeDialog('recipeDialog');">Lägg i första tomma plats</button><button class="btn" onclick="toggleFavorite('${esc(r.id)}');showRecipe('${esc(r.id)}');">${isRecipeFavorite(r.id)?'Ta bort favorit':'Gör till favorit'}</button><button class="btn" onclick="editRecipe('${esc(r.id)}');closeDialog('recipeDialog');">Redigera</button><button class="btn danger" onclick="closeDialog('recipeDialog');removeRecipeById('${esc(r.id)}');">Ta bort</button></div>`;
+  document.getElementById('recipeDialogBody').innerHTML=`<div class="chips"><span class="chip orange">${esc(r.category)}</span><span class="chip blue">${r.servings||state.settings.defaultServings} port.</span>${derived?'<span class="chip green">tydlig veg-variant</span>':''}${(r.tags||[]).map(t=>`<span class="chip green">${esc(t)}</span>`).join('')}${links.length?`<span class="chip blue">${links.length} egna länkar</span>`:''}</div>${derivedHint}${r.notes?`<p>${esc(r.notes)}</p>`:''}${directHtml}${searchHtml}<h3>Ingredienser</h3><ul class="recipe-view-list">${(r.ingredients||[]).map(i=>`<li><b>${esc(i.name)}</b>${i.amount?` <span class="mini">${esc(i.amount)}</span>`:''}</li>`).join('')}</ul>${method?`<h3>Tillvägagångssätt</h3><div class="method-box">${esc(method)}</div>`:'<p class="hint">Inget tillvägagångssätt finns inlagt ännu. Tryck på Redigera om du vill lägga till ett.</p>'}${toolbar}`;
   openDialog('recipeDialog');
+}
+function showRecipe(id){
+  const r=recipeById(id);if(!r)return;
+  showRecipeData(r);
 }
 
 function setImportStatus(msg,type=''){
@@ -2298,6 +2556,7 @@ function readIngredientEditor(){const rows=[...document.querySelectorAll('#ingre
 function saveRecipe(){const id=document.getElementById('editId').value||idFromName(document.getElementById('editName').value+'-'+Date.now());const sourceLinks=parseSourceLinks(document.getElementById('editSourceLinks').value);const r={id,name:document.getElementById('editName').value.trim(),category:document.getElementById('editCategory').value.trim()||'Övrigt',servings:Math.max(1,Number(document.getElementById('editServings').value)||state.settings.defaultServings),tags:document.getElementById('editTags').value.split(',').map(x=>x.trim()).filter(Boolean),notes:document.getElementById('editNotes').value.trim(),sourceLinks,sourceUrl:sourceLinks[0]?.url||'',method:document.getElementById('editMethod').value.trim(),ingredients:readIngredientEditor()};if(!r.name){toast('Receptet behöver ett namn.');return;}const idx=state.recipes.findIndex(x=>x.id===id);if(idx>=0)state.recipes[idx]=r;else state.recipes.push(r);save();closeDialog('editDialog');renderAll();toast('Receptet sparades.');}
 function markRecipeDeleted(id){state.deletedRecipeIds=Array.isArray(state.deletedRecipeIds)?state.deletedRecipeIds:[];if(seedRecipes.some(r=>r.id===id)&&!state.deletedRecipeIds.includes(id))state.deletedRecipeIds.push(id);}function removeRecipeFromWeekData(week,id){for(const d of days)for(const m of Object.keys((week||{})[d]||{})){const slot=week[d][m];if(slot.recipeId===id)slot.recipeId='';if(slot.vegRecipeId===id)slot.vegRecipeId='';}}function removeRecipeById(id){const r=recipeById(id);if(!r)return;if(!confirm(`Ta bort "${r.name}" från receptlistan?`))return;markRecipeDeleted(id);state.recipes=state.recipes.filter(x=>x.id!==id);removeRecipeFromWeekData(state.week,id);for(const key of Object.keys(state.multiWeeks||{}))removeRecipeFromWeekData(state.multiWeeks[key],id);for(const p of state.savedPlans||[])removeRecipeFromWeekData(p.week,id);save();if(editDialog.open)closeDialog('editDialog');renderAll();toast('Maträtten togs bort.');}function deleteRecipe(){const id=document.getElementById('editId').value;if(!id)return;removeRecipeById(id);}
 function addToFirstEmpty(recipeId){ensureWeek();for(const d of days){for(const m of activeMeals()){if(!state.week[d][m].recipeId){state.week[d][m]=slotFromRecipe(recipeById(recipeId),m);noteRecipeUsed(recipeId);save();renderAll();toast('Maträtten lades in i veckan.');return;}}}toast('Veckan är full. Rensa en plats först.');}
+/* 8. Smart planering */
 function recipeSmartText(r){return norm([r?.name,r?.category,(r?.tags||[]).join(' '),r?.notes||'',r?.method||''].join(' '));}
 function recipeHas(r,pattern){return pattern.test(recipeSmartText(r));}
 function recipeSmartType(r){
@@ -2335,7 +2594,7 @@ function recipeSmartGroup(r){
 }
 function isGenericSmartRecipe(r){
   const n=norm(r?.name||'');
-  if(['kött','fisk','grönsaker','bra att ha hemma','mias tacos tillbehör','frukost'].includes(n))return true;
+  if(['kött','fisk','grönsaker','bra att ha hemma','mias tacos tillbehör','frukost','rester','matlåda','matlada'].includes(n))return true;
   if(['Tillbehör','Baslista','Frukost','Bakning'].includes(r?.category||''))return true;
   return false;
 }
@@ -2598,6 +2857,7 @@ function clearWeek(){
   renderAll();
   toast('Vald vecka är tömd.');
 }
+/* 9. Inställningar, backup/import och init */
 function renderSettings(){
   document.getElementById('defaultServings').value=state.settings.defaultServings;
   document.getElementById('mealMode').value=state.settings.mealMode;
