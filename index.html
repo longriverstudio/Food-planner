@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Matplanerare – receptsamling v5.22</title>
+  <title>Matplanerare – receptsamling v5.24</title>
   <style>
     /*
       CSS STRUKTUR
@@ -172,7 +172,7 @@
     .compact-overview{padding:10px 12px}.compact-overview h2{font-size:17px;margin-bottom:7px}.compact-overview .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:0}.compact-overview .stat{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:6px 5px;border-radius:11px;min-width:0}.compact-overview .stat b{font-size:17px;display:inline;line-height:1}.compact-overview .stat span{font-size:10px;display:inline;line-height:1.05;white-space:normal}.compact-overview .hint{display:none}
     .settings-data-panel{margin-top:14px;padding:12px;border:1px solid #303847;border-radius:16px;background:rgba(13,16,22,.55)}.settings-data-panel h3{margin:0 0 4px;font-size:16px}.settings-data-panel .toolbar{margin-bottom:0}.settings-data-panel .hint{margin-top:4px}
     /* 7. Modal/dialog, toast och importfält */
-    dialog{border:none;border-radius:22px;background:#151a23;color:var(--text);padding:0;box-shadow:0 20px 80px rgba(0,0,0,.6);width:min(760px,calc(100vw - 20px));max-height:92vh;max-height:calc(var(--vh, 1vh) * 92);overflow:auto;-webkit-overflow-scrolling:touch}dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}dialog.dialog-polyfill-open{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000}body.dialog-open{overflow:hidden}body.dialog-open::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:999}.modal-head{position:sticky;top:0;background:#151a23;z-index:1;border-bottom:1px solid #303847;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-body{padding:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 5px}.check-row{display:flex!important;gap:8px;align-items:center;background:#111720;border:1px solid #303847;border-radius:12px;padding:10px 12px;color:var(--text)!important;margin:0!important}.check-row input{width:18px;height:18px;accent-color:var(--accent)}.wide{grid-column:1/-1}.ingredient-editor{display:flex;flex-direction:column;gap:8px}.ing-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 42px;gap:6px}.ing-row button{background:#3a2020;border:1px solid #854747;border-radius:10px}.recipe-view-list{columns:2;column-gap:24px}.recipe-view-list li{break-inside:avoid;margin-bottom:6px;color:#e6edf8}.method-box{white-space:pre-line;line-height:1.45;color:#e6edf8;background:#111720;border:1px solid #303847;border-radius:14px;padding:10px;margin:8px 0 14px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2633;border:1px solid #465165;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);z-index:1100;display:none;font-weight:800;max-width:calc(100vw - 24px);text-align:center}.toast.show{display:block;animation:pop .2s ease-out}@keyframes pop{from{transform:translateX(-50%) translateY(10px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+    dialog{border:none;border-radius:22px;background:#151a23;color:var(--text);padding:0;box-shadow:0 20px 80px rgba(0,0,0,.6);width:min(760px,calc(100vw - 20px));max-height:92vh;max-height:calc(var(--vh, 1vh) * 92);overflow:auto;-webkit-overflow-scrolling:touch}dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}dialog.dialog-polyfill-open{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1000}body.dialog-open{overflow:hidden}body.dialog-open::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);z-index:999}.modal-head{position:sticky;top:0;background:#151a23;z-index:1;border-bottom:1px solid #303847;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.modal-body{padding:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:800;margin:0 0 5px}.check-row{display:flex!important;gap:8px;align-items:center;background:#111720;border:1px solid #303847;border-radius:12px;padding:10px 12px;color:var(--text)!important;margin:0!important}.check-row input{width:18px;height:18px;accent-color:var(--accent)}.wide{grid-column:1/-1}.ingredient-editor{display:flex;flex-direction:column;gap:8px}.ing-row{display:grid;grid-template-columns:1.5fr 1fr 1fr 42px;gap:6px}.ing-row button{background:#3a2020;border:1px solid #854747;border-radius:10px}.recipe-view-list{columns:2;column-gap:24px}.recipe-view-list li{break-inside:avoid;margin-bottom:6px;color:#e6edf8}.method-box{white-space:pre-line;line-height:1.45;color:#e6edf8;background:#111720;border:1px solid #303847;border-radius:14px;padding:10px;margin:8px 0 14px}.week-image-preview{display:flex;justify-content:center;align-items:center;background:#111720;border:1px solid #303847;border-radius:18px;padding:10px;margin:10px 0}.week-image-preview img{display:block;max-width:100%;height:auto;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}.week-image-note{margin-top:8px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2633;border:1px solid #465165;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);z-index:1100;display:none;font-weight:800;max-width:calc(100vw - 24px);text-align:center}.toast.show{display:block;animation:pop .2s ease-out}@keyframes pop{from{transform:translateX(-50%) translateY(10px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
     .recipe-link-list{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.recipe-link-list .btn{padding:8px 10px}.recipe-link-list .small-btn{text-decoration:none;display:inline-block}.import-link-box{background:rgba(13,16,22,.55);border:1px solid #303847;border-radius:16px;padding:10px}.import-link-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.import-link-row .btn{height:100%}.import-paste-area{margin-top:10px;border-top:1px solid #303847;padding-top:10px}.import-paste-area textarea{min-height:92px}.import-text-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.import-status{min-height:18px}.import-status.warn{color:#ffd987}.import-status.good{color:#aef3d0}.import-status.bad{color:#ffd1d1}
     @media(max-width:1050px){.grid{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,1fr)}.calendar-weeks{grid-template-columns:repeat(2,1fr)}.side{order:-1}.recipe-view-list{columns:1}}
     @media(max-width:620px){.app{padding:calc(9px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-left,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}header{align-items:flex-start;flex-direction:column;padding:6px 0 8px}.title h1{font-size:29px}.title p{font-size:12px;margin-top:3px}.top-actions{justify-content:flex-start}.tabs{gap:6px;margin:3px 0 10px;padding-bottom:3px}.tab{padding:8px 12px;font-size:14px}.card{padding:10px;border-radius:16px}.card + .card{margin-top:9px}.card h2{font-size:20px;margin-bottom:7px}.card h3{font-size:16px;margin-bottom:7px}.toolbar{gap:6px;margin:6px 0 9px}.week-grid,.form-grid,.saved-week-panel,.calendar-weeks{grid-template-columns:1fr}.week-calendar-panel{padding:9px;margin:4px 0 10px}.week-calendar-head{flex-direction:column;gap:7px;margin-bottom:8px}.calendar-controls{justify-content:flex-start}.calendar-controls .btn{padding:7px 9px;font-size:13px}.week-card{min-height:88px;padding:8px}.week-card b{font-size:15px}.shopping-scope{max-width:none}.ing-row{grid-template-columns:1fr 1fr}.ing-row button{grid-column:1/-1;padding:8px}.btn{padding:8px 10px}.recipe-list{grid-template-columns:1fr}.day{min-height:0;padding:7px}.day h3{margin-bottom:6px}.day-select{padding:3px 6px;font-size:10px}.slot-compact{grid-template-columns:42px minmax(0,1fr) 42px 29px 29px 29px;gap:3px}.slot-name{font-size:11px}.meal-list-toggle{font-size:9px;padding:2px 4px;margin-top:3px}.meal-list-toggle input[type="checkbox"]{width:12px;height:12px;min-width:12px;min-height:12px}.slot-compact .select{font-size:16px;padding:4px 7px;min-height:30px}.port-inline{height:30px;padding:0 2px}.port-inline input{width:19px;font-size:14px}.port-inline span{font-size:7.8px}.slot-icon-btn{height:30px;min-width:29px;border-radius:10px}.meal-slot{padding:4px;margin-bottom:4px;border-radius:12px}.week-grid.dinner-only-week .day{padding:6px;min-height:0}.week-grid.dinner-only-week .meal-slot{padding:4px}.week-grid.dinner-only-week .slot-compact.veg-alt-row{margin-top:3px;padding-top:3px}.compact-overview{padding:8px 9px}.compact-overview h2{font-size:15px;margin-bottom:5px}.compact-overview .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.compact-overview .stat{padding:5px 3px;gap:3px}.compact-overview .stat b{font-size:15px}.compact-overview .stat span{font-size:9px}.settings-data-panel{padding:10px;margin-top:10px}.modal-head{padding:12px}.modal-body{padding:12px}}
@@ -238,6 +238,7 @@
               <button class="btn primary" id="generateBtn">Skapa handlingslista</button>
               <button class="btn" id="clearWeekBtn">Töm vald vecka</button>
               <button class="btn green" id="randomWeekBtn">Planera smart</button>
+              <button class="btn" id="shareWeekImageBtn">Veckobild</button>
             </div>
             <div class="week-grid" id="weekGrid"></div>
             <p class="hint">Tips: bocka i “Lista” på de enskilda maträtter du vill ta med när handlingslistan görs för markerade maträtter.</p>
@@ -1652,6 +1653,250 @@ function showPlannedMealsSummary(){
   document.getElementById('recipeDialogBody').innerHTML=`<p class="hint">Sammanställning för de ${entries.length} planerade mål som visas i 4-veckorsöversikten.</p>${html}<div class="toolbar"><button class="btn" onclick="closeDialog('recipeDialog')">Stäng</button></div>`;
   openDialog('recipeDialog');
 }
+const weekImageDayColors=['#7bb7ff','#62d6a4','#f0b429','#ff9f6e','#d78cff','#ff7f96','#8be9fd'];
+function weekImageFilename(key=activeWeekISO()){
+  const monday=parseISODate(key);
+  return `matplan_vecka_${isoWeekNumber(monday)}_${key}.png`;
+}
+function dataUrlToBlob(dataUrl){
+  const [meta,body]=String(dataUrl||'').split(',');
+  const mime=(meta.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';
+  const bin=atob(body||'');
+  const arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+function wrapCanvasText(ctx,text,maxWidth){
+  const clean=String(text||'—').trim()||'—';
+  const parts=clean.split(/\s+/);
+  const lines=[];
+  let current='';
+  for(const part of parts){
+    const trial=current?`${current} ${part}`:part;
+    if(ctx.measureText(trial).width<=maxWidth||!current){current=trial;continue;}
+    lines.push(current);
+    current=part;
+  }
+  if(current)lines.push(current);
+  return lines.length?lines:['—'];
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  const rr=Math.max(0,Math.min(r,Math.min(w,h)/2));
+  ctx.beginPath();
+  ctx.moveTo(x+rr,y);
+  ctx.arcTo(x+w,y,x+w,y+h,rr);
+  ctx.arcTo(x+w,y+h,x,y+h,rr);
+  ctx.arcTo(x,y+h,x,y,rr);
+  ctx.arcTo(x,y,x+w,y,rr);
+  ctx.closePath();
+}
+function collectWeekImageData(key=activeWeekISO()){
+  const monday=parseISODate(key);
+  const week=getWeekForKey(key)||{};
+  const meals=activeMeals();
+  const vegEnabled=vegetarianAlternativesEnabled();
+  const template=weekTemplateName(key);
+  return {
+    key,
+    weekNo:isoWeekNumber(monday),
+    range:weekRangeText(key),
+    template,
+    vegEnabled,
+    mealMode:meals.map(m=>mealLabels[m]).join(' + '),
+    days:days.map((day,idx)=>{
+      const date=addDays(monday,idx);
+      const daySlots=week?.[day]||{};
+      const rows=[];
+      for(const meal of meals){
+        const slot=normalizeMealSlot(daySlots?.[meal]||{},meal);
+        const main=recipeById(slot.recipeId);
+        rows.push({label:mealLabels[meal]||meal,name:main?.name||'—',servings:main?slot.servings:null,muted:!main,veg:false});
+        if(vegEnabled&&meal!=='breakfast'){
+          const veg=recipeForMealSlot(slot,'veg')||recipeById(slot.vegRecipeId);
+          rows.push({label:'Veg alt',name:veg?.name||'—',servings:veg?slot.vegServings:null,muted:!veg,veg:true});
+        }
+      }
+      return {day,dateLabel:shortDate(date),color:weekImageDayColors[idx%weekImageDayColors.length],rows};
+    })
+  };
+}
+function measureWeekImageCard(ctx,day,colWidth){
+  const pad=16;
+  const labelWidth=84;
+  const rowGap=8;
+  const textWidth=colWidth-(pad*2)-labelWidth-74;
+  let total=60;
+  for(const row of day.rows){
+    ctx.font='600 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    const lines=wrapCanvasText(ctx,row.name,textWidth);
+    row._lines=lines;
+    row._height=Math.max(28,(lines.length*18)+4);
+    total+=row._height+rowGap;
+  }
+  return total+8;
+}
+function drawWeekImageCard(ctx,day,x,y,w,h){
+  roundRectPath(ctx,x,y,w,h,18);
+  ctx.fillStyle='#111720';
+  ctx.fill();
+  ctx.lineWidth=2;
+  ctx.strokeStyle=day.color;
+  ctx.stroke();
+  roundRectPath(ctx,x,y,w,7,18);
+  ctx.save();
+  ctx.clip();
+  ctx.fillStyle=day.color;
+  ctx.fillRect(x,y,w,7);
+  ctx.restore();
+  ctx.fillStyle=day.color;
+  ctx.font='700 26px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(day.day,x+16,y+34);
+  ctx.font='700 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  const bubbleText=day.dateLabel;
+  const bubbleW=Math.max(76,ctx.measureText(bubbleText).width+24);
+  roundRectPath(ctx,x+w-bubbleW-14,y+14,bubbleW,30,15);
+  ctx.fillStyle=day.color;
+  ctx.fill();
+  ctx.fillStyle='#101318';
+  ctx.textAlign='center';
+  ctx.fillText(bubbleText,x+w-bubbleW/2-14,y+35);
+  ctx.textAlign='left';
+  let cursorY=y+60;
+  const labelWidth=84;
+  const pad=16;
+  const badgeW=58;
+  const textX=x+pad+labelWidth;
+  const textW=w-(pad*2)-labelWidth-badgeW-12;
+  for(const row of day.rows){
+    ctx.fillStyle=row.veg?'#74e3af':'#f0b429';
+    ctx.font='700 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillText(row.label,x+pad,cursorY+18);
+    ctx.font='600 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillStyle=row.muted?'#7f8a9d':'#f4f7fb';
+    let lineY=cursorY+18;
+    for(const line of row._lines||[row.name||'—']){
+      ctx.fillText(line,textX,lineY);
+      lineY+=18;
+    }
+    if(row.servings){
+      roundRectPath(ctx,x+w-pad-badgeW,cursorY+1,badgeW,row._height-2,14);
+      ctx.fillStyle='#0a1018';
+      ctx.fill();
+      ctx.strokeStyle='#303847';
+      ctx.lineWidth=1.4;
+      ctx.stroke();
+      ctx.fillStyle='#dce5f4';
+      ctx.font='700 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.textAlign='center';
+      ctx.fillText(`${row.servings} port`,x+w-pad-badgeW/2,cursorY+19);
+      ctx.textAlign='left';
+    }
+    cursorY+=row._height+8;
+  }
+}
+function buildWeekImageCanvas(data=collectWeekImageData()){
+  const cols=2;
+  const canvas=document.createElement('canvas');
+  const width=1400;
+  const outer=34;
+  const gap=24;
+  const headerH=104;
+  const colWidth=Math.floor((width-(outer*2)-gap)/cols);
+  const measureCtx=canvas.getContext('2d');
+  const heights=data.days.map(day=>measureWeekImageCard(measureCtx,day,colWidth));
+  let totalH=outer+headerH;
+  for(let i=0;i<data.days.length;i+=2){
+    const rowH=Math.max(heights[i]||0,heights[i+1]||0);
+    totalH+=rowH+gap;
+  }
+  totalH+=outer-gap;
+  canvas.width=width;
+  canvas.height=Math.max(totalH,560);
+  const ctx=canvas.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,0,canvas.height);
+  bg.addColorStop(0,'#101318');
+  bg.addColorStop(1,'#0b1017');
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#f4f7fb';
+  ctx.font='800 40px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  ctx.fillText(`Veckoplan · vecka ${data.weekNo}`,outer,outer+18);
+  ctx.font='500 18px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  const subtitleParts=[data.range,data.mealMode];
+  if(data.template)subtitleParts.push(`Mall: ${data.template}`);
+  if(data.vegEnabled)subtitleParts.push('Veg-alt aktivt');
+  ctx.fillStyle='#a9b4c4';
+  ctx.fillText(subtitleParts.join(' · '),outer,outer+52);
+  let y=outer+headerH;
+  for(let i=0;i<data.days.length;i+=2){
+    const leftDay=data.days[i];
+    const rightDay=data.days[i+1];
+    const leftH=heights[i]||0;
+    const rightH=heights[i+1]||0;
+    const rowH=Math.max(leftH,rightH);
+    drawWeekImageCard(ctx,leftDay,outer,y,colWidth,leftH);
+    if(rightDay)drawWeekImageCard(ctx,rightDay,outer+colWidth+gap,y,colWidth,rightH);
+    y+=rowH+gap;
+  }
+  return canvas;
+}
+function createWeekImageAsset(){
+  const data=collectWeekImageData();
+  const canvas=buildWeekImageCanvas(data);
+  const dataUrl=canvas.toDataURL('image/png');
+  const filename=weekImageFilename(data.key);
+  return new Promise(resolve=>{
+    if(canvas.toBlob){
+      canvas.toBlob(blob=>resolve({data,canvas,dataUrl,blob:blob||dataUrlToBlob(dataUrl),filename}),'image/png');
+      return;
+    }
+    resolve({data,canvas,dataUrl,blob:dataUrlToBlob(dataUrl),filename});
+  });
+}
+async function openWeekImagePreview(){
+  document.getElementById('dialogTitle').textContent='Veckobild';
+  document.getElementById('recipeDialogBody').innerHTML='<p class="hint">Skapar en kompakt veckobild…</p>';
+  openDialog('recipeDialog');
+  const asset=await createWeekImageAsset();
+  lastWeekImageAsset=asset;
+  const body=document.getElementById('recipeDialogBody');
+  body.innerHTML=`<p class="hint">Här är en kompakt bild för hela veckans matschema. <b>Dela bild</b> öppnar mobilens delningsruta när bilddelning stöds. <b>Ladda ner PNG</b> sparar filen.</p><div class="week-image-preview"><img src="${asset.dataUrl}" alt="Veckoplan som bild"></div><p class="hint week-image-note">Vecka ${asset.data.weekNo} · ${esc(asset.data.range)}${asset.data.template?` · Mall: ${esc(asset.data.template)}`:''}</p><div class="toolbar"><button class="btn primary" onclick="shareWeekImage()">Dela bild</button><button class="btn" onclick="downloadWeekImage()">Ladda ner PNG</button><button class="btn" onclick="closeDialog('recipeDialog')">Stäng</button></div>`;
+}
+async function shareWeekImage(){
+  if(!lastWeekImageAsset){toast('Skapa veckobilden först.');return;}
+  const {blob,filename,data}=lastWeekImageAsset;
+  const shareHelp='Direktdelning av bild stöds inte här. Öppna appen via GitHub Pages/https eller använd Ladda ner PNG och dela filen från mobilen.';
+  if(!navigator.share||typeof File!=='function'){
+    toast(shareHelp);
+    return;
+  }
+  try{
+    const file=new File([blob],filename,{type:'image/png'});
+    if(navigator.canShare&& !navigator.canShare({files:[file]})){
+      toast(shareHelp);
+      return;
+    }
+    await navigator.share({files:[file],title:`Veckoplan vecka ${data.weekNo}`,text:`Veckoplan vecka ${data.weekNo}`});
+    toast('Veckobilden delades.');
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    toast('Kunde inte öppna delning här. Testa via GitHub Pages eller ladda ner PNG.');
+  }
+}
+function downloadWeekImage(){
+  if(!lastWeekImageAsset){toast('Skapa veckobilden först.');return;}
+  const {blob,filename}=lastWeekImageAsset;
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  a.rel='noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1200);
+  toast('Veckobilden sparas som PNG.');
+}
 function showTab(tabName){
   currentTab=tabName||'planner';
   if(currentTab==='planner')plannerView='overview';
@@ -1712,6 +1957,7 @@ function migrateState(s){
 let state=loadState();
 let plannerView='overview';
 let currentTab='planner';
+let lastWeekImageAsset=null;
 function cloneRecipe(r){return{...r,tags:[...(r.tags||[])],ingredients:(r.ingredients||[]).map(i=>({...i}))}}
 function cloneRecipes(list){return(list||[]).map(cloneRecipe)}
 function defaultState(){const start=currentMondayISO();return migrateState({recipes:mergeRecipeLinks(applyRecipeMethods(cloneRecipes(seedRecipes))),settings:{defaultServings:4,mealMode:'lunchDinner',shoppingScope:'active',vegetarianAlternatives:false,mainServings:3,vegServings:1,hideStaples:false,stapleItems:defaultStapleItems.join(', ')},week:{},multiWeeks:{},planStartISO:start,activeWeekISO:start,markedMeals:{},weekTemplateNames:{},checked:{},shoppingDraft:null,deletedRecipeIds:[],favoriteRecipeIds:[],recentRecipeIds:[],savedPlans:[],currentSavedPlanId:'',migrations:{lunchAddedToWeek:true,multiWeekPlanner:true}})}
@@ -2990,6 +3236,7 @@ function initEventListeners(){
   bind('clearChecksBtn','click',()=>{state.checked={};save();renderShopping();});
   bind('clearWeekBtn','click',clearWeek);
   bind('randomWeekBtn','click',randomWeek);
+  bind('shareWeekImageBtn','click',openWeekImagePreview);
   bind('saveSettingsBtn','click',saveSettings);
   bind('prevWeeksBtn','click',()=>movePlanWindow(-4));
   bind('todayWeekBtn','click',jumpToCurrentPlanWindow);
